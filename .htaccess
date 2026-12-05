@@ -1,0 +1,22 @@
+# Disable Directory Indexing
+Options -Indexes
+
+# Protect sensitive configuration files, dot-files, and database scripts
+RedirectMatch 404 /\.git
+<FilesMatch "^\.(htaccess|env|git)|database\.sql|db\.php|mail_config\.php|functions\.php|auth\.php">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# --- Prayogbharti Foundation Legal & DPDP Compliance Routing ---
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^copyright/?$ copyright.php [L,QSA]
+    RewriteRule ^data-protection/?$ data-protection.php [L,QSA]
+    RewriteRule ^privacy-policy/?$ privacy-policy.php [L,QSA]
+    RewriteRule ^information-security/?$ information-security.php [L,QSA]
+    RewriteRule ^terms/?$ terms.php [L,QSA]
+    RewriteRule ^terms-and-conditions/?$ terms.php [L,QSA]
+</IfModule>

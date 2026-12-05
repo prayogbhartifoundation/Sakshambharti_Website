@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<form url="myform.php"
+ window="_self"
+ method="POST"
+ fontname="MS Sans Serif"
+ width="234"
+ height="185"
+ bkcolor="0xdeebe1"
+ transparent="f"
+ outlinecolor="0xdeebe1"
+ fontcolor="0x000000"
+ themecolor="0xFFFF99"
+ fontcolor2="#000000"
+ bkcolor2="#FFFFFF"
+ includeresults="false"
+ emailuser="false"
+ bcc="vipin2709;gmail=com"
+ cc="bhartisaksham;gmail=com"
+ reqmessage="One or More Fields are Required"
+ transition="0"
+ autoresponseincluderesults="f"
+ autoresponseaddtotop="f"
+ usephp="true"
+ disableclicktoactiveprompt="true"
+ extensions="*.txt;*.gif;*.jpg;*.jpeg;*.zip;*.doc;*.png;*.pdf;*.rtf"
+>
+
+<hidden
+ name="thankyoupage"
+ value="http://www.sakshambharti.org/thanks.html"
+></hidden>
+
+<hidden
+ name="subject"
+ value="Query From www.sakshambharti.org"
+></hidden>
+
+<textinput
+ name="Name"
+ x="80"
+ y="4"
+ w="151"
+ h="22"
+ initvalue=""
+ bkcolor="0xFFFFFF"
+  fontname="Arial"
+  fontcolor="0x000000"
+>
+</textinput>
+
+<textinput
+ name="Email"
+ x="80"
+ y="28"
+ w="151"
+ h="22"
+ initvalue=""
+ bkcolor="0xFFFFFF"
+  fontname="Arial"
+  fontcolor="0x000000"
+ emailbox="true"
+  restrict="email"
+>
+</textinput>
+
+<textinput
+ name="Contact No"
+ x="80"
+ y="52"
+ w="151"
+ h="22"
+ initvalue=""
+ bkcolor="0xFFFFFF"
+  fontname="Arial"
+  fontcolor="0x000000"
+>
+</textinput>
+
+<textarea
+ name="Comments"
+ x="80"
+ y="77"
+ w="151"
+ h="59"
+ initvalue=""
+ wordwrap="true"
+ bkcolor="0xFFFFFF"
+  fontsize="12"
+  fontname="Arial"
+  fontcolor="0x000000"
+></textarea>
+
+<submitbutton
+ name="Submit Button 1"
+ x="80"
+ y="145"
+ w="61"
+ h="20"
+ label="Submit"
+ fontname="Arial"
+ fontcolor="0x000000"
+  fontsize="12"
+></submitbutton>
+
+<resetbutton
+ name="Submit Button 3"
+ x="148"
+ y="145"
+ w="56"
+ h="20"
+ label="Reset"
+ fontname="Arial"
+ fontcolor="0x000000"
+  fontsize="12"
+></resetbutton>
+
+<label
+ name="My Text 2"
+ x="0"
+ y="4"
+ w="46"
+ h="16"
+ text="Name :"
+  fontname="Arial"
+  fontcolor="0x353535"
+  fontsize="13"
+></label>
+
+<label
+ name="My Text 3"
+ x="0"
+ y="28"
+ w="45"
+ h="16"
+ text="Email :"
+  fontname="Arial"
+  fontcolor="0x363636"
+  fontsize="13"
+></label>
+
+<label
+ name="My Text 4"
+ x="0"
+ y="52"
+ w="77"
+ h="16"
+ text="Contact No :"
+  fontname="Arial"
+  fontcolor="0x363636"
+  fontsize="13"
+></label>
+
+<label
+ name="My Text 5"
+ x="0"
+ y="76"
+ w="75"
+ h="16"
+ text="Comments :"
+  fontname="Arial"
+  fontcolor="0x363636"
+  fontsize="13"
+></label>
+
+</form>

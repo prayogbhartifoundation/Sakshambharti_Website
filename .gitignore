@@ -1,0 +1,58 @@
+# Environment & secrets (NEVER commit)
+.env
+*.local.env
+
+# Runtime, logs, temp & user-uploaded media
+/logs/
+/backend/logs/
+/tmp/
+/uploads/
+/PHOTO/
+*.log
+error_log
+
+# Server-only sub-apps, legacy directories & backup folders
+/cgi-bin/
+/temp_extract/
+/hrms/
+/home/
+/portal/
+/sakshamaajivika_old/
+/bkp_*/
+*.htaccess.lock-*
+.htaccess_
+js_bkp_*
+index.php.bak
+index.html_
+/.well-known/
+
+# Large binaries, archives, dumps & documents
+*.zip
+*.zip*
+*.tar
+*.tar.gz
+*.tgz
+*.pdf
+_Annual Report*
+database.sql
+extracted_text.txt
+
+# Editor / OS generated artifacts & backup files
+*~
+._*
+.DS_Store
+Thumbs.db
+composer.phar
+/vendor/
+node_modules/
+
+# Legacy one-off debug scripts
+check_blogs.php
+temp_color.php
+update_blogs_content.php
+reset_pwd.php
+test.php
+test_db.php
+info.php
+php.info
+run_database_update.php
