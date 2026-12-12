@@ -153,4 +153,207 @@ if ($action === 'reset_password') {
     exit;
 }
 
+if ($action === 'update_company') {
+    if (!has_module_permission('companies', 'edit')) {
+        http_response_code(403);
+        echo json_encode(['success' => false, 'error' => 'Permission denied. Edit access for Companies is required.']);
+        exit;
+    }
+
+    $id = intval($_POST['id'] ?? 0);
+    if ($id <= 0) {
+        echo json_encode(['success' => false, 'error' => 'Invalid company ID.']);
+        exit;
+    }
+
+    $existsStmt = $pdo->prepare("SELECT id FROM company_registrations WHERE id = ? LIMIT 1");
+    $existsStmt->execute([$id]);
+    if (!$existsStmt->fetchColumn()) {
+        echo json_encode(['success' => false, 'error' => 'Company record not found.']);
+        exit;
+    }
+
+    $company_name           = trim($_POST['company_name'] ?? '');
+    $contact_person         = trim($_POST['contact_person'] ?? '');
+    $designation            = trim($_POST['designation'] ?? '');
+    $email                  = trim($_POST['email'] ?? '');
+    $phone                  = trim($_POST['phone'] ?? '');
+    $website                = trim($_POST['website'] ?? '');
+    $company_contact_number = trim($_POST['company_contact_number'] ?? '');
+    $company_email          = trim($_POST['company_email'] ?? '');
+    $location               = trim($_POST['location'] ?? '');
+    $state                  = trim($_POST['state'] ?? '');
+    $city                   = trim($_POST['city'] ?? '');
+    $pincode                = trim($_POST['pincode'] ?? '');
+    $company_profile        = trim($_POST['company_profile'] ?? '');
+    $status                 = trim($_POST['status'] ?? 'Pending');
+
+    $allowed_statuses = ['Pending', 'Approved', 'Rejected'];
+    if (!in_array($status, $allowed_statuses, true)) {
+        $status = 'Pending';
+    }
+
+    if ($company_name === '' || $contact_person === '' || $email === '' || $phone === '') {
+        echo json_encode(['success' => false, 'error' => 'Company name, contact person, login email, and phone are required.']);
+        exit;
+    }
+
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        echo json_encode(['success' => false, 'error' => 'Please enter a valid contact person email address.']);
+        exit;
+    }
+
+    if ($company_email !== '' && !filter_var($company_email, FILTER_VALIDATE_EMAIL)) {
+        echo json_encode(['success' => false, 'error' => 'Please enter a valid company email address.']);
+        exit;
+    }
+
+    $dupStmt = $pdo->prepare("SELECT id FROM company_registrations WHERE email = ? AND id != ? LIMIT 1");
+    $dupStmt->execute([$email, $id]);
+    if ($dupStmt->fetch()) {
+        echo json_encode(['success' => false, 'error' => 'Another company already uses this login email address.']);
+        exit;
+    }
+
+    $vacancies_raw = $_POST['vacancies'] ?? [];
+    $edu_raw       = $_POST['edu_qualifications'] ?? [];
+    $salary_raw    = $_POST['salary_offered'] ?? [];
+    $desc_raw      = $_POST['job_descriptions'] ?? [];
+    $roles_raw     = $_POST['job_roles'] ?? [];
+
+    $vacancies_arr = [];
+    $edu_arr       = [];
+    $salary_arr    = [];
+    $desc_arr      = [];
+    $roles_arr     = [];
+
+    $row_count = max(
+        count((array)$vacancies_raw),
+        count((array)$edu_raw),
+        count((array)$salary_raw),
+        count((array)$desc_raw),
+        count((array)$roles_raw)
+    );
+
+    for ($i = 0; $i < $row_count; $i++) {
+        $v = intval($vacancies_raw[$i] ?? 0);
+        $e = trim($edu_raw[$i] ?? '');
+        $s = trim($salary_raw[$i] ?? '');
+        $d = trim($desc_raw[$i] ?? '');
+        $r = trim($roles_raw[$i] ?? '');
+        if ($v === 0 && $e === '' && $s === '' && $d === '' && $r === '') {
+            continue;
+        }
+        $vacancies_arr[] = max(0, $v);
+        $edu_arr[]       = $e;
+        $salary_arr[]    = $s;
+        $desc_arr[]      = $d;
+        $roles_arr[]     = $r;
+    }
+
+    $vacancies_json = json_encode($vacancies_arr);
+    $edu_json       = json_encode($edu_arr);
+    $salary_json    = json_encode($salary_arr);
+    $desc_json      = json_encode($desc_arr);
+    $roles_json     = json_encode($roles_arr);
+
+    try {
+        $upd = $pdo->prepare("
+            UPDATE company_registrations
+            SET company_name = ?,
+                contact_person = ?,
+                designation = ?,
+                email = ?,
+                phone = ?,
+                website = ?,
+                company_contact_number = ?,
+                company_email = ?,
+                location = ?,
+                state = ?,
+                city = ?,
+                pincode = ?,
+                company_profile = ?,
+                vacancies = ?,
+                edu_qualifications = ?,
+                salary_offered = ?,
+                job_descriptions = ?,
+                job_roles = ?,
+                status = ?
+            WHERE id = ?
+        ");
+        $upd->execute([
+            $company_name,
+            $contact_person,
+            $designation,
+            $email,
+            $phone,
+            $website,
+            $company_contact_number,
+            $company_email,
+            $location,
+            $state,
+            $city,
+            $pincode,
+            $company_profile,
+            $vacancies_json,
+            $edu_json,
+            $salary_json,
+            $desc_json,
+            $roles_json,
+            $status,
+            $id
+        ]);
+        echo json_encode(['success' => true, 'message' => 'Company details updated successfully.']);
+    } catch (Exception $e) {
+        error_log("Company update error (ID {$id}): " . $e->getMessage());
+        echo json_encode(['success' => false, 'error' => 'Failed to update company details.']);
+    }
+    exit;
+}
+
+if ($action === 'delete_company') {
+    if (!has_module_permission('companies', 'delete')) {
+        http_response_code(403);
+        echo json_encode(['success' => false, 'error' => 'Permission denied. Delete access for Companies is required.']);
+        exit;
+    }
+
+    $id = intval($_POST['id'] ?? 0);
+    if ($id <= 0) {
+        echo json_encode(['success' => false, 'error' => 'Invalid company ID.']);
+        exit;
+    }
+
+    try {
+        $pdo->beginTransaction();
+
+        $delInterviews = $pdo->prepare("DELETE FROM company_interviews WHERE company_id = ?");
+        $delInterviews->execute([$id]);
+        $removedInterviews = $delInterviews->rowCount();
+
+        $delCompany = $pdo->prepare("DELETE FROM company_registrations WHERE id = ?");
+        $delCompany->execute([$id]);
+
+        if ($delCompany->rowCount() === 0) {
+            $pdo->rollBack();
+            echo json_encode(['success' => false, 'error' => 'Company record not found.']);
+            exit;
+        }
+
+        $pdo->commit();
+        $msg = 'Company deleted successfully.';
+        if ($removedInterviews > 0) {
+            $msg .= " Removed {$removedInterviews} linked interview record(s).";
+        }
+        echo json_encode(['success' => true, 'message' => $msg, 'removed_interviews' => $removedInterviews]);
+    } catch (Exception $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        error_log("Company delete error (ID {$id}): " . $e->getMessage());
+        echo json_encode(['success' => false, 'error' => 'Failed to delete company record.']);
+    }
+    exit;
+}
+
 echo json_encode(['success' => false, 'error' => 'Invalid action']);

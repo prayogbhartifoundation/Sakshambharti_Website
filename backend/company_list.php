@@ -3,6 +3,8 @@
 $page_title = 'Company Registrations — Admin';
 require_once 'includes/header.php';
 $can_edit_companies = is_super_admin() || has_module_permission('companies', 'edit') || has_module_permission('user_management', 'edit');
+$can_edit_company_details = is_super_admin() || has_module_permission('companies', 'edit');
+$can_delete_companies = is_super_admin() || has_module_permission('companies', 'delete');
 ?>
 <style>
     /* Compact enterprise typography and best-fit aesthetic */
@@ -281,6 +283,166 @@ $can_edit_companies = is_super_admin() || has_module_permission('companies', 'ed
   </div>
 </div>
 
+<!-- Edit Company Modal -->
+<div class="modal fade company-panel-scope" id="editCompanyModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fas fa-edit text-success me-2"></i> Edit Company Registration <span class="text-muted fw-normal" id="editCompanyIdLabel"></span></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <form id="editCompanyForm" onsubmit="submitEditCompany(event)">
+        <div class="modal-body" style="max-height:75vh; overflow-y:auto;">
+          <input type="hidden" id="editCompanyId" name="id">
+
+          <h6 class="text-primary border-bottom pb-2 mb-3">Company Details</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-md-8">
+              <label class="form-label">Name of Company <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="editCompanyName" name="company_name" required>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Approval Status</label>
+              <select class="form-select" id="editStatus" name="status">
+                <option value="Pending">Pending</option>
+                <option value="Approved">Approved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Company Contact Number</label>
+              <input type="text" class="form-control" id="editCompanyPhone" name="company_contact_number">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Company E-mail ID</label>
+              <input type="email" class="form-control" id="editCompanyEmail" name="company_email">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Website</label>
+              <input type="text" class="form-control" id="editWebsite" name="website" placeholder="https://...">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Address / Location</label>
+              <textarea class="form-control" id="editLocation" name="location" rows="2"></textarea>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">State / UT</label>
+              <input type="text" class="form-control" id="editState" name="state">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">City</label>
+              <input type="text" class="form-control" id="editCity" name="city">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">PIN Code</label>
+              <input type="text" class="form-control" id="editPincode" name="pincode" maxlength="10">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Company Profile</label>
+              <textarea class="form-control" id="editCompanyProfile" name="company_profile" rows="2"></textarea>
+            </div>
+          </div>
+
+          <h6 class="text-primary border-bottom pb-2 mb-3">Contact Person Details</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label">Contact Person Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="editContactPerson" name="contact_person" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Designation</label>
+              <input type="text" class="form-control" id="editDesignation" name="designation">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Login E-mail ID <span class="text-danger">*</span></label>
+              <input type="email" class="form-control" id="editEmail" name="email" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Mobile Number <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="editPhone" name="phone" required>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-3">
+            <h6 class="text-primary mb-0">Hiring Requirements</h6>
+            <button type="button" class="btn btn-sm btn-outline-primary" onclick="addEditRequirementRow()">
+              <i class="fas fa-plus me-1"></i> Add Requirement
+            </button>
+          </div>
+          <div id="editRequirementsContainer" class="d-flex flex-column gap-3"></div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-success" id="btnSaveCompanyEdit">
+            <i class="fas fa-save me-1"></i> Save Changes
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<datalist id="editEduSuggestions">
+  <option value="10th Pass"></option>
+  <option value="12th Pass"></option>
+  <option value="Graduate"></option>
+  <option value="Post Graduate"></option>
+  <option value="Diploma"></option>
+  <option value="ITI"></option>
+</datalist>
+
+<datalist id="editRoleSuggestions">
+  <option value="Sales & Marketing"></option>
+  <option value="Business Development"></option>
+  <option value="Finance & Accounts"></option>
+  <option value="BPOs"></option>
+  <option value="IT & Computer Services"></option>
+  <option value="Customer Support"></option>
+  <option value="Training & Coaching"></option>
+  <option value="Health & Hospitality"></option>
+  <option value="Beauty & Fashion"></option>
+  <option value="Stitching & Tailoring"></option>
+  <option value="Front Office"></option>
+  <option value="Housekeeping"></option>
+</datalist>
+
+<!-- Delete Company Confirmation Modal -->
+<div class="modal fade company-panel-scope" id="deleteCompanyModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow-lg rounded-4">
+      <div class="modal-header border-bottom px-4 py-3 bg-white">
+        <div class="d-flex align-items-center">
+          <div class="rounded-circle bg-danger bg-opacity-10 text-danger p-2 me-3 d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+            <i class="fas fa-trash-alt"></i>
+          </div>
+          <div>
+            <h5 class="modal-title fw-bold text-dark mb-0">Delete Company</h5>
+            <small class="text-muted">Permanent removal confirmation</small>
+          </div>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body p-4">
+        <input type="hidden" id="deleteCompanyId">
+        <p class="mb-2">Are you sure you want to permanently delete this company registration?</p>
+        <div class="p-3 bg-light rounded-3 border mb-3">
+          <div class="fw-bold text-dark" id="deleteCompanyName"></div>
+          <div class="small text-muted" id="deleteCompanyMeta"></div>
+        </div>
+        <div class="alert alert-warning py-2 px-3 small mb-0">
+          <i class="fas fa-exclamation-triangle me-1"></i> This will also delete any interview records associated with this company. This action cannot be undone.
+        </div>
+      </div>
+      <div class="modal-footer border-top px-4 py-3 bg-light">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="btnConfirmDeleteCompany" onclick="submitDeleteCompany()">
+          <i class="fas fa-trash-alt me-1"></i> Delete Company
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Reset Company Password Modal -->
 <div class="modal fade" id="resetCompanyPasswordModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
@@ -338,6 +500,8 @@ $can_edit_companies = is_super_admin() || has_module_permission('companies', 'ed
 <script>
 const API = 'api_company_admin.php';
 const CAN_EDIT_COMPANIES = <?= $can_edit_companies ? 'true' : 'false' ?>;
+const CAN_EDIT_COMPANY_DETAILS = <?= $can_edit_company_details ? 'true' : 'false' ?>;
+const CAN_DELETE_COMPANIES = <?= $can_delete_companies ? 'true' : 'false' ?>;
 let companiesData = [];
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -385,7 +549,7 @@ function renderTable(rows) {
             <td>${escapeHtml(r.contact_person)}</td>
             <td><a href="mailto:${escapeHtml(r.email)}">${escapeHtml(r.email)}</a></td>
             <td>${escapeHtml(r.phone)}</td>
-            <td>${r.vacancies}</td>
+            <td>${escapeHtml(r.vacancies)}</td>
             <td>
                 <select class="form-select form-select-sm" style="width: 110px; display:inline-block;" onchange="updateStatus(${r.id}, this.value)">
                     <option value="Pending" ${r.status==='Pending'?'selected':''}>Pending</option>
@@ -395,8 +559,10 @@ function renderTable(rows) {
             </td>
             <td class="text-end text-nowrap">
                 <button class="btn btn-sm btn-outline-info me-1" onclick="viewDetails(${r.id})" title="View Details"><i class="fas fa-eye"></i></button>
+                ${CAN_EDIT_COMPANY_DETAILS ? `<button class="btn btn-sm btn-outline-success me-1" onclick="openEditCompanyModal(${r.id})" title="Edit Company"><i class="fas fa-edit"></i></button>` : ''}
                 <button class="btn btn-sm btn-outline-primary me-1" onclick="openEmailModal(${r.id})" title="Send Email"><i class="fas fa-envelope"></i></button>
-                ${CAN_EDIT_COMPANIES ? `<button class="btn btn-sm btn-outline-warning" onclick="openResetPasswordModal(${r.id})" title="Reset Password"><i class="fas fa-key"></i></button>` : ''}
+                ${CAN_EDIT_COMPANIES ? `<button class="btn btn-sm btn-outline-warning me-1" onclick="openResetPasswordModal(${r.id})" title="Reset Password"><i class="fas fa-key"></i></button>` : ''}
+                ${CAN_DELETE_COMPANIES ? `<button class="btn btn-sm btn-outline-danger" onclick="openDeleteCompanyModal(${r.id})" title="Delete Company"><i class="fas fa-trash-alt"></i></button>` : ''}
             </td>
         `;
         tbody.appendChild(tr);
@@ -664,7 +830,190 @@ function submitResetCompanyPassword() {
     });
 }
 
-function escapeHtml(s) { if (!s && s !== 0) return ''; return String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'); }
+function parseMaybeJsonArray(val) {
+    if (Array.isArray(val)) return val;
+    if (val === null || val === undefined || val === '') return [];
+    const str = String(val).trim();
+    if (str.startsWith('[')) {
+        try {
+            const parsed = JSON.parse(str);
+            if (Array.isArray(parsed)) return parsed;
+        } catch (e) {}
+    }
+    return [str];
+}
+
+function addEditRequirementRow(req = {}) {
+    const container = document.getElementById('editRequirementsContainer');
+    const row = document.createElement('div');
+    row.className = 'p-3 border rounded-3 bg-light position-relative edit-req-row';
+    row.innerHTML = `
+        <button type="button" class="btn btn-sm btn-outline-danger position-absolute top-0 end-0 m-2" onclick="removeEditRequirementRow(this)" title="Remove Requirement">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="row g-2 pe-4">
+            <div class="col-md-3">
+                <label class="form-label">Vacancies</label>
+                <input type="number" class="form-control req-vacancies" name="vacancies[]" min="0" placeholder="e.g. 10">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Educational Qualification</label>
+                <input type="text" class="form-control req-edu" name="edu_qualifications[]" list="editEduSuggestions" placeholder="e.g. Graduate">
+            </div>
+            <div class="col-md-5">
+                <label class="form-label">Salary Offered</label>
+                <input type="text" class="form-control req-salary" name="salary_offered[]" placeholder="e.g. 15,000 - 25,000">
+            </div>
+            <div class="col-md-5">
+                <label class="form-label">Job Role / Preference</label>
+                <input type="text" class="form-control req-role" name="job_roles[]" list="editRoleSuggestions" placeholder="e.g. Sales & Marketing">
+            </div>
+            <div class="col-md-7">
+                <label class="form-label">Job Description &amp; Skills</label>
+                <input type="text" class="form-control req-desc" name="job_descriptions[]" placeholder="Role details & skills">
+            </div>
+        </div>
+    `;
+    row.querySelector('.req-vacancies').value = req.vacancies ?? '';
+    row.querySelector('.req-edu').value = req.edu ?? '';
+    row.querySelector('.req-salary').value = req.salary ?? '';
+    row.querySelector('.req-role').value = req.role ?? '';
+    row.querySelector('.req-desc').value = req.desc ?? '';
+    container.appendChild(row);
+}
+
+function removeEditRequirementRow(btn) {
+    const container = document.getElementById('editRequirementsContainer');
+    const row = btn.closest('.edit-req-row');
+    if (container.querySelectorAll('.edit-req-row').length <= 1) {
+        row.querySelectorAll('input').forEach(inp => inp.value = '');
+        return;
+    }
+    row.remove();
+}
+
+function openEditCompanyModal(id) {
+    const company = companiesData.find(c => Number(c.id) === Number(id));
+    if (!company) return;
+
+    document.getElementById('editCompanyId').value = company.id;
+    document.getElementById('editCompanyIdLabel').textContent = `#${company.id}`;
+    document.getElementById('editCompanyName').value = company.company_name || '';
+    document.getElementById('editStatus').value = ['Pending', 'Approved', 'Rejected'].includes(company.status) ? company.status : 'Pending';
+    document.getElementById('editCompanyPhone').value = company.company_contact_number || '';
+    document.getElementById('editCompanyEmail').value = company.company_email || '';
+    document.getElementById('editWebsite').value = company.website || '';
+    document.getElementById('editLocation').value = company.location || '';
+    document.getElementById('editState').value = company.state || '';
+    document.getElementById('editCity').value = company.city || '';
+    document.getElementById('editPincode').value = company.pincode || '';
+    document.getElementById('editCompanyProfile').value = company.company_profile || '';
+
+    document.getElementById('editContactPerson').value = company.contact_person || '';
+    document.getElementById('editDesignation').value = company.designation || '';
+    document.getElementById('editEmail').value = company.email || '';
+    document.getElementById('editPhone').value = company.phone || '';
+
+    const vacs = parseMaybeJsonArray(company.vacancies);
+    const edus = parseMaybeJsonArray(company.edu_qualifications);
+    const sals = parseMaybeJsonArray(company.salary_offered);
+    const roles = parseMaybeJsonArray(company.job_roles);
+    const descs = parseMaybeJsonArray(company.job_descriptions);
+    const count = Math.max(vacs.length, edus.length, sals.length, roles.length, descs.length, 1);
+
+    const container = document.getElementById('editRequirementsContainer');
+    container.innerHTML = '';
+    for (let i = 0; i < count; i++) {
+        addEditRequirementRow({
+            vacancies: vacs[i] !== undefined ? vacs[i] : '',
+            edu: edus[i] !== undefined ? edus[i] : '',
+            salary: sals[i] !== undefined ? sals[i] : '',
+            role: roles[i] !== undefined ? roles[i] : '',
+            desc: descs[i] !== undefined ? descs[i] : ''
+        });
+    }
+
+    new bootstrap.Modal(document.getElementById('editCompanyModal')).show();
+}
+
+function submitEditCompany(e) {
+    e.preventDefault();
+    const form = document.getElementById('editCompanyForm');
+    const fd = new FormData(form);
+    fd.append('action', 'update_company');
+
+    const btn = document.getElementById('btnSaveCompanyEdit');
+    const ogText = btn.innerHTML;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Saving...';
+    btn.disabled = true;
+
+    fetch(API, { method: 'POST', body: fd })
+    .then(r => r.json())
+    .then(res => {
+        btn.innerHTML = ogText;
+        btn.disabled = false;
+        if (res.success) {
+            bootstrap.Modal.getInstance(document.getElementById('editCompanyModal')).hide();
+            fetchData();
+        } else {
+            alert('Error: ' + (res.error || 'Failed to update company details.'));
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        btn.innerHTML = ogText;
+        btn.disabled = false;
+        alert('Network error while saving company details.');
+    });
+}
+
+function openDeleteCompanyModal(id) {
+    const company = companiesData.find(c => Number(c.id) === Number(id));
+    if (!company) return;
+
+    document.getElementById('deleteCompanyId').value = company.id;
+    document.getElementById('deleteCompanyName').textContent = `${company.company_name} (ID #${company.id})`;
+    document.getElementById('deleteCompanyMeta').textContent = `${company.contact_person || 'N/A'} • ${company.email || 'No email'} • ${company.phone || 'No phone'}`;
+    new bootstrap.Modal(document.getElementById('deleteCompanyModal')).show();
+}
+
+function submitDeleteCompany() {
+    const id = document.getElementById('deleteCompanyId').value;
+    const btn = document.getElementById('btnConfirmDeleteCompany');
+    const ogText = btn.innerHTML;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span> Deleting...';
+    btn.disabled = true;
+
+    const params = new URLSearchParams({ action: 'delete_company', id: id });
+    fetch(API, { method: 'POST', body: params })
+    .then(r => r.json())
+    .then(res => {
+        btn.innerHTML = ogText;
+        btn.disabled = false;
+        if (res.success) {
+            bootstrap.Modal.getInstance(document.getElementById('deleteCompanyModal')).hide();
+            fetchData();
+        } else {
+            alert('Error: ' + (res.error || 'Failed to delete company.'));
+        }
+    })
+    .catch(err => {
+        console.error(err);
+        btn.innerHTML = ogText;
+        btn.disabled = false;
+        alert('Network error while deleting company.');
+    });
+}
+
+function escapeHtml(s) {
+    if (!s && s !== 0) return '';
+    return String(s)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+}
 </script>
 
 <?php require_once 'includes/footer.php'; ?>
