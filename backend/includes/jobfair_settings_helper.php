@@ -28,7 +28,7 @@ function get_jobfair_settings() {
             'address'        => 'Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13, Nearest Metro Station: Jamia Millia Islamia & Sukhdev Vihar, Okhla, New Delhi 110025',
             'contact_person' => 'Shweta / Farhat Ansari',
             'contact_phone'  => '+91 8368924988 / +91 9716505478',
-            'map_link'       => 'https://www.google.com/maps/search/?api=1&query=Jamia+Millia+Islamia+University+Centenary+Gate+Fountain+Park+Gate+No+13+Okhla+New+Delhi+110025'
+            'map_link'       => 'https://maps.app.goo.gl/eqNcMucQmhQoUctu8'
         ]
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 

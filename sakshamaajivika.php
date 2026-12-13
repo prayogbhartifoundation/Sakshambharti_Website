@@ -593,7 +593,7 @@ require_once 'includes/header.php';
                   </div>
                 </div>
               </div>
-              <a href="https://www.google.com/maps/search/?api=1&query=Jamia+Millia+Islamia+University+Centenary+Gate+Fountain+Park+Gate+No+13+Okhla+New+Delhi+110025" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap align-self-center">
+              <a href="https://maps.app.goo.gl/eqNcMucQmhQoUctu8" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap align-self-center">
                 <i class="bi bi-map me-1"></i> View Map
               </a>
             </div>
