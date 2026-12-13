@@ -193,8 +193,8 @@ try {
         'event_name' => !empty($jf_settings['event_name']) ? $jf_settings['event_name'] : 'Swami Vivekananda Aajeevika Mahotsav Job Fair',
         'event_date' => !empty($jf_settings['event_date_formatted']) ? $jf_settings['event_date_formatted'] : '21 January 2027',
         'event_time' => !empty($jf_settings['event_time']) ? $jf_settings['event_time'] : '10:00 AM – 3:00 PM',
-        'event_venue' => 'Near Sukhdev Vihar Metro Station, Okhla, New Delhi – 110025',
-        'nearest_metro' => 'Sukhdev Vihar Metro Station',
+        'event_venue' => 'Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13, Okhla, New Delhi 110025',
+        'nearest_metro' => 'Jamia Millia Islamia & Sukhdev Vihar',
         'event_collaboration' => 'A collaborative initiative by Saksham Bharti Foundation in association with Jamia National Foundation',
         'contact_coordinators' => 'Shweta: +91 8368924988 | Farhat Ansari: +91 9716505478'
     ];

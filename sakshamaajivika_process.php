@@ -342,8 +342,8 @@ $email_placeholders = [
     'event_name' => $jobfair_event_name,
     'event_date' => $jobfair_date_only,
     'event_time' => $jobfair_time_only,
-    'event_venue' => 'Near Sukhdev Vihar Metro Station, Okhla, New Delhi – 110025',
-    'nearest_metro' => 'Sukhdev Vihar Metro Station',
+    'event_venue' => 'Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13, Okhla, New Delhi 110025',
+    'nearest_metro' => 'Jamia Millia Islamia & Sukhdev Vihar',
     'event_collaboration' => 'A collaborative initiative by Saksham Bharti Foundation in association with Jamia National Foundation',
     'contact_coordinators' => 'Shweta: +91 8368924988 | Farhat Ansari: +91 9716505478',
     'qr_code' => "<img src='cid:qrimagecid' alt='Registration QR' style='width:240px;height:240px;border:1px solid #ddd;padding:6px;background:#fff;'>"
@@ -403,7 +403,7 @@ send_jobfair_template_email('candidate_admin_alert_email', $jf_settings['default
       <p><strong>Centre:</strong> <?php echo htmlentities($center); ?></p>
       <p><strong>Date:</strong> <?php echo htmlentities($jobfair_date_only); ?></p>
       <p><strong>Time:</strong> <?php echo htmlentities($jobfair_time_only); ?></p>
-      <p><strong>Venue:</strong> Near Sukhdev Vihar Metro Station, Okhla, New Delhi – 110025<br><small><strong>Nearest Metro Station:</strong> Sukhdev Vihar Metro Station</small></p>
+      <p><strong>Venue:</strong> Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13, Okhla, New Delhi 110025<br><small><strong>Nearest Metro Station:</strong> Jamia Millia Islamia &amp; Sukhdev Vihar</small></p>
       <p><strong>Coordinators:</strong> Shweta (+91 8368924988) &bull; Farhat Ansari (+91 9716505478)</p>
       <p><strong>Submission Date:</strong> <?php echo date('Y-m-d H:i:s'); ?></p>
     </div>

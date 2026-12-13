@@ -25,10 +25,10 @@ function get_jobfair_settings() {
     $default_venues = json_encode([
         [
             'name'           => 'Swami Vivekananda Aajeevika Mahotsav Job Fair (Okhla)',
-            'address'        => 'Near Sukhdev Vihar Metro Station, Okhla, New Delhi – 110025 (Nearest Metro Station: Sukhdev Vihar Metro Station)',
+            'address'        => 'Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13, Nearest Metro Station: Jamia Millia Islamia & Sukhdev Vihar, Okhla, New Delhi 110025',
             'contact_person' => 'Shweta / Farhat Ansari',
             'contact_phone'  => '+91 8368924988 / +91 9716505478',
-            'map_link'       => 'https://www.google.com/maps/search/?api=1&query=Sukhdev+Vihar+Metro+Station+Okhla+New+Delhi+110025'
+            'map_link'       => 'https://www.google.com/maps/search/?api=1&query=Jamia+Millia+Islamia+University+Centenary+Gate+Fountain+Park+Gate+No+13+Okhla+New+Delhi+110025'
         ]
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
@@ -159,8 +159,8 @@ function send_jobfair_template_email($template_key, $to_email, $to_name, $placeh
         'event_name' => $settings['event_name'],
         'event_date' => $settings['event_date_formatted'] ?: $settings['event_date'],
         'event_time' => $settings['event_time'],
-        'event_venue' => 'Near Sukhdev Vihar Metro Station, Okhla, New Delhi – 110025',
-        'nearest_metro' => 'Sukhdev Vihar Metro Station',
+        'event_venue' => 'Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13, Okhla, New Delhi 110025',
+        'nearest_metro' => 'Jamia Millia Islamia & Sukhdev Vihar',
         'event_collaboration' => 'A collaborative initiative by Saksham Bharti Foundation in association with Jamia National Foundation',
         'contact_coordinators' => 'Shweta: +91 8368924988 | Farhat Ansari: +91 9716505478',
         'default_from_name' => $settings['default_from_name'],

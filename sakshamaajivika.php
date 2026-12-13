@@ -522,11 +522,11 @@ require_once 'includes/header.php';
           </div>
           <div class="hero-meta-row">
             <i class="bi bi-geo-alt text-warning mt-1"></i>
-            <div><strong>Venue:</strong> Near Sukhdev Vihar Metro Station, Okhla, New Delhi &ndash; 110025</div>
+            <div><strong>Venue:</strong> Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13, Okhla, New Delhi 110025</div>
           </div>
           <div class="hero-meta-row">
             <i class="bi bi-train-front text-warning mt-1"></i>
-            <div><strong>Metro:</strong> Sukhdev Vihar Metro Station</div>
+            <div><strong>Metro:</strong> Jamia Millia Islamia &amp; Sukhdev Vihar</div>
           </div>
         </div>
       </div>
@@ -585,15 +585,15 @@ require_once 'includes/header.php';
                 <div class="tile-icon"><i class="bi bi-geo-alt-fill"></i></div>
                 <div>
                   <div class="text-muted small fw-semibold text-uppercase">Venue</div>
-                  <div class="fw-bold text-dark">Near Sukhdev Vihar Metro Station</div>
-                  <div class="text-secondary small">Okhla, New Delhi &ndash; 110025</div>
+                  <div class="fw-bold text-dark">Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13</div>
+                  <div class="text-secondary small">Okhla, New Delhi 110025</div>
                   <div class="mt-2 pt-2 border-top small">
                     <i class="bi bi-train-front-fill text-primary me-1"></i>
-                    <strong>Nearest Metro Station:</strong> Sukhdev Vihar Metro Station
+                    <strong>Nearest Metro Station:</strong> Jamia Millia Islamia &amp; Sukhdev Vihar
                   </div>
                 </div>
               </div>
-              <a href="https://www.google.com/maps/search/?api=1&query=Sukhdev+Vihar+Metro+Station+Okhla+New+Delhi+110025" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap align-self-center">
+              <a href="https://www.google.com/maps/search/?api=1&query=Jamia+Millia+Islamia+University+Centenary+Gate+Fountain+Park+Gate+No+13+Okhla+New+Delhi+110025" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap align-self-center">
                 <i class="bi bi-map me-1"></i> View Map
               </a>
             </div>
@@ -673,7 +673,7 @@ require_once 'includes/header.php';
       <div class="col-lg-3">
         <div class="d-flex align-items-center gap-2">
           <span class="step-badge-num">3</span>
-          <div class="small"><strong class="d-block text-dark">Attend &amp; Interview</strong>21 Jan 2027 &bull; Near Sukhdev Vihar Metro</div>
+          <div class="small"><strong class="d-block text-dark">Attend &amp; Interview</strong>21 Jan 2027 &bull; JMI Centenary Gate (Gate No. 13), Okhla</div>
         </div>
       </div>
     </div>

@@ -611,8 +611,8 @@ in association with Jamia National Foundation
 Event Details:
 • Date: 21 January 2027
 • Time: 10:00 AM – 3:00 PM
-• Venue: Near Sukhdev Vihar Metro Station, Okhla, New Delhi – 110025
-• Nearest Metro Station: Sukhdev Vihar Metro Station
+• Venue: Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13, Okhla, New Delhi 110025
+• Nearest Metro Station: Jamia Millia Islamia & Sukhdev Vihar
 
 This event will connect your hiring team with skilled youth, freshers, and vocational candidates across Sales & Marketing, BPO, Business Development, Administration, Finance & Accounts, IT, Data Entry, Beauty Services, and Technical trades.
 
@@ -636,8 +636,8 @@ This is a gentle reminder regarding ${company.company_name}'s participation in S
 
 • Date: 21 January 2027
 • Time: 10:00 AM – 3:00 PM
-• Venue: Near Sukhdev Vihar Metro Station, Okhla, New Delhi – 110025
-• Nearest Metro Station: Sukhdev Vihar Metro Station
+• Venue: Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13, Okhla, New Delhi 110025
+• Nearest Metro Station: Jamia Millia Islamia & Sukhdev Vihar
 
 Please ensure your hiring team arrives 30 minutes prior for desk setup.
 
