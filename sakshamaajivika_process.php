@@ -420,23 +420,6 @@ if (!empty($qr_file) && file_exists($qr_file)) {
         'binary' => $qr_bin,
         'name' => "qr_{$inserted_id}.png",
         'mime' => 'image/png'
-        // Education / Stream / Gender / Experienced
-        '10 वीं' => '10th',
-        '12 वीं' => '12th',
-        '8 वीं' => '8th',
-        'आर्ट्स' => 'Arts',
-        'आर्ट्स एक' => 'Arts',
-        'कॉमर्स' => 'Commerce',
-        'मेडिकल' => 'Medical',
-        'नॉन मेडिकल' => 'Non Medical',
-        'वोकेशनल' => 'Vocational',
-        'स्नातक' => 'Graduation',
-        'स्नातकोत्तर' => 'Post Graduation',
-        'डिप्लोमा' => 'Diploma',
-        'महिला' => 'Female',
-        'पुरुष' => 'Male',
-        'हाँ' => 'Yes',
-        'नहीं' => 'No',
     ];
 }
 
