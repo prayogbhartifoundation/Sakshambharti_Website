@@ -134,7 +134,7 @@ require_once 'includes/header.php';
     .aajivika-hero{
       background: linear-gradient(135deg, #0d142b 0%, #17275c 50%, #2346a6 100%);
       color:#ffffff;
-      padding:48px 0 96px;
+      padding:48px 0 56px;
       position:relative;
       overflow:hidden;
     }
@@ -287,6 +287,7 @@ require_once 'includes/header.php';
 
     /* Event Highlights & Steps */
     .event-highlights-section{
+      margin-top:44px;
       margin-bottom:48px;
     }
     .highlight-card{
@@ -618,7 +619,7 @@ $job_pref_options = [
                       <option value="Nangloi">Nangloi</option>
                       <option value="Dwarka">Dwarka</option>
                       <option value="Noida">Noida</option>
-                      <option value="Sukhdev Vihar Metro Station">Sukhdev Vihar Metro Station</option>
+                      <option value="Jamia Millia Islamia">Jamia Millia Islamia</option>
                       <option value="Others">Others</option>
                     </select>
                     <label for="center">Nearest Saksham Bharti Centre (English Only)<span class="required">*</span></label>
@@ -647,8 +648,8 @@ $job_pref_options = [
                   </div>
                   <div class="mt-2" id="education_other_wrapper" style="display: none;">
                     <div class="form-floating">
-                      <input name="education_other" id="education_other" type="text" class="form-control" placeholder="Specify Educational Qualification">
-                      <label for="education_other">Please specify Qualification <span class="required">*</span></label>
+                      <input name="education_other" id="education_other" type="text" class="form-control" placeholder="Enter Qualification Details">
+                      <label for="education_other" id="education_other_label">Qualification Details (e.g. Degree / Board / Trade / Year)</label>
                     </div>
                   </div>
                 </div>
@@ -668,8 +669,8 @@ $job_pref_options = [
                   </div>
                   <div class="mt-2" id="education_stream_other_wrapper" style="display: none;">
                     <div class="form-floating">
-                      <input name="education_stream_other" id="education_stream_other" type="text" class="form-control" placeholder="Specify Education Stream">
-                      <label for="education_stream_other">Please specify Education Stream <span class="required">*</span></label>
+                      <input name="education_stream_other" id="education_stream_other" type="text" class="form-control" placeholder="Enter Stream Details">
+                      <label for="education_stream_other" id="education_stream_other_label">Education Stream Details (e.g. Subjects / Specialization)</label>
                     </div>
                   </div>
                 </div>
@@ -874,8 +875,8 @@ $job_pref_options = [
           <a href="#regFormSection" class="btn btn-accent-pill">
             <i class="bi bi-pencil-square me-2"></i>Register for the Event
           </a>
-          <a href="#eventDetails" class="btn btn-glass-pill">
-            <i class="bi bi-geo-alt-fill me-2"></i>Event Venue &amp; Schedule
+          <a href="#eventHighlights" class="btn btn-glass-pill">
+            <i class="bi bi-stars me-2"></i>Event Highlights
           </a>
           <a href="#portalInterfaces" class="btn btn-glass-pill">
             <i class="bi bi-grid-3x3-gap-fill me-2"></i>All Portal Links
@@ -922,7 +923,12 @@ $job_pref_options = [
           </div>
           <div class="hero-meta-row">
             <i class="bi bi-geo-alt text-warning mt-1"></i>
-            <div><strong>Venue:</strong> Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13, Okhla, New Delhi 110025</div>
+            <div>
+              <strong>Venue:</strong> Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13, Okhla, New Delhi 110025
+              <div class="mt-1">
+                <a href="https://maps.app.goo.gl/eqNcMucQmhQoUctu8" target="_blank" rel="noopener noreferrer" class="text-warning text-decoration-none small fw-semibold"><i class="bi bi-map me-1"></i>View Map &rarr;</a>
+              </div>
+            </div>
           </div>
           <div class="hero-meta-row">
             <i class="bi bi-train-front text-warning mt-1"></i>
@@ -934,78 +940,8 @@ $job_pref_options = [
   </div>
 </header>
 
-<!-- EVENT COLLABORATION & DETAILS CARD -->
-<section class="content-wrap launch-card-wrap" id="eventDetails">
-  <div class="launch-card">
-    <div class="row align-items-center g-4">
-      <div class="col-lg-5 text-center text-lg-start launch-collab-col">
-        <span class="badge bg-warning text-dark rounded-pill px-3 py-2 mb-2 fw-semibold">
-          <i class="bi bi-megaphone-fill me-1"></i> Official Job Fair
-        </span>
-        <h2 class="fw-bold mb-2" style="color: #121933; font-size: 1.55rem;">Swami Vivekananda Aajeevika Mahotsav Job Fair</h2>
-        <p class="text-muted small mb-2">A collaborative initiative by</p>
-        <div class="d-flex flex-column gap-2 align-items-center align-items-lg-start">
-          <span class="launch-collab-pill">
-            <img src="assets/images/partners/sakashm-bharti-foundation.png" alt="Saksham Bharti Foundation">
-            <span>Saksham Bharti Foundation</span>
-          </span>
-          <span class="text-muted small fw-medium">in association with</span>
-          <div class="d-flex flex-wrap gap-2 align-items-center justify-content-center justify-content-lg-start">
-            <span class="launch-collab-pill">
-              <img src="assets/images/partners/jamia-national-foundation.jpg" alt="Jamia National Foundation">
-              <span>Jamia National Foundation</span>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-lg-7">
-        <div class="row g-3">
-          <div class="col-sm-6">
-            <div class="launch-info-tile d-flex align-items-start gap-3">
-              <div class="tile-icon"><i class="bi bi-calendar-event-fill"></i></div>
-              <div>
-                <div class="text-muted small fw-semibold text-uppercase">Date</div>
-                <div class="fw-bold text-dark fs-6">21 January 2027</div>
-              </div>
-            </div>
-          </div>
-          <div class="col-sm-6">
-            <div class="launch-info-tile d-flex align-items-start gap-3">
-              <div class="tile-icon"><i class="bi bi-clock-fill"></i></div>
-              <div>
-                <div class="text-muted small fw-semibold text-uppercase">Time</div>
-                <div class="fw-bold text-dark fs-6">10:00 AM &ndash; 3:00 PM</div>
-              </div>
-            </div>
-          </div>
-          <div class="col-12">
-            <div class="launch-info-tile d-flex align-items-start gap-3 justify-content-between flex-wrap flex-sm-nowrap">
-              <div class="d-flex align-items-start gap-3">
-                <div class="tile-icon"><i class="bi bi-geo-alt-fill"></i></div>
-                <div>
-                  <div class="text-muted small fw-semibold text-uppercase">Venue</div>
-                  <div class="fw-bold text-dark">Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13</div>
-                  <div class="text-secondary small">Okhla, New Delhi 110025</div>
-                  <div class="mt-2 pt-2 border-top small">
-                    <i class="bi bi-train-front-fill text-primary me-1"></i>
-                    <strong>Nearest Metro Station:</strong> Jamia Millia Islamia &amp; Sukhdev Vihar
-                  </div>
-                </div>
-              </div>
-              <a href="https://maps.app.goo.gl/eqNcMucQmhQoUctu8" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap align-self-center">
-                <i class="bi bi-map me-1"></i> View Map
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- EVENT HIGHLIGHTS & PARTICIPATION FLOW -->
-<section class="content-wrap event-highlights-section">
+<section class="content-wrap event-highlights-section" id="eventHighlights">
   <div class="text-center mb-4">
     <span class="text-uppercase fw-bold small" style="color:#f4a020; letter-spacing:1px;">Why Attend Swami Vivekananda Aajeevika Mahotsav Job Fair</span>
     <h3 class="fw-bold mb-1" style="color:#121933;">Connecting Talent, Skills &amp; Opportunity</h3>
@@ -1061,7 +997,7 @@ $job_pref_options = [
       <div class="col-lg-3">
         <div class="d-flex align-items-center gap-2">
           <span class="step-badge-num">1</span>
-          <div class="small"><strong class="d-block text-dark">Register Online</strong>Fill out the event form below</div>
+          <div class="small"><strong class="d-block text-dark">Register Online</strong>Fill out the event form above</div>
         </div>
       </div>
       <div class="col-lg-3">
@@ -1236,10 +1172,20 @@ $job_pref_options = [
       feedbackEl: 'pinFeedback'
     });
 
-    // Shared handler for "Others" / "Other" select dropdowns
+    // Shared handler for detail / "Others" inputs on select dropdowns
     const otherConfigs = [
-      { selectId: 'education', wrapperId: 'education_other_wrapper', inputId: 'education_other', label: 'Educational Qualification' },
-      { selectId: 'education_stream', wrapperId: 'education_stream_other_wrapper', inputId: 'education_stream_other', label: 'Education Stream' },
+      {
+        selectId: 'education', wrapperId: 'education_other_wrapper', inputId: 'education_other',
+        labelElId: 'education_other_label', label: 'Educational Qualification', showOnAny: true,
+        otherLabelHtml: 'Please specify Qualification <span class="required">*</span>',
+        anyLabelHtml: 'Qualification Details (e.g. Degree / Board / Trade / Year)'
+      },
+      {
+        selectId: 'education_stream', wrapperId: 'education_stream_other_wrapper', inputId: 'education_stream_other',
+        labelElId: 'education_stream_other_label', label: 'Education Stream', showOnAny: true,
+        otherLabelHtml: 'Please specify Education Stream <span class="required">*</span>',
+        anyLabelHtml: 'Education Stream Details (e.g. Subjects / Specialization)'
+      },
       { selectId: 'job_pref_1', wrapperId: 'job_pref_1_other_wrapper', inputId: 'job_pref_1_other', label: 'Job Preference - 1' },
       { selectId: 'job_pref_2', wrapperId: 'job_pref_2_other_wrapper', inputId: 'job_pref_2_other', label: 'Job Preference - 2' },
       { selectId: 'job_pref_3', wrapperId: 'job_pref_3_other_wrapper', inputId: 'job_pref_3_other', label: 'Job Preference - 3' },
@@ -1251,10 +1197,22 @@ $job_pref_options = [
       const wrap = document.getElementById(cfg.wrapperId);
       const inp = document.getElementById(cfg.inputId);
       if (!sel || !wrap || !inp) return;
-      const isOther = (sel.value === 'Other' || sel.value === 'Others');
-      if (isOther) {
+      const val = sel.value;
+      const isOther = (val === 'Other' || val === 'Others');
+      const shouldShow = cfg.showOnAny ? (val !== '') : isOther;
+
+      if (cfg.labelElId) {
+        const lbl = document.getElementById(cfg.labelElId);
+        if (lbl) lbl.innerHTML = isOther ? cfg.otherLabelHtml : cfg.anyLabelHtml;
+      }
+
+      if (shouldShow) {
         wrap.style.display = 'block';
-        inp.setAttribute('required', 'required');
+        if (isOther) {
+          inp.setAttribute('required', 'required');
+        } else {
+          inp.removeAttribute('required');
+        }
         if (focusOnOpen) inp.focus();
       } else {
         wrap.style.display = 'none';

@@ -127,10 +127,14 @@ $hiring_location_raw = $_POST['hiring_location'] ?? [];
 // Process "Other" fields for dropdowns
 $processed_edu = [];
 foreach ($edu_qual_raw as $i => $val) {
-    if ($val === 'Other') {
-        $processed_edu[] = trim($edu_other[$i] ?? '');
+    $v = trim($val);
+    $detail = trim($edu_other[$i] ?? '');
+    if ($v === 'Other') {
+        $processed_edu[] = $detail;
+    } elseif ($v !== '' && $detail !== '') {
+        $processed_edu[] = "{$v} ({$detail})";
     } else {
-        $processed_edu[] = trim($val);
+        $processed_edu[] = $v;
     }
 }
 

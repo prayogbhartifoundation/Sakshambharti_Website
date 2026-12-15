@@ -307,6 +307,7 @@ require_once 'includes/header.php';
                       <select required name="job_type[]" class="form-select notranslate" translate="no">
                         <option value="">Select Type</option>
                         <option value="Permanent">Permanent</option>
+                        <option value="Part Time">Part Time</option>
                         <option value="Internship">Internship</option>
                       </select>
                       <label>Type of Job <span class="required">*</span></label>
@@ -339,7 +340,7 @@ require_once 'includes/header.php';
                       </select>
                       <label>Educational Qualifications <span class="required">*</span></label>
                     </div>
-                    <input type="text" class="form-control mt-2 edu-other d-none" name="edu_qualifications_other[]" placeholder="Specify Qualification">
+                    <input type="text" class="form-control mt-2 edu-other d-none" name="edu_qualifications_other[]" placeholder="Qualification Details (e.g. Specialization / Branch)">
                   </div>
 
                   <div class="col-12 col-md-6">
@@ -436,9 +437,14 @@ require_once 'includes/header.php';
         const eduSelect = block.querySelector('.edu-select');
         const eduOther = block.querySelector('.edu-other');
         eduSelect.addEventListener('change', function() {
-            if(this.value === 'Other') {
+            if (this.value === 'Other') {
                 eduOther.classList.remove('d-none');
                 eduOther.required = true;
+                eduOther.placeholder = 'Specify Qualification *';
+            } else if (this.value !== '') {
+                eduOther.classList.remove('d-none');
+                eduOther.required = false;
+                eduOther.placeholder = 'Qualification Details (Optional, e.g. B.Tech / B.Com / Trade)';
             } else {
                 eduOther.classList.add('d-none');
                 eduOther.required = false;

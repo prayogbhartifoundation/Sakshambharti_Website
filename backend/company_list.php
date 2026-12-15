@@ -934,6 +934,7 @@ function addEditRequirementRow(req = {}) {
                 <select class="form-select req-type" name="job_type[]">
                     <option value="">--</option>
                     <option value="Permanent">Permanent</option>
+                    <option value="Part Time">Part Time</option>
                     <option value="Internship">Internship</option>
                 </select>
             </div>

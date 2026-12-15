@@ -103,7 +103,8 @@ function normalize_hindi_student_value($val) {
         'नांगलोई' => 'Nangloi',
         'द्वारका' => 'Dwarka',
         'नोएडा' => 'Noida',
-        'सुखदेव विहार मेट्रो स्टेशन' => 'Sukhdev Vihar Metro Station',
+        'सुखदेव विहार मेट्रो स्टेशन' => 'Jamia Millia Islamia',
+        'जामिया मिलिया इस्लामिया' => 'Jamia Millia Islamia',
         'अन्य' => 'Others',
         // Job Preferences
         'आईटी और कंप्यूटर सेवाएं' => 'IT & Computer Services',
@@ -141,13 +142,15 @@ function normalize_hindi_student_value($val) {
     return $map[$v] ?? $v;
 }
 
-function resolve_other_option($value, $otherValue) {
+function resolve_other_option($value, $otherValue, $appendDetailOnNonOther = false) {
     $val = normalize_hindi_student_value($value);
+    $other = trim((string)$otherValue);
     if ($val === 'Other' || $val === 'Others') {
-        $other = trim((string)$otherValue);
         if ($other !== '') {
             return clean_text($other);
         }
+    } elseif ($appendDetailOnNonOther && $val !== '' && $other !== '') {
+        return clean_text($val . ' (' . $other . ')');
     }
     return clean_text($val);
 }
@@ -166,8 +169,8 @@ $res_address = clean_text($_POST['res_address'] ?? '');
 $state = clean_text($_POST['state'] ?? '');
 $district = clean_text($_POST['district'] ?? '');
 $center = clean_text(normalize_hindi_student_value($_POST['center'] ?? ''));
-$education = resolve_other_option($_POST['education'] ?? '', $_POST['education_other'] ?? '');
-$education_stream = resolve_other_option($_POST['education_stream'] ?? '', $_POST['education_stream_other'] ?? '');
+$education = resolve_other_option($_POST['education'] ?? '', $_POST['education_other'] ?? '', true);
+$education_stream = resolve_other_option($_POST['education_stream'] ?? '', $_POST['education_stream_other'] ?? '', true);
 $experienced = clean_text($_POST['experienced'] ?? '');
 $experience_details = clean_text($_POST['experience_details'] ?? '');
 $job_pref_1 = resolve_other_option($_POST['job_pref_1'] ?? '', $_POST['job_pref_1_other'] ?? '');
