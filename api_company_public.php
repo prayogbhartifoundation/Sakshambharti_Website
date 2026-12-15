@@ -42,6 +42,15 @@ if (!sb_verify_captcha('company_reg', $captcha_code)) {
 }
 
 $company_name = trim($_POST['company_name'] ?? '');
+$company_form = trim($_POST['company_form'] ?? '');
+if ($company_form === 'Other' || $company_form === 'Others') {
+    $cf_other = trim($_POST['company_form_other'] ?? '');
+    if ($cf_other !== '') {
+        $company_form = $cf_other;
+    }
+}
+$net_worth = trim($_POST['net_worth'] ?? '');
+$employee_count = trim($_POST['employee_count'] ?? '');
 $website = trim($_POST['website'] ?? '');
 $company_contact_number = trim($_POST['company_contact_number'] ?? '');
 $company_email = trim($_POST['company_email'] ?? '');
@@ -105,13 +114,19 @@ $vacancies_raw = $_POST['vacancies'] ?? [];
 $edu_qual_raw = $_POST['edu_qualifications'] ?? [];
 $edu_other = $_POST['edu_qualifications_other'] ?? [];
 $salary_raw = $_POST['salary_offered'] ?? [];
+$salary_min_raw = $_POST['salary_min'] ?? [];
+$salary_max_raw = $_POST['salary_max'] ?? [];
 $job_desc_raw = $_POST['job_descriptions'] ?? [];
 $job_roles_raw = $_POST['job_roles'] ?? [];
 $job_roles_other = $_POST['job_roles_other'] ?? [];
+$nature_of_job_raw = $_POST['nature_of_job'] ?? [];
+$job_type_raw = $_POST['job_type'] ?? [];
+$job_shift_raw = $_POST['job_shift'] ?? [];
+$hiring_location_raw = $_POST['hiring_location'] ?? [];
 
 // Process "Other" fields for dropdowns
 $processed_edu = [];
-foreach($edu_qual_raw as $i => $val) {
+foreach ($edu_qual_raw as $i => $val) {
     if ($val === 'Other') {
         $processed_edu[] = trim($edu_other[$i] ?? '');
     } else {
@@ -120,7 +135,7 @@ foreach($edu_qual_raw as $i => $val) {
 }
 
 $processed_roles = [];
-foreach($job_roles_raw as $i => $val) {
+foreach ($job_roles_raw as $i => $val) {
     if ($val === 'Other') {
         $processed_roles[] = trim($job_roles_other[$i] ?? '');
     } else {
@@ -128,16 +143,38 @@ foreach($job_roles_raw as $i => $val) {
     }
 }
 
+// Build Salary Range array cleanly (compatible with legacy salary_offered[])
+$processed_salaries = [];
+$req_count = max(count((array)$job_roles_raw), count((array)$vacancies_raw), count((array)$salary_raw), count((array)$salary_min_raw), count((array)$salary_max_raw));
+for ($i = 0; $i < $req_count; $i++) {
+    $s_min = trim((string)($salary_min_raw[$i] ?? ''));
+    $s_max = trim((string)($salary_max_raw[$i] ?? ''));
+    $s_raw = trim((string)($salary_raw[$i] ?? ''));
+    if ($s_min !== '' && $s_max !== '') {
+        $processed_salaries[] = "₹{$s_min} - ₹{$s_max}";
+    } elseif ($s_min !== '') {
+        $processed_salaries[] = "From ₹{$s_min}";
+    } elseif ($s_max !== '') {
+        $processed_salaries[] = "Up to ₹{$s_max}";
+    } else {
+        $processed_salaries[] = $s_raw;
+    }
+}
+
 $vacancies_json = json_encode(array_map('intval', (array)$vacancies_raw));
 $edu_json = json_encode($processed_edu);
-$salary_json = json_encode(array_map('trim', (array)$salary_raw));
+$salary_json = json_encode($processed_salaries);
 $job_desc_json = json_encode(array_map('trim', (array)$job_desc_raw));
 $job_roles_json = json_encode($processed_roles);
+$nature_of_job_json = json_encode(array_map('trim', (array)$nature_of_job_raw));
+$job_type_json = json_encode(array_map('trim', (array)$job_type_raw));
+$job_shift_json = json_encode(array_map('trim', (array)$job_shift_raw));
+$hiring_location_json = json_encode(array_map('trim', (array)$hiring_location_raw));
 
 $password = trim($_POST['password'] ?? '');
 
-if (empty($company_name) || empty($contact_person) || empty($email) || empty($phone) || empty($raw_address) || empty($processed_roles[0]) || empty($password)) {
-    echo json_encode(['success' => false, 'error' => 'Please fill in all mandatory fields, including a password.']);
+if (empty($company_name) || empty($company_form) || empty($contact_person) || empty($email) || empty($phone) || empty($raw_address) || empty($processed_roles[0]) || empty(trim((string)($nature_of_job_raw[0] ?? ''))) || empty(trim((string)($job_type_raw[0] ?? ''))) || empty(trim((string)($job_shift_raw[0] ?? ''))) || empty(trim((string)($hiring_location_raw[0] ?? ''))) || empty($password)) {
+    echo json_encode(['success' => false, 'error' => 'Please fill in all mandatory fields, including form of company, hiring requirements, and password.']);
     exit;
 }
 
@@ -154,17 +191,24 @@ $hashed_password = password_hash($password, PASSWORD_DEFAULT);
 try {
     $stmt = $pdo->prepare("
         INSERT INTO company_registrations 
-        (company_name, contact_person, email, phone, website, job_roles, vacancies, location, state, city, pincode, status, company_contact_number, company_email, designation, company_profile, edu_qualifications, salary_offered, job_descriptions, password) 
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Pending', ?, ?, ?, ?, ?, ?, ?, ?)
+        (company_name, company_form, net_worth, employee_count, contact_person, email, phone, website, job_roles, nature_of_job, job_type, job_shift, hiring_location, vacancies, location, state, city, pincode, status, company_contact_number, company_email, designation, company_profile, edu_qualifications, salary_offered, job_descriptions, password) 
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'Pending', ?, ?, ?, ?, ?, ?, ?, ?)
     ");
     
     $stmt->execute([
         $company_name,
+        $company_form,
+        $net_worth,
+        $employee_count,
         $contact_person,
         $email,
         $phone,
         $website,
         $job_roles_json,
+        $nature_of_job_json,
+        $job_type_json,
+        $job_shift_json,
+        $hiring_location_json,
         $vacancies_json,
         $location,
         $state,

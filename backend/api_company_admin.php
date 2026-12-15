@@ -174,6 +174,9 @@ if ($action === 'update_company') {
     }
 
     $company_name           = trim($_POST['company_name'] ?? '');
+    $company_form           = trim($_POST['company_form'] ?? '');
+    $net_worth              = trim($_POST['net_worth'] ?? '');
+    $employee_count         = trim($_POST['employee_count'] ?? '');
     $contact_person         = trim($_POST['contact_person'] ?? '');
     $designation            = trim($_POST['designation'] ?? '');
     $email                  = trim($_POST['email'] ?? '');
@@ -215,52 +218,79 @@ if ($action === 'update_company') {
         exit;
     }
 
-    $vacancies_raw = $_POST['vacancies'] ?? [];
-    $edu_raw       = $_POST['edu_qualifications'] ?? [];
-    $salary_raw    = $_POST['salary_offered'] ?? [];
-    $desc_raw      = $_POST['job_descriptions'] ?? [];
-    $roles_raw     = $_POST['job_roles'] ?? [];
+    $vacancies_raw       = $_POST['vacancies'] ?? [];
+    $edu_raw             = $_POST['edu_qualifications'] ?? [];
+    $salary_raw          = $_POST['salary_offered'] ?? [];
+    $desc_raw            = $_POST['job_descriptions'] ?? [];
+    $roles_raw           = $_POST['job_roles'] ?? [];
+    $nature_raw          = $_POST['nature_of_job'] ?? [];
+    $job_type_raw        = $_POST['job_type'] ?? [];
+    $job_shift_raw       = $_POST['job_shift'] ?? [];
+    $hiring_loc_raw      = $_POST['hiring_location'] ?? [];
 
-    $vacancies_arr = [];
-    $edu_arr       = [];
-    $salary_arr    = [];
-    $desc_arr      = [];
-    $roles_arr     = [];
+    $vacancies_arr  = [];
+    $edu_arr        = [];
+    $salary_arr     = [];
+    $desc_arr       = [];
+    $roles_arr      = [];
+    $nature_arr     = [];
+    $job_type_arr   = [];
+    $job_shift_arr  = [];
+    $hiring_loc_arr = [];
 
     $row_count = max(
         count((array)$vacancies_raw),
         count((array)$edu_raw),
         count((array)$salary_raw),
         count((array)$desc_raw),
-        count((array)$roles_raw)
+        count((array)$roles_raw),
+        count((array)$nature_raw),
+        count((array)$job_type_raw),
+        count((array)$job_shift_raw),
+        count((array)$hiring_loc_raw)
     );
 
     for ($i = 0; $i < $row_count; $i++) {
-        $v = intval($vacancies_raw[$i] ?? 0);
-        $e = trim($edu_raw[$i] ?? '');
-        $s = trim($salary_raw[$i] ?? '');
-        $d = trim($desc_raw[$i] ?? '');
-        $r = trim($roles_raw[$i] ?? '');
-        if ($v === 0 && $e === '' && $s === '' && $d === '' && $r === '') {
+        $v  = intval($vacancies_raw[$i] ?? 0);
+        $e  = trim($edu_raw[$i] ?? '');
+        $s  = trim($salary_raw[$i] ?? '');
+        $d  = trim($desc_raw[$i] ?? '');
+        $r  = trim($roles_raw[$i] ?? '');
+        $n  = trim($nature_raw[$i] ?? '');
+        $jt = trim($job_type_raw[$i] ?? '');
+        $js = trim($job_shift_raw[$i] ?? '');
+        $hl = trim($hiring_loc_raw[$i] ?? '');
+        if ($v === 0 && $e === '' && $s === '' && $d === '' && $r === '' && $n === '' && $jt === '' && $js === '' && $hl === '') {
             continue;
         }
-        $vacancies_arr[] = max(0, $v);
-        $edu_arr[]       = $e;
-        $salary_arr[]    = $s;
-        $desc_arr[]      = $d;
-        $roles_arr[]     = $r;
+        $vacancies_arr[]  = max(0, $v);
+        $edu_arr[]        = $e;
+        $salary_arr[]     = $s;
+        $desc_arr[]       = $d;
+        $roles_arr[]      = $r;
+        $nature_arr[]     = $n;
+        $job_type_arr[]   = $jt;
+        $job_shift_arr[]  = $js;
+        $hiring_loc_arr[] = $hl;
     }
 
-    $vacancies_json = json_encode($vacancies_arr);
-    $edu_json       = json_encode($edu_arr);
-    $salary_json    = json_encode($salary_arr);
-    $desc_json      = json_encode($desc_arr);
-    $roles_json     = json_encode($roles_arr);
+    $vacancies_json  = json_encode($vacancies_arr);
+    $edu_json        = json_encode($edu_arr);
+    $salary_json     = json_encode($salary_arr);
+    $desc_json       = json_encode($desc_arr);
+    $roles_json      = json_encode($roles_arr);
+    $nature_json     = json_encode($nature_arr);
+    $job_type_json   = json_encode($job_type_arr);
+    $job_shift_json  = json_encode($job_shift_arr);
+    $hiring_loc_json = json_encode($hiring_loc_arr);
 
     try {
         $upd = $pdo->prepare("
             UPDATE company_registrations
             SET company_name = ?,
+                company_form = ?,
+                net_worth = ?,
+                employee_count = ?,
                 contact_person = ?,
                 designation = ?,
                 email = ?,
@@ -278,11 +308,18 @@ if ($action === 'update_company') {
                 salary_offered = ?,
                 job_descriptions = ?,
                 job_roles = ?,
+                nature_of_job = ?,
+                job_type = ?,
+                job_shift = ?,
+                hiring_location = ?,
                 status = ?
             WHERE id = ?
         ");
         $upd->execute([
             $company_name,
+            $company_form,
+            $net_worth,
+            $employee_count,
             $contact_person,
             $designation,
             $email,
@@ -300,6 +337,10 @@ if ($action === 'update_company') {
             $salary_json,
             $desc_json,
             $roles_json,
+            $nature_json,
+            $job_type_json,
+            $job_shift_json,
+            $hiring_loc_json,
             $status,
             $id
         ]);

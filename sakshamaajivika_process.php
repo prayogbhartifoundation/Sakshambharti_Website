@@ -89,6 +89,52 @@ function clean_text($v) {
     return htmlspecialchars(trim($v), ENT_QUOTES, 'UTF-8');
 }
 
+function normalize_hindi_student_value($val) {
+    $v = trim((string)$val);
+    if ($v === '') return '';
+    static $map = [
+        // Centers
+        'रघुबीर नगर' => 'Raghubir Nagar',
+        'रघुवीर नगर' => 'Raghubir Nagar',
+        'रणजीत विहार' => 'Ranjeet Vihar',
+        'रंजीत विहार' => 'Ranjeet Vihar',
+        'विकास नगर' => 'Vikas Nagar',
+        'आया नगर' => 'Aya Nagar',
+        'नांगलोई' => 'Nangloi',
+        'द्वारका' => 'Dwarka',
+        'नोएडा' => 'Noida',
+        'सुखदेव विहार मेट्रो स्टेशन' => 'Sukhdev Vihar Metro Station',
+        'अन्य' => 'Others',
+        // Job Preferences
+        'आईटी और कंप्यूटर सेवाएं' => 'IT & Computer Services',
+        'बीपीओ' => 'BPO (Telemarketing)',
+        'बीपीओ (टेलीमार्केटिंग)' => 'BPO (Telemarketing)',
+        'सेल्स एंड मार्केटिंग' => 'Sales & Marketing',
+        'ग्राहक सहायता' => 'Customer Support',
+        'फ्रंट ऑफिस' => 'Front Office',
+        'फाइनेंस और अकाउंट्स' => 'Accounts',
+        'अकाउंट्स' => 'Accounts',
+        'प्रशिक्षण और कोचिंग' => 'Training & Coaching',
+        'स्वास्थ्य एवं आतिथ्य' => 'Health & Hospitality',
+        'सौंदर्य एवं फैशन' => 'Beauty',
+        'सौंदर्य और फैशन' => 'Beauty',
+        'सिलाई और कढ़ाई' => 'Stitching & Tailoring',
+        'हाउसकीपिंग' => 'Housekeeping',
+    ];
+    return $map[$v] ?? $v;
+}
+
+function resolve_other_option($value, $otherValue) {
+    $val = normalize_hindi_student_value($value);
+    if ($val === 'Other' || $val === 'Others') {
+        $other = trim((string)$otherValue);
+        if ($other !== '') {
+            return clean_text($other);
+        }
+    }
+    return clean_text($val);
+}
+
 // collect POST safely
 $name  = clean_text($_POST['name'] ?? '');
 $email = clean_text($_POST['email'] ?? '');
@@ -97,31 +143,31 @@ $pin_code = trim($_POST['pin_code'] ?? '');
 $aadhar_number = trim($_POST['aadhar_number'] ?? '');
 $father_name = clean_text($_POST['father_name'] ?? '');
 $dob = $_POST['dob'] ?? '';
-$gender = $_POST['gender'] ?? '';
+$gender = clean_text(normalize_hindi_student_value($_POST['gender'] ?? ''));
 $category = clean_text($_POST['category'] ?? 'General');
 $res_address = clean_text($_POST['res_address'] ?? '');
 $state = clean_text($_POST['state'] ?? '');
 $district = clean_text($_POST['district'] ?? '');
-$center = $_POST['center'] ?? '';
-$education = $_POST['education'] ?? '';
-$education_stream = clean_text($_POST['education_stream'] ?? '');
-$experienced = $_POST['experienced'] ?? '';
+$center = clean_text(normalize_hindi_student_value($_POST['center'] ?? ''));
+$education = resolve_other_option($_POST['education'] ?? '', $_POST['education_other'] ?? '');
+$education_stream = resolve_other_option($_POST['education_stream'] ?? '', $_POST['education_stream_other'] ?? '');
+$experienced = clean_text($_POST['experienced'] ?? '');
 $experience_details = clean_text($_POST['experience_details'] ?? '');
-$job_pref_1 = $_POST['job_pref_1'] ?? '';
-$job_pref_2 = $_POST['job_pref_2'] ?? '';
-$job_pref_3 = $_POST['job_pref_3'] ?? '';
-$reference_by = trim($_POST['reference_by'] ?? '');
-if ($reference_by === 'Other' || $reference_by === 'Others') {
-    $ref_other = trim($_POST['reference_by_other'] ?? '');
-    if (!empty($ref_other)) {
-        $reference_by = clean_text($ref_other);
-    }
-}
+$job_pref_1 = resolve_other_option($_POST['job_pref_1'] ?? '', $_POST['job_pref_1_other'] ?? '');
+$job_pref_2 = resolve_other_option($_POST['job_pref_2'] ?? '', $_POST['job_pref_2_other'] ?? '');
+$job_pref_3 = resolve_other_option($_POST['job_pref_3'] ?? '', $_POST['job_pref_3_other'] ?? '');
+$reference_by = resolve_other_option($_POST['reference_by'] ?? '', $_POST['reference_by_other'] ?? '');
 $other_notes = clean_text($_POST['other_notes'] ?? '');
 $decl_date = $_POST['decl_date'] ?? '';
 $decl_place = clean_text($_POST['decl_place'] ?? '');
 $amount = isset($_POST['amount']) ? intval($_POST['amount']) : 0;
 $age = 0;
+
+// Enforce English-only location/address fields on student submission
+if (preg_match('/\p{Devanagari}/u', $res_address) || preg_match('/\p{Devanagari}/u', $decl_place) || preg_match('/\p{Devanagari}/u', $center) || preg_match('/\p{Devanagari}/u', $state)) {
+    http_response_code(400);
+    exit('Error: Location, centre, and address fields must be submitted in English only.');
+}
 
 // -----------------------------------------
 // 1. Phone Validation (+91 pre-filled / Indian Mobile)

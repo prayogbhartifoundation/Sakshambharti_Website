@@ -210,6 +210,18 @@ $can_delete_companies = is_super_admin() || has_module_permission('companies', '
           <div class="col-sm-8 fw-bold" id="viewCompanyName"></div>
         </div>
         <div class="row mb-3">
+          <div class="col-sm-4 text-muted">Form of Company</div>
+          <div class="col-sm-8" id="viewCompanyForm"></div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-sm-4 text-muted">Net Worth</div>
+          <div class="col-sm-8" id="viewNetWorth"></div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-sm-4 text-muted">No. of Employees</div>
+          <div class="col-sm-8" id="viewEmployeeCount"></div>
+        </div>
+        <div class="row mb-3">
           <div class="col-sm-4 text-muted">Company Contact Number</div>
           <div class="col-sm-8" id="viewCompanyPhone"></div>
         </div>
@@ -269,6 +281,22 @@ $can_delete_companies = is_super_admin() || has_module_permission('companies', '
           <div class="col-sm-4 text-muted">General Job Preferences</div>
           <div class="col-sm-8" id="viewJobRoles"></div>
         </div>
+        <div class="row mb-3">
+          <div class="col-sm-4 text-muted">Nature of Job</div>
+          <div class="col-sm-8" id="viewNatureOfJob"></div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-sm-4 text-muted">Type of Job</div>
+          <div class="col-sm-8" id="viewJobType"></div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-sm-4 text-muted">Work Shift</div>
+          <div class="col-sm-8" id="viewJobShift"></div>
+        </div>
+        <div class="row mb-3">
+          <div class="col-sm-4 text-muted">Hiring Location Address</div>
+          <div class="col-sm-8" id="viewHiringLocation"></div>
+        </div>
 
         <h6 class="text-primary border-bottom pb-2 mt-4 mb-3">System</h6>
         <div class="row mb-3">
@@ -308,6 +336,18 @@ $can_delete_companies = is_super_admin() || has_module_permission('companies', '
                 <option value="Approved">Approved</option>
                 <option value="Rejected">Rejected</option>
               </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Form of Company</label>
+              <input type="text" class="form-control" id="editCompanyForm" name="company_form" list="editCompanyFormSuggestions" placeholder="Partnership / Private Ltd. / Public Limited">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">Net Worth of Company</label>
+              <input type="text" class="form-control" id="editNetWorth" name="net_worth" placeholder="e.g. ₹50 Lakhs">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label">No. of Employees</label>
+              <input type="text" class="form-control" id="editEmployeeCount" name="employee_count" placeholder="e.g. 50">
             </div>
             <div class="col-md-4">
               <label class="form-label">Company Contact Number</label>
@@ -391,19 +431,29 @@ $can_delete_companies = is_super_admin() || has_module_permission('companies', '
   <option value="ITI"></option>
 </datalist>
 
+<datalist id="editCompanyFormSuggestions">
+  <option value="Partnership"></option>
+  <option value="Private Ltd."></option>
+  <option value="Public Limited"></option>
+  <option value="Sole Proprietorship"></option>
+  <option value="LLP"></option>
+  <option value="Trust / NGO / Society"></option>
+</datalist>
+
 <datalist id="editRoleSuggestions">
-  <option value="Sales & Marketing"></option>
-  <option value="Business Development"></option>
-  <option value="Finance & Accounts"></option>
-  <option value="BPOs"></option>
   <option value="IT & Computer Services"></option>
+  <option value="BPO (Telemarketing)"></option>
+  <option value="Sales & Marketing"></option>
   <option value="Customer Support"></option>
+  <option value="Front Office"></option>
+  <option value="Accounts"></option>
   <option value="Training & Coaching"></option>
   <option value="Health & Hospitality"></option>
-  <option value="Beauty & Fashion"></option>
+  <option value="Beauty"></option>
+  <option value="Fashion"></option>
   <option value="Stitching & Tailoring"></option>
-  <option value="Front Office"></option>
   <option value="Housekeeping"></option>
+  <option value="Others"></option>
 </datalist>
 
 <!-- Delete Company Confirmation Modal -->
@@ -614,7 +664,7 @@ Event Details:
 • Venue: Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13, Okhla, New Delhi 110025
 • Nearest Metro Station: Jamia Millia Islamia & Sukhdev Vihar
 
-This event will connect your hiring team with skilled youth, freshers, and vocational candidates across Sales & Marketing, BPO, Business Development, Administration, Finance & Accounts, IT, Data Entry, Beauty Services, and Technical trades.
+This event will connect your hiring team with skilled youth, freshers, and vocational candidates across IT & Computer Services, BPO (Telemarketing), Sales & Marketing, Customer Support, Front Office, Accounts, Training & Coaching, Health & Hospitality, Beauty, Fashion, Stitching & Tailoring, and Housekeeping.
 
 We have created a dedicated Company Portal for you to search candidates, scan QR passes, and update interview statuses during the event:
 Dashboard URL: https://www.sakshambharti.org/company_login.php
@@ -699,6 +749,9 @@ function viewDetails(id) {
     if (!company) return;
     
     document.getElementById('viewCompanyName').textContent = company.company_name;
+    document.getElementById('viewCompanyForm').textContent = company.company_form || 'N/A';
+    document.getElementById('viewNetWorth').textContent = company.net_worth || 'N/A';
+    document.getElementById('viewEmployeeCount').textContent = company.employee_count || 'N/A';
     document.getElementById('viewCompanyPhone').textContent = company.company_contact_number || 'N/A';
     document.getElementById('viewCompanyEmail').textContent = company.company_email || 'N/A';
     document.getElementById('viewWebsite').innerHTML = company.website ? `<a href="${escapeHtml(company.website)}" target="_blank">${escapeHtml(company.website)}</a>` : 'N/A';
@@ -715,6 +768,10 @@ function viewDetails(id) {
     document.getElementById('viewSalary').textContent = company.salary_offered || 'N/A';
     document.getElementById('viewJobDesc').textContent = company.job_descriptions || 'N/A';
     document.getElementById('viewJobRoles').textContent = company.job_roles;
+    document.getElementById('viewNatureOfJob').textContent = company.nature_of_job || 'N/A';
+    document.getElementById('viewJobType').textContent = company.job_type || 'N/A';
+    document.getElementById('viewJobShift').textContent = company.job_shift || 'N/A';
+    document.getElementById('viewHiringLocation').textContent = company.hiring_location || 'N/A';
     
     document.getElementById('viewDate').textContent = new Date(company.created_at).toLocaleString();
     
@@ -861,12 +918,37 @@ function addEditRequirementRow(req = {}) {
                 <input type="text" class="form-control req-edu" name="edu_qualifications[]" list="editEduSuggestions" placeholder="e.g. Graduate">
             </div>
             <div class="col-md-5">
-                <label class="form-label">Salary Offered</label>
-                <input type="text" class="form-control req-salary" name="salary_offered[]" placeholder="e.g. 15,000 - 25,000">
+                <label class="form-label">Salary Range Offered</label>
+                <input type="text" class="form-control req-salary" name="salary_offered[]" placeholder="e.g. ₹15,000 - ₹25,000">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Category / Job Role</label>
+                <input type="text" class="form-control req-role" name="job_roles[]" list="editRoleSuggestions" placeholder="e.g. IT & Computer Services">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Nature of Job</label>
+                <input type="text" class="form-control req-nature" name="nature_of_job[]" placeholder="e.g. Desk / Field / Technical">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Job Type</label>
+                <select class="form-select req-type" name="job_type[]">
+                    <option value="">--</option>
+                    <option value="Permanent">Permanent</option>
+                    <option value="Internship">Internship</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label">Work Shift</label>
+                <select class="form-select req-shift" name="job_shift[]">
+                    <option value="">--</option>
+                    <option value="Normal Shift">Normal Shift</option>
+                    <option value="Night Shift">Night Shift</option>
+                    <option value="Part-Time">Part-Time</option>
+                </select>
             </div>
             <div class="col-md-5">
-                <label class="form-label">Job Role / Preference</label>
-                <input type="text" class="form-control req-role" name="job_roles[]" list="editRoleSuggestions" placeholder="e.g. Sales & Marketing">
+                <label class="form-label">Hiring Location Address</label>
+                <input type="text" class="form-control req-hiring-loc" name="hiring_location[]" placeholder="Job / Interview location address">
             </div>
             <div class="col-md-7">
                 <label class="form-label">Job Description &amp; Skills</label>
@@ -878,6 +960,10 @@ function addEditRequirementRow(req = {}) {
     row.querySelector('.req-edu').value = req.edu ?? '';
     row.querySelector('.req-salary').value = req.salary ?? '';
     row.querySelector('.req-role').value = req.role ?? '';
+    row.querySelector('.req-nature').value = req.nature ?? '';
+    row.querySelector('.req-type').value = req.job_type ?? '';
+    row.querySelector('.req-shift').value = req.job_shift ?? '';
+    row.querySelector('.req-hiring-loc').value = req.hiring_loc ?? '';
     row.querySelector('.req-desc').value = req.desc ?? '';
     container.appendChild(row);
 }
@@ -886,7 +972,7 @@ function removeEditRequirementRow(btn) {
     const container = document.getElementById('editRequirementsContainer');
     const row = btn.closest('.edit-req-row');
     if (container.querySelectorAll('.edit-req-row').length <= 1) {
-        row.querySelectorAll('input').forEach(inp => inp.value = '');
+        row.querySelectorAll('input, select').forEach(inp => inp.value = '');
         return;
     }
     row.remove();
@@ -900,6 +986,9 @@ function openEditCompanyModal(id) {
     document.getElementById('editCompanyIdLabel').textContent = `#${company.id}`;
     document.getElementById('editCompanyName').value = company.company_name || '';
     document.getElementById('editStatus').value = ['Pending', 'Approved', 'Rejected'].includes(company.status) ? company.status : 'Pending';
+    document.getElementById('editCompanyForm').value = company.company_form || '';
+    document.getElementById('editNetWorth').value = company.net_worth || '';
+    document.getElementById('editEmployeeCount').value = company.employee_count || '';
     document.getElementById('editCompanyPhone').value = company.company_contact_number || '';
     document.getElementById('editCompanyEmail').value = company.company_email || '';
     document.getElementById('editWebsite').value = company.website || '';
@@ -919,7 +1008,11 @@ function openEditCompanyModal(id) {
     const sals = parseMaybeJsonArray(company.salary_offered);
     const roles = parseMaybeJsonArray(company.job_roles);
     const descs = parseMaybeJsonArray(company.job_descriptions);
-    const count = Math.max(vacs.length, edus.length, sals.length, roles.length, descs.length, 1);
+    const natures = parseMaybeJsonArray(company.nature_of_job);
+    const types = parseMaybeJsonArray(company.job_type);
+    const shifts = parseMaybeJsonArray(company.job_shift);
+    const hLocs = parseMaybeJsonArray(company.hiring_location);
+    const count = Math.max(vacs.length, edus.length, sals.length, roles.length, descs.length, natures.length, types.length, shifts.length, hLocs.length, 1);
 
     const container = document.getElementById('editRequirementsContainer');
     container.innerHTML = '';
@@ -929,7 +1022,11 @@ function openEditCompanyModal(id) {
             edu: edus[i] !== undefined ? edus[i] : '',
             salary: sals[i] !== undefined ? sals[i] : '',
             role: roles[i] !== undefined ? roles[i] : '',
-            desc: descs[i] !== undefined ? descs[i] : ''
+            desc: descs[i] !== undefined ? descs[i] : '',
+            nature: natures[i] !== undefined ? natures[i] : '',
+            job_type: types[i] !== undefined ? types[i] : '',
+            job_shift: shifts[i] !== undefined ? shifts[i] : '',
+            hiring_loc: hLocs[i] !== undefined ? hLocs[i] : ''
         });
     }
 

@@ -331,10 +331,12 @@ require_once 'includes/header.php';
       flex-shrink:0;
     }
     .section-divider-header{
+      padding-top:26px;
+      margin-top:0;
+      margin-bottom:18px;
+    }
+    .aajivika-hero-top-border{
       border-top:1px solid #e2e8f0;
-      padding-top:42px;
-      margin-top:12px;
-      margin-bottom:24px;
     }
 
     /* Portal Interfaces Grid (after form) */
@@ -451,8 +453,406 @@ require_once 'includes/header.php';
   </div>
 </section>
 
+<?php
+$job_pref_options = [
+    'IT & Computer Services',
+    'BPO (Telemarketing)',
+    'Sales & Marketing',
+    'Customer Support',
+    'Front Office',
+    'Accounts',
+    'Training & Coaching',
+    'Health & Hospitality',
+    'Beauty',
+    'Fashion',
+    'Stitching & Tailoring',
+    'Housekeeping',
+    'Others',
+];
+?>
+
+<!-- CANDIDATE REGISTRATION SECTION (MOVED TO TOP BELOW PARTNER LOGOS) -->
+<section class="content-wrap section-divider-header" id="regFormSection">
+  <div class="text-center text-lg-start mb-2">
+    <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2 mb-2 fw-semibold">
+      <i class="bi bi-person-badge me-1"></i> Event Registration Form
+    </span>
+    <h1 class="fw-bold mb-1" style="color:#121933; font-size:1.75rem;">Register for Swami Vivekananda Aajeevika Mahotsav Job Fair</h1>
+    <p class="text-muted small mb-0">Complete your candidate registration below to reserve your seat and generate your digital QR pass.</p>
+  </div>
+</section>
+
+  <!-- MAIN -->
+  <main class="content-wrap mb-5">
+    <div class="row g-4">
+      <!-- FORM column -->
+      <div class="col-12 col-lg-7">
+        <div class="card card-modern p-3 p-md-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h5 class="mb-0">Job Registration Form</h5>
+              <div class="muted-sm">All fields marked with * are mandatory.</div>
+            </div>
+          </div>
+
+          <form id="regForm" method="POST" action="sakshamaajivika_process.php" novalidate>
+            <!-- PERSONAL DETAILS -->
+            <div class="mb-3">
+              <div class="form-section-title"><i class="bi bi-person-circle"></i> Personal Details</div>
+              <div class="row g-2">
+                <div class="col-12 col-md-6">
+                  <div class="form-floating">
+                    <input required name="name" type="text" class="form-control" id="name" placeholder="Full name">
+                    <label for="name">Full Name (पूरा नाम लिखें ) <span class="required">*</span></label>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <div class="form-floating">
+                    <input name="email" type="email" class="form-control" id="email" placeholder="name@example.com">
+                    <label for="email">Email ID (ईमेल आईडी)</label>
+                  </div>
+                  <div id="emailFeedback" class="small mt-1"></div>
+                </div>
+
+                <div class="col-12 col-md-6 mt-2 mt-md-0">
+                  <div class="input-group">
+                    <span class="input-icon input-group-text bg-white border-end-0"><i class="bi bi-telephone-fill"></i></span>
+                    <div class="form-floating flex-grow-1">
+                      <input required id="phone" name="phone" type="tel" class="form-control border-start-0" value="+91 " placeholder="+91 9XXXXXXXXX" aria-describedby="phoneHelp" maxlength="15">
+                      <label for="phone">Contact Number (फोन) <span class="required">*</span></label>
+                    </div>
+                  </div>
+                  <div id="phoneHelp" class="form-text muted-sm">Pre-filled with <code>+91</code>. Enter 10-digit Indian mobile number.</div>
+                </div>
+
+                <div class="col-12 col-md-6 mt-2">
+                  <div class="form-floating">
+                    <input required name="father_name" type="text" class="form-control" id="father_name" placeholder="Father's name">
+                    <label for="father_name">Father's Name (पिता का नाम )<span class="required">*</span></label>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6 mt-2">
+                  <div class="form-floating">
+                    <input required id="dob" name="dob" type="date" class="form-control" placeholder="DOB" oninput="calculateAge()">
+                    <label for="dob">Date of Birth (जन्मतिथि )<span class="required">*</span></label>
+                  </div>
+                  <div id="age_display" class="age-display mt-1"></div>
+                </div>
+
+                <div class="col-12 col-md-6 mt-2">
+                  <label class="form-label mb-1">Gender (लिंग )<span class="required">*</span></label>
+                  <div class="d-flex gap-2 notranslate" translate="no">
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="gender" id="g_male" value="Male" required>
+                      <label class="form-check-label" for="g_male">Male</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="gender" id="g_female" value="Female">
+                      <label class="form-check-label" for="g_female">Female</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="gender" id="g_other" value="Other">
+                      <label class="form-check-label" for="g_other">Other</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6 mt-2">
+                  <div class="form-floating">
+                    <select required name="category" id="category" class="form-select notranslate" translate="no">
+                      <option value="">Select Category (श्रेणी चुनें)</option>
+                      <option value="General">General (सामान्य)</option>
+                      <option value="OBC">OBC (अन्य पिछड़ा वर्ग)</option>
+                      <option value="SC">SC (अनुसूचित जाति)</option>
+                      <option value="ST">ST (अनुसूचित जनजाति)</option>
+                      <option value="EWS">EWS (आर्थिक रूप से कमजोर वर्ग)</option>
+                      <option value="Minority">Minority (अल्पसंख्यक)</option>
+                      <option value="PwD">PwD / Divyangjan (दिव्यांगजन)</option>
+                      <option value="Others">Others (अन्य)</option>
+                    </select>
+                    <label for="category">Category (श्रेणी / सामाजिक वर्ग) <span class="required">*</span></label>
+                  </div>
+                </div>
+
+                <div class="col-12 mt-2">
+                  <div class="form-floating">
+                    <textarea required name="res_address" id="res_address" class="form-control" placeholder="House / Flat / Street Address in English" style="height:78px"></textarea>
+                    <label for="res_address">Residential Address (In English Only)<span class="required">*</span></label>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6 mt-2">
+                  <div class="form-floating">
+                    <select required name="state" id="state" class="form-select notranslate" translate="no">
+                      <option value="">Select State / UT (राज्य चुनें)</option>
+                    </select>
+                    <label for="state">State / UT (राज्य)<span class="required">*</span></label>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6 mt-2">
+                  <div class="form-floating">
+                    <input required name="pin_code" id="pin_code" type="text" class="form-control" placeholder="PIN code" maxlength="6" pattern="\d{6}">
+                    <label for="pin_code">PIN Code (पिन कोड)<span class="required">*</span></label>
+                  </div>
+                  <div id="pinFeedback" class="small mt-1"></div>
+                </div>
+
+                <div class="col-12 col-md-6 mt-2">
+                  <div class="form-floating">
+                    <input required name="aadhar_number" id="aadhar_number" type="text" class="form-control" placeholder="Aadhar" maxlength="12" pattern="\d{12}">
+                    <label for="aadhar_number">Aadhar Number (आधार नंबर )<span class="required">*</span></label>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6 mt-2">
+                  <div class="form-floating">
+                    <select required name="center" id="center" class="form-select notranslate" translate="no">
+                      <option value="">Select Centre</option>
+                      <option value="Raghubir Nagar">Raghubir Nagar</option>
+                      <option value="Ranjeet Vihar">Ranjeet Vihar</option>
+                      <option value="Vikas Nagar">Vikas Nagar</option>
+                      <option value="Aya Nagar">Aya Nagar</option>
+                      <option value="Nangloi">Nangloi</option>
+                      <option value="Dwarka">Dwarka</option>
+                      <option value="Noida">Noida</option>
+                      <option value="Sukhdev Vihar Metro Station">Sukhdev Vihar Metro Station</option>
+                      <option value="Others">Others</option>
+                    </select>
+                    <label for="center">Nearest Saksham Bharti Centre (English Only)<span class="required">*</span></label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- EDUCATION -->
+            <div class="mb-3 mt-3">
+              <div class="form-section-title"><i class="bi bi-mortarboard-fill"></i> Education & Experience</div>
+              <div class="row g-2">
+                <div class="col-12 col-md-6">
+                  <div class="form-floating">
+                    <select required name="education" id="education" class="form-select notranslate" translate="no">
+                      <option value="">Select</option>
+                      <option value="8th">8th</option>
+                      <option value="10th">10th</option>
+                      <option value="12th">12th</option>
+                      <option value="Graduation">Graduation</option>
+                      <option value="Post Graduation">Post Graduation</option>
+                      <option value="Diploma">Diploma</option>
+                      <option value="Others">Others</option>
+                    </select>
+                    <label for="education">Educational Qualification ( शैक्षिक योग्यता )<span class="required">*</span></label>
+                  </div>
+                  <div class="mt-2" id="education_other_wrapper" style="display: none;">
+                    <div class="form-floating">
+                      <input name="education_other" id="education_other" type="text" class="form-control" placeholder="Specify Educational Qualification">
+                      <label for="education_other">Please specify Qualification <span class="required">*</span></label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <div class="form-floating">
+                    <select required name="education_stream" id="education_stream" class="form-select notranslate" translate="no">
+                      <option value="">Select Stream</option>
+                      <option value="Medical">Medical</option>
+                      <option value="Non Medical">Non Medical</option>
+                      <option value="Commerce">Commerce</option>
+                      <option value="Arts">Arts</option>
+                      <option value="Vocational">Vocational</option>
+                      <option value="Others">Others</option>
+                    </select>
+                    <label for="education_stream">Education Stream ( शैक्षिक धारा )<span class="required">*</span></label>
+                  </div>
+                  <div class="mt-2" id="education_stream_other_wrapper" style="display: none;">
+                    <div class="form-floating">
+                      <input name="education_stream_other" id="education_stream_other" type="text" class="form-control" placeholder="Specify Education Stream">
+                      <label for="education_stream_other">Please specify Education Stream <span class="required">*</span></label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6 mt-2">
+                  <label class="form-label mb-1">Are you experienced? (क्या आपके पास अनुभव है?  )<span class="required">*</span></label>
+                  <div class="d-flex gap-2 notranslate" translate="no">
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="experienced" id="exp_yes" value="Yes" required>
+                      <label class="form-check-label" for="exp_yes">Yes</label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="experienced" id="exp_no" value="No">
+                      <label class="form-check-label" for="exp_no">No</label>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-12 mt-2">
+                  <div class="form-floating">
+                    <textarea name="experience_details" id="experience_details" class="form-control" placeholder="Experience (if any)" style="height:80px"></textarea>
+                    <label for="experience_details">If experienced, give brief details (यदि अनुभव है, तो संक्षिप्त विवरण दें )</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- JOB PREFERENCES -->
+            <div class="mb-3 mt-3">
+              <div class="form-section-title"><i class="bi bi-briefcase-fill"></i> Job Preferences</div>
+              <div class="row g-2">
+                <?php for ($pref_idx = 1; $pref_idx <= 3; $pref_idx++): ?>
+                <div class="col-12">
+                  <div class="form-floating">
+                    <select required name="job_pref_<?= $pref_idx ?>" id="job_pref_<?= $pref_idx ?>" class="form-select notranslate" translate="no">
+                      <option value="">Select</option>
+                      <?php foreach ($job_pref_options as $jp_opt): ?>
+                      <option value="<?= htmlspecialchars($jp_opt) ?>"><?= htmlspecialchars($jp_opt) ?></option>
+                      <?php endforeach; ?>
+                    </select>
+                    <label for="job_pref_<?= $pref_idx ?>">Job Preference - <?= $pref_idx ?> ( रोज़गार प्राथमिकता-<?= $pref_idx ?>)<span class="required">*</span></label>
+                  </div>
+                  <div class="mt-2" id="job_pref_<?= $pref_idx ?>_other_wrapper" style="display: none;">
+                    <div class="form-floating">
+                      <input name="job_pref_<?= $pref_idx ?>_other" id="job_pref_<?= $pref_idx ?>_other" type="text" class="form-control" placeholder="Specify Job Preference <?= $pref_idx ?>">
+                      <label for="job_pref_<?= $pref_idx ?>_other">Please specify Job Preference - <?= $pref_idx ?> Details <span class="required">*</span></label>
+                    </div>
+                  </div>
+                </div>
+                <?php endfor; ?>
+
+                <div class="col-12 mt-2">
+                  <div class="form-floating">
+                    <select name="reference_by" id="reference_by" class="form-select notranslate" translate="no">
+                      <option value="">Select Reference ( संदर्भ चुनें )</option>
+                      <option value="Aakash Mathur">Aakash Mathur</option>
+                      <option value="Akil">Akil</option>
+                      <option value="Ananya">Ananya</option>
+                      <option value="Anjali">Anjali</option>
+                      <option value="Anshu">Anshu</option>
+                      <option value="Avneesh">Avneesh</option>
+                      <option value="Diya">Diya</option>
+                      <option value="Garima">Garima</option>
+                      <option value="Kajal">Kajal</option>
+                      <option value="Kaushal">Kaushal</option>
+                      <option value="Kavyanshi">Kavyanshi</option>
+                      <option value="Khushboo">Khushboo</option>
+                      <option value="Lakshya">Lakshya</option>
+                      <option value="Manisha">Manisha</option>
+                      <option value="Manisha Sagar">Manisha Sagar</option>
+                      <option value="Nandani">Nandani</option>
+                      <option value="Nikita Sharma">Nikita Sharma</option>
+                      <option value="Nikki">Nikki</option>
+                      <option value="Pooja Chauhan">Pooja Chauhan</option>
+                      <option value="Priyanka Bisht">Priyanka Bisht</option>
+                      <option value="Ranjana">Ranjana</option>
+                      <option value="Renu">Renu</option>
+                      <option value="Sandhya">Sandhya</option>
+                      <option value="Shilpa">Shilpa</option>
+                      <option value="Shivani">Shivani</option>
+                      <option value="Shweta">Shweta</option>
+                      <option value="Sonam">Sonam</option>
+                      <option value="Vivek Kumar">Vivek Kumar</option>
+                      <option value="Other">Other ( अन्य )</option>
+                    </select>
+                    <label for="reference_by">Reference Given By  ( संदर्भ देने वाले का नाम )</label>
+                  </div>
+                </div>
+
+                <div class="col-12 mt-2" id="reference_other_wrapper" style="display: none;">
+                  <div class="form-floating">
+                    <input name="reference_by_other" id="reference_by_other" type="text" class="form-control" placeholder="Specify Reference Name">
+                    <label for="reference_by_other">Please specify Reference Name ( संदर्भ देने वाले का नाम लिखें )<span class="required">*</span></label>
+                  </div>
+                </div>
+
+                <div class="col-12 col-md-6 mt-2">
+                  <div class="form-floating">
+                    <input name="decl_place" id="decl_place" type="text" class="form-control" placeholder="Place (In English)">
+                    <label for="decl_place">Place (In English)</label>
+                  </div>
+                </div>
+
+                <?php
+                date_default_timezone_set('Asia/Kolkata');
+                $today_date = date('Y-m-d');
+                ?>
+                <div class="col-12 col-md-6 mt-2">
+                  <div class="form-floating">
+                    <input name="decl_date" id="decl_date" type="date" class="form-control" value="<?php echo $today_date; ?>" readonly>
+                    <label for="decl_date">Date</label>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- SECURITY CAPTCHA & ANTI-BOT -->
+            <?php echo sb_render_captcha_widget('candidate', ''); ?>
+
+            <div class="d-flex justify-content-between align-items-center mt-3">
+              <div class="muted-sm">By submitting you agree to share these details for recruitment purposes only.</div>
+              <div>
+                <button type="submit" class="btn btn-saksham" id="submitBtn">
+                  Submit</button>
+              </div>
+            </div>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- INFO / SIDEBAR column -->
+      <div class="col-12 col-lg-5">
+        <div class="card card-modern p-3 p-md-4">
+          <h6 class="mb-2">What Swami Vivekananda Aajeevika Mahotsav Job Fair Does</h6>
+          <p class="form-note mb-3">Swami Vivekananda Aajeevika Mahotsav Job Fair is not just a job board; it is a complete employability ecosystem.</p>
+
+<p>The platform enables:</p>
+          <ul>
+            <li>Job seekers to register, showcase their skills, education, and preferences</li>
+            <li>Employers to post jobs, internships, and hiring drives</li>
+            <li>Training partners to map candidates to skilling programs</li>
+            <li>NGOs, CSR programs, and government initiatives to monitor placement outcomes</li>
+            <li>Career counselors to guide candidates towards better livelihood pathways</li>
+          </ul>
+          <ul class="list-unstyled mb-3">
+            <li class="d-flex align-items-start mb-2">
+              <i class="bi bi-shield-lock-fill me-2 text-muted" style="font-size:1.1rem"></i>
+              <div>
+                <strong>Data Use:</strong> Your data is solely used for recruitment purposes only. 
+                We have dedicated centres mentioned on the <a href="https://www.sakshambharti.org" target="_blank">Saksham Bharti website</a> for more information.
+              </div>
+            </li>
+          </ul>
+
+          <hr>
+
+          <h3>For Job Seekers</h3>
+          <p>Swami Vivekananda Aajeevika Mahotsav Job Fair supports:</p>
+          <ul>
+            <li>Students</li>
+            <li>Fresh graduates</li>
+            <li>ITI, diploma and vocational trainees</li>
+            <li>Skilled and semi-skilled workers</li>
+            <li>Women workforce</li>
+            <li>Rural and urban youth</li>
+            <li>Persons seeking reskilling or career transition</li>
+          </ul>
+
+          <h6 class="mb-2 mt-4">Quick Tips</h6>
+          <ol class="small lh-sm">
+            <li>Use full legal name (matching ID).</li>
+            <li>Minimum age is <strong>17 years</strong> — DOB validation is enforced.</li>
+            <li>Carry original Aadhaar/ID for verification on the day.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </main>
+
 <!-- HERO -->
-<header class="aajivika-hero">
+<header class="aajivika-hero aajivika-hero-top-border">
   <div class="content-wrap position-relative" style="z-index:2;">
     <div class="row align-items-center g-4 g-lg-5">
       <div class="col-lg-7">
@@ -460,7 +860,7 @@ require_once 'includes/header.php';
           <i class="bi bi-calendar2-check-fill"></i>
           <span>Swami Vivekananda Aajeevika Mahotsav Job Fair &bull; 21 January 2027</span>
         </div>
-        <h1 class="mb-2">Swami Vivekananda Aajeevika Mahotsav Job Fair</h1>
+        <h2 class="mb-2 text-white fw-bold" style="font-size:2.15rem;line-height:1.15;">Swami Vivekananda Aajeevika Mahotsav Job Fair</h2>
         <div class="fs-5 fw-semibold text-warning mb-3">
           Empowering Capable Hearts with Sustainable Livelihoods
         </div>
@@ -680,369 +1080,7 @@ require_once 'includes/header.php';
   </div>
 </section>
 
-<!-- CANDIDATE REGISTRATION SECTION (BEHIND EVENT LANDING PAGE) -->
-<section class="content-wrap section-divider-header" id="regFormSection">
-  <div class="text-center text-lg-start mb-2">
-    <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2 mb-2 fw-semibold">
-      <i class="bi bi-person-badge me-1"></i> Event Registration Form
-    </span>
-    <h3 class="fw-bold mb-1" style="color:#121933;">Register for Swami Vivekananda Aajeevika Mahotsav Job Fair</h3>
-    <p class="text-muted small mb-0">Complete your candidate registration below to reserve your seat and generate your digital QR pass.</p>
-  </div>
-</section>
-
-  <!-- MAIN -->
-  <main class="content-wrap mb-5">
-    <div class="row g-4">
-      <!-- FORM column -->
-      <div class="col-12 col-lg-7">
-        <div class="card card-modern p-3 p-md-4">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <div>
-              <h5 class="mb-0">Job Registration Form</h5>
-              <div class="muted-sm">All fields marked with * are mandatory.</div>
-            </div>
-            <div class="text-end muted-sm">Portal Live From: <strong>01 Jan 2026</strong></div>
-          </div>
-
-          <form id="regForm" method="POST" action="sakshamaajivika_process.php" novalidate>
-            <!-- PERSONAL DETAILS -->
-            <div class="mb-3">
-              <div class="form-section-title"><i class="bi bi-person-circle"></i> Personal Details</div>
-              <div class="row g-2">
-                <div class="col-12 col-md-6">
-                  <div class="form-floating">
-                    <input required name="name" type="text" class="form-control" id="name" placeholder="Full name">
-                    <label for="name">Full Name (पूरा नाम लिखें ) <span class="required">*</span></label>
-                  </div>
-                </div>
-
-                <div class="col-12 col-md-6">
-                  <div class="form-floating">
-                    <input name="email" type="email" class="form-control" id="email" placeholder="name@example.com">
-                    <label for="email">Email ID (ईमेल आईडी)</label>
-                  </div>
-                  <div id="emailFeedback" class="small mt-1"></div>
-                </div>
-
-                <div class="col-12 col-md-6 mt-2 mt-md-0">
-                  <div class="input-group">
-                    <span class="input-icon input-group-text bg-white border-end-0"><i class="bi bi-telephone-fill"></i></span>
-                    <div class="form-floating flex-grow-1">
-                      <input required id="phone" name="phone" type="tel" class="form-control border-start-0" value="+91 " placeholder="+91 9XXXXXXXXX" aria-describedby="phoneHelp" maxlength="15">
-                      <label for="phone">Contact Number (फोन) <span class="required">*</span></label>
-                    </div>
-                  </div>
-                  <div id="phoneHelp" class="form-text muted-sm">Pre-filled with <code>+91</code>. Enter 10-digit Indian mobile number.</div>
-                </div>
-
-                <div class="col-12 col-md-6 mt-2">
-                  <div class="form-floating">
-                    <input required name="father_name" type="text" class="form-control" id="father_name" placeholder="Father's name">
-                    <label for="father_name">Father's Name (पिता का नाम )<span class="required">*</span></label>
-                  </div>
-                </div>
-
-                <div class="col-12 col-md-6 mt-2">
-                  <div class="form-floating">
-                    <input required id="dob" name="dob" type="date" class="form-control" placeholder="DOB" oninput="calculateAge()">
-                    <label for="dob">Date of Birth (जन्मतिथि )<span class="required">*</span></label>
-                  </div>
-                  <div id="age_display" class="age-display mt-1"></div>
-                </div>
-
-                <div class="col-12 col-md-6 mt-2">
-                  <label class="form-label mb-1">Gender (लिंग )<span class="required">*</span></label>
-                  <div class="d-flex gap-2">
-                    <div class="form-check">
-                      <input class="form-check-input" type="radio" name="gender" id="g_male" value="Male" required>
-                      <label class="form-check-label" for="g_male">Male</label>
-                    </div>
-                    <div class="form-check">
-                      <input class="form-check-input" type="radio" name="gender" id="g_female" value="Female">
-                      <label class="form-check-label" for="g_female">Female</label>
-                    </div>
-                    <div class="form-check">
-                      <input class="form-check-input" type="radio" name="gender" id="g_other" value="Other">
-                      <label class="form-check-label" for="g_other">Other</label>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="col-12 col-md-6 mt-2">
-                  <div class="form-floating">
-                    <select required name="category" id="category" class="form-select">
-                      <option value="">Select Category (श्रेणी चुनें)</option>
-                      <option value="General">General (सामान्य)</option>
-                      <option value="OBC">OBC (अन्य पिछड़ा वर्ग)</option>
-                      <option value="SC">SC (अनुसूचित जाति)</option>
-                      <option value="ST">ST (अनुसूचित जनजाति)</option>
-                      <option value="EWS">EWS (आर्थिक रूप से कमजोर वर्ग)</option>
-                      <option value="Minority">Minority (अल्पसंख्यक)</option>
-                      <option value="PwD">PwD / Divyangjan (दिव्यांगजन)</option>
-                      <option value="Others">Others (अन्य)</option>
-                    </select>
-                    <label for="category">Category (श्रेणी / सामाजिक वर्ग) <span class="required">*</span></label>
-                  </div>
-                </div>
-
-                <div class="col-12 mt-2">
-                  <div class="form-floating">
-                    <textarea required name="res_address" id="res_address" class="form-control" placeholder="House / Flat / Street Address" style="height:78px"></textarea>
-                    <label for="res_address">Residential Address (आवासीय पता)<span class="required">*</span></label>
-                  </div>
-                </div>
-
-                <div class="col-12 col-md-6 mt-2">
-                  <div class="form-floating">
-                    <select required name="state" id="state" class="form-select">
-                      <option value="">Select State / UT (राज्य चुनें)</option>
-                    </select>
-                    <label for="state">State / UT (राज्य)<span class="required">*</span></label>
-                  </div>
-                </div>
-
-                <div class="col-12 col-md-6 mt-2">
-                  <div class="form-floating">
-                    <input required name="pin_code" id="pin_code" type="text" class="form-control" placeholder="PIN code" maxlength="6" pattern="\d{6}">
-                    <label for="pin_code">PIN Code (पिन कोड)<span class="required">*</span></label>
-                  </div>
-                  <div id="pinFeedback" class="small mt-1"></div>
-                </div>
-
-                <div class="col-12 col-md-6 mt-2">
-                  <div class="form-floating">
-                    <input required name="aadhar_number" id="aadhar_number" type="text" class="form-control" placeholder="Aadhar" maxlength="12" pattern="\d{12}">
-                    <label for="aadhar_number">Aadhar Number (आधार नंबर )<span class="required">*</span></label>
-                  </div>
-                </div>
-
-                <div class="col-12 col-md-6 mt-2">
-                  <div class="form-floating">
-                    <select required name="center" id="center" class="form-select" >
-                      <option value="">Select Centre</option>
-                      <option>Raghubir Nagar</option><option>Ranjeet Vihar</option><option>Vikas Nagar</option>
-                      <option>Aya Nagar</option><option>Nangloi</option><option>Dwarka</option>
-                      <option>Noida</option><option>Sukhdev Vihar Metro Station</option><option>Others</option>
-                    </select>
-                    <label for="center">Nearest Saksham Bharti Centre ( निकटतम सक्षम भारती केंद्र )<span class="required">*</span></label>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- EDUCATION -->
-            <div class="mb-3 mt-3">
-              <div class="form-section-title"><i class="bi bi-mortarboard-fill"></i> Education & Experience</div>
-              <div class="row g-2">
-                <div class="col-12 col-md-6">
-                  <div class="form-floating">
-                    <select required name="education" id="education" class="form-select">
-                      <option value="">Select</option>
-                      <option>8th</option><option>10th</option><option>12th</option><option>Graduation</option><option>Post Graduation</option><option>Diploma</option><option>Others</option>
-                    </select>
-                    <label for="education">Educational Qualification ( शैक्षिक योग्यता )<span class="required">*</span></label>
-                  </div>
-                </div>
-
-                <div class="col-12 col-md-6">
-                  <div class="form-floating">
-                    <select required name="education_stream" id="education_stream" class="form-select">
-                      <option value="">Select Stream</option>
-                      <option>Medical</option><option>Non Medical</option><option>Commerce</option><option>Arts</option><option>Vocational</option><option>Others</option>
-                    </select>
-                    <label for="education_stream">Education Stream ( शैक्षिक धारा )<span class="required">*</span></label>
-                  </div>
-                </div>
-
-                <div class="col-12 col-md-6 mt-2">
-                  <label class="form-label mb-1">Are you experienced? (क्या आपके पास अनुभव है?  )<span class="required">*</span></label>
-                  <div class="d-flex gap-2">
-                    <div class="form-check">
-                      <input class="form-check-input" type="radio" name="experienced" id="exp_yes" value="Yes" required>
-                      <label class="form-check-label" for="exp_yes">Yes</label>
-                    </div>
-                    <div class="form-check">
-                      <input class="form-check-input" type="radio" name="experienced" id="exp_no" value="No">
-                      <label class="form-check-label" for="exp_no">No</label>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="col-12 mt-2">
-                  <div class="form-floating">
-                    <textarea name="experience_details" id="experience_details" class="form-control" placeholder="Experience (if any)" style="height:80px"></textarea>
-                    <label for="experience_details">If experienced, give brief details (यदि अनुभव है, तो संक्षिप्त विवरण दें )</label>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- JOB PREFERENCES -->
-            <div class="mb-3 mt-3">
-              <div class="form-section-title"><i class="bi bi-briefcase-fill"></i> Job Preferences</div>
-              <div class="row g-2">
-                <div class="col-12">
-                  <div class="form-floating">
-                    <select required name="job_pref_1" id="job_pref_1" class="form-select">
-                      <option value="">Select</option>
-<option>Sales & Marketing</option><option>Business Development</option><option>Finance & Accounts</option><option>BPOs</option><option>IT & Computer Services</option><option>Customer Support</option><option>Training & Coaching</option><option>Health & Hospitality</option><option>Beauty & Fashion</option><option>Stitching & Tailoring</option><option>Front Office</option><option>Housekeeping</option><option>Others</option>
-                    </select>
-                    <label for="job_pref_1">Job Preference - 1  ( रोज़गार प्राथमिकता-1)<span class="required">*</span></label>
-                  </div>
-                </div>
-
-                <div class="col-12">
-                  <div class="form-floating">
-                    <select required name="job_pref_2" id="job_pref_2" class="form-select">
-                      <option value="">Select</option>
-<option>Sales & Marketing</option><option>Business Development</option><option>Finance & Accounts</option><option>BPOs</option><option>IT & Computer Services</option><option>Customer Support</option><option>Training & Coaching</option><option>Health & Hospitality</option><option>Beauty & Fashion</option><option>Stitching & Tailoring</option><option>Front Office</option><option>Housekeeping</option><option>Others</option>
-                    </select>
-                    <label for="job_pref_2">Job Preference - 2 ( रोज़गार प्राथमिकता-2)<span class="required">*</span></label>
-                  </div>
-                </div>
-
-                <div class="col-12">
-                  <div class="form-floating">
-                    <select required name="job_pref_3" id="job_pref_3" class="form-select">
-                      <option value="">Select</option>
-<option>Sales & Marketing</option><option>Business Development</option><option>Finance & Accounts</option><option>BPOs</option><option>IT & Computer Services</option><option>Customer Support</option><option>Training & Coaching</option><option>Health & Hospitality</option><option>Beauty & Fashion</option><option>Stitching & Tailoring</option><option>Front Office</option><option>Housekeeping</option><option>Others</option>
-                    </select>
-                    <label for="job_pref_3">Job Preference - 3 ( रोज़गार प्राथमिकता-3)<span class="required">*</span></label>
-                  </div>
-                </div>
-
-                <div class="col-12 mt-2">
-                  <div class="form-floating">
-                    <select name="reference_by" id="reference_by" class="form-select">
-                      <option value="">Select Reference ( संदर्भ चुनें )</option>
-                      <option value="Aakash Mathur">Aakash Mathur</option>
-                      <option value="Akil">Akil</option>
-                      <option value="Ananya">Ananya</option>
-                      <option value="Anjali">Anjali</option>
-                      <option value="Anshu">Anshu</option>
-                      <option value="Avneesh">Avneesh</option>
-                      <option value="Diya">Diya</option>
-                      <option value="Garima">Garima</option>
-                      <option value="Kajal">Kajal</option>
-                      <option value="Kaushal">Kaushal</option>
-                      <option value="Kavyanshi">Kavyanshi</option>
-                      <option value="Khushboo">Khushboo</option>
-                      <option value="Lakshya">Lakshya</option>
-                      <option value="Manisha">Manisha</option>
-                      <option value="Manisha Sagar">Manisha Sagar</option>
-                      <option value="Nandani">Nandani</option>
-                      <option value="Nikita Sharma">Nikita Sharma</option>
-                      <option value="Nikki">Nikki</option>
-                      <option value="Pooja Chauhan">Pooja Chauhan</option>
-                      <option value="Priyanka Bisht">Priyanka Bisht</option>
-                      <option value="Ranjana">Ranjana</option>
-                      <option value="Renu">Renu</option>
-                      <option value="Sandhya">Sandhya</option>
-                      <option value="Shilpa">Shilpa</option>
-                      <option value="Shivani">Shivani</option>
-                      <option value="Shweta">Shweta</option>
-                      <option value="Sonam">Sonam</option>
-                      <option value="Vivek Kumar">Vivek Kumar</option>
-                      <option value="Other">Other ( अन्य )</option>
-                    </select>
-                    <label for="reference_by">Reference Given By  ( संदर्भ देने वाले का नाम )</label>
-                  </div>
-                </div>
-
-                <div class="col-12 mt-2" id="reference_other_wrapper" style="display: none;">
-                  <div class="form-floating">
-                    <input name="reference_by_other" id="reference_by_other" type="text" class="form-control" placeholder="Specify Reference Name">
-                    <label for="reference_by_other">Please specify Reference Name ( संदर्भ देने वाले का नाम लिखें )<span class="required">*</span></label>
-                  </div>
-                </div>
-
-                <div class="col-12 col-md-6 mt-2">
-                  <div class="form-floating">
-                    <input name="decl_place" id="decl_place" type="text" class="form-control" placeholder="Place">
-                    <label for="decl_place">Place ( स्थान )</label>
-                  </div>
-                </div>
-
-                <?php
-                date_default_timezone_set('Asia/Kolkata');
-                $today_date = date('Y-m-d');
-                ?>
-                <div class="col-12 col-md-6 mt-2">
-                  <div class="form-floating">
-                    <input name="decl_date" id="decl_date" type="date" class="form-control" value="<?php echo $today_date; ?>" readonly>
-                    <label for="decl_date">Date</label>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-            <!-- SECURITY CAPTCHA & ANTI-BOT -->
-            <?php echo sb_render_captcha_widget('candidate', ''); ?>
-
-            <div class="d-flex justify-content-between align-items-center mt-3">
-              <div class="muted-sm">By submitting you agree to share these details for recruitment purposes only.</div>
-              <div>
-                <button type="submit" class="btn btn-saksham" id="submitBtn">
-                  Submit</button>
-              </div>
-            </div>
-
-          </form>
-        </div>
-      </div>
-
-      <!-- INFO / SIDEBAR column -->
-      <div class="col-12 col-lg-5">
-        <div class="card card-modern p-3 p-md-4">
-          <h6 class="mb-2">What Swami Vivekananda Aajeevika Mahotsav Job Fair Does</h6>
-          <p class="form-note mb-3">Swami Vivekananda Aajeevika Mahotsav Job Fair is not just a job board; it is a complete employability ecosystem.</p>
-
-<p>The platform enables:</p>
-          <ul>
-            <li>Job seekers to register, showcase their skills, education, and preferences</li>
-            <li>Employers to post jobs, internships, and hiring drives</li>
-            <li>Training partners to map candidates to skilling programs</li>
-            <li>NGOs, CSR programs, and government initiatives to monitor placement outcomes</li>
-            <li>Career counselors to guide candidates towards better livelihood pathways</li>
-          </ul>
-          <ul class="list-unstyled mb-3">
-            <li class="d-flex align-items-start mb-2">
-              <i class="bi bi-shield-lock-fill me-2 text-muted" style="font-size:1.1rem"></i>
-              <div>
-                <strong>Data Use:</strong> Your data is solely used for recruitment purposes only. 
-                We have dedicated centres mentioned on the <a href="https://www.sakshambharti.org" target="_blank">Saksham Bharti website</a> for more information.
-              </div>
-            </li>
-          </ul>
-
-          <hr>
-
-          <h3>For Job Seekers</h3>
-          <p>Swami Vivekananda Aajeevika Mahotsav Job Fair supports:</p>
-          <ul>
-            <li>Students</li>
-            <li>Fresh graduates</li>
-            <li>ITI, diploma and vocational trainees</li>
-            <li>Skilled and semi-skilled workers</li>
-            <li>Women workforce</li>
-            <li>Rural and urban youth</li>
-            <li>Persons seeking reskilling or career transition</li>
-          </ul>
-
-          <h6 class="mb-2 mt-4">Quick Tips</h6>
-          <ol class="small lh-sm">
-            <li>Use full legal name (matching ID).</li>
-            <li>Minimum age is <strong>17 years</strong> — DOB validation is enforced.</li>
-            <li>Carry original Aadhaar/ID for verification on the day.</li>
-          </ol>
-        </div>
-      </div>
-    </div>
-  </main>
-
-<!-- ACCESS ALL PORTAL INTERFACES (BEHIND REGISTRATION FORM) -->
+<!-- ACCESS ALL PORTAL INTERFACES (BELOW EVENT INFO) -->
 <section class="interfaces-section" id="portalInterfaces">
   <div class="content-wrap">
     <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
@@ -1198,32 +1236,40 @@ require_once 'includes/header.php';
       feedbackEl: 'pinFeedback'
     });
 
-    // Reference By dropdown handling for 'Other'
-    const refSelect = document.getElementById('reference_by');
-    const refOtherWrapper = document.getElementById('reference_other_wrapper');
-    const refOtherInput = document.getElementById('reference_by_other');
+    // Shared handler for "Others" / "Other" select dropdowns
+    const otherConfigs = [
+      { selectId: 'education', wrapperId: 'education_other_wrapper', inputId: 'education_other', label: 'Educational Qualification' },
+      { selectId: 'education_stream', wrapperId: 'education_stream_other_wrapper', inputId: 'education_stream_other', label: 'Education Stream' },
+      { selectId: 'job_pref_1', wrapperId: 'job_pref_1_other_wrapper', inputId: 'job_pref_1_other', label: 'Job Preference - 1' },
+      { selectId: 'job_pref_2', wrapperId: 'job_pref_2_other_wrapper', inputId: 'job_pref_2_other', label: 'Job Preference - 2' },
+      { selectId: 'job_pref_3', wrapperId: 'job_pref_3_other_wrapper', inputId: 'job_pref_3_other', label: 'Job Preference - 3' },
+      { selectId: 'reference_by', wrapperId: 'reference_other_wrapper', inputId: 'reference_by_other', label: 'Reference Name' }
+    ];
 
-    function toggleRefOther() {
-      if (!refSelect || !refOtherWrapper || !refOtherInput) return;
-      if (refSelect.value === 'Other') {
-        refOtherWrapper.style.display = 'block';
-        refOtherInput.setAttribute('required', 'required');
+    function toggleOtherField(cfg, focusOnOpen) {
+      const sel = document.getElementById(cfg.selectId);
+      const wrap = document.getElementById(cfg.wrapperId);
+      const inp = document.getElementById(cfg.inputId);
+      if (!sel || !wrap || !inp) return;
+      const isOther = (sel.value === 'Other' || sel.value === 'Others');
+      if (isOther) {
+        wrap.style.display = 'block';
+        inp.setAttribute('required', 'required');
+        if (focusOnOpen) inp.focus();
       } else {
-        refOtherWrapper.style.display = 'none';
-        refOtherInput.removeAttribute('required');
-        refOtherInput.value = '';
+        wrap.style.display = 'none';
+        inp.removeAttribute('required');
+        inp.value = '';
       }
     }
 
-    if (refSelect) {
-      refSelect.addEventListener('change', function() {
-        toggleRefOther();
-        if (this.value === 'Other' && refOtherInput) {
-          refOtherInput.focus();
-        }
-      });
-      toggleRefOther();
-    }
+    otherConfigs.forEach(cfg => {
+      const sel = document.getElementById(cfg.selectId);
+      if (sel) {
+        sel.addEventListener('change', () => toggleOtherField(cfg, true));
+        toggleOtherField(cfg, false);
+      }
+    });
 
     // Form submit validation
     document.getElementById('regForm').addEventListener('submit', function(e) {
@@ -1244,6 +1290,23 @@ require_once 'includes/header.php';
       if (email && !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
         alert('Please enter a valid email address (e.g. name@example.com).');
         document.getElementById('email').focus();
+        e.preventDefault();
+        return;
+      }
+
+      // 2b. Ensure location/address/place fields are entered in English only
+      const nonEnglishRe = /[\u0900-\u097F]/;
+      const resAddrEl = document.getElementById('res_address');
+      if (resAddrEl && nonEnglishRe.test(resAddrEl.value)) {
+        alert('Please enter Residential Address in English only.');
+        resAddrEl.focus();
+        e.preventDefault();
+        return;
+      }
+      const declPlaceEl = document.getElementById('decl_place');
+      if (declPlaceEl && nonEnglishRe.test(declPlaceEl.value)) {
+        alert('Please enter Place in English only.');
+        declPlaceEl.focus();
         e.preventDefault();
         return;
       }
@@ -1276,14 +1339,17 @@ require_once 'includes/header.php';
         return;
       }
 
-      // 6. Reference validation (if Other selected, must enter name)
-      if (refSelect && refSelect.value === 'Other') {
-        const otherVal = refOtherInput.value.trim();
-        if (!otherVal) {
-          alert('Please specify the Reference Name ( संदर्भ देने वाले का नाम लिखें ).');
-          refOtherInput.focus();
-          e.preventDefault();
-          return;
+      // 6. Validate all "Other" / "Others" free-text inputs when selected
+      for (const cfg of otherConfigs) {
+        const sel = document.getElementById(cfg.selectId);
+        const inp = document.getElementById(cfg.inputId);
+        if (sel && inp && (sel.value === 'Other' || sel.value === 'Others')) {
+          if (!inp.value.trim()) {
+            alert(`Please specify details for ${cfg.label}.`);
+            inp.focus();
+            e.preventDefault();
+            return;
+          }
         }
       }
     });

@@ -111,6 +111,37 @@ require_once 'includes/header.php';
               
               <div class="col-12 col-md-6">
                 <div class="form-floating">
+                  <select required name="company_form" id="company_form" class="form-select notranslate" translate="no">
+                    <option value="">Select Form of Company</option>
+                    <option value="Partnership">Partnership</option>
+                    <option value="Private Ltd.">Private Ltd.</option>
+                    <option value="Public Limited">Public Limited</option>
+                    <option value="Sole Proprietorship">Sole Proprietorship</option>
+                    <option value="LLP">LLP</option>
+                    <option value="Trust / NGO / Society">Trust / NGO / Society</option>
+                    <option value="Other">Other (Specify)</option>
+                  </select>
+                  <label for="company_form">Form of Company <span class="required">*</span></label>
+                </div>
+                <input type="text" class="form-control mt-2 d-none" name="company_form_other" id="company_form_other" placeholder="Specify Form of Company">
+              </div>
+
+              <div class="col-12 col-md-6">
+                <div class="form-floating">
+                  <input name="net_worth" type="text" class="form-control" id="net_worth" placeholder="e.g. ₹50 Lakhs / ₹5 Cr">
+                  <label for="net_worth">Net Worth of the Company</label>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <div class="form-floating">
+                  <input name="employee_count" type="text" class="form-control" id="employee_count" placeholder="e.g. 50">
+                  <label for="employee_count">No. of Employees in Company</label>
+                </div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <div class="form-floating">
                   <input name="website" type="text" class="form-control" id="website" placeholder="Website URL">
                   <label for="website">Company Website</label>
                 </div>
@@ -137,7 +168,7 @@ require_once 'includes/header.php';
               <div class="col-12">
                 <div class="form-floating">
                   <textarea required name="location" id="location" class="form-control" placeholder="Office / Building / Street Address" style="height:70px"></textarea>
-                  <label for="location">Office / Street Address (कार्यालय पता) <span class="required">*</span></label>
+                  <label for="location">Location / Office Address of Company <span class="required">*</span></label>
                 </div>
               </div>
 
@@ -234,16 +265,69 @@ require_once 'includes/header.php';
             <div id="hiringRequirementsContainer">
               <div class="requirement-block p-3 mb-3 border rounded shadow-sm bg-white position-relative">
                 <div class="row g-3">
+                  <div class="col-12 col-md-6">
+                    <div class="form-floating">
+                      <select required name="job_roles[]" class="form-select role-select notranslate" translate="no">
+                        <option value="">Select Job Category</option>
+                        <option value="IT & Computer Services">IT &amp; Computer Services</option>
+                        <option value="BPO (Telemarketing)">BPO (Telemarketing)</option>
+                        <option value="Sales & Marketing">Sales &amp; Marketing</option>
+                        <option value="Customer Support">Customer Support</option>
+                        <option value="Front Office">Front Office</option>
+                        <option value="Accounts">Accounts</option>
+                        <option value="Training & Coaching">Training &amp; Coaching</option>
+                        <option value="Health & Hospitality">Health &amp; Hospitality</option>
+                        <option value="Beauty">Beauty</option>
+                        <option value="Fashion">Fashion</option>
+                        <option value="Stitching & Tailoring">Stitching &amp; Tailoring</option>
+                        <option value="Housekeeping">Housekeeping</option>
+                        <option value="Other">Other (Specify)</option>
+                      </select>
+                      <label>Category of Job / Role <span class="required">*</span></label>
+                    </div>
+                    <input type="text" class="form-control mt-2 role-other d-none" name="job_roles_other[]" placeholder="Specify Job Category / Role">
+                  </div>
+
+                  <div class="col-12 col-md-6">
+                    <div class="form-floating">
+                      <input required name="nature_of_job[]" type="text" class="form-control" placeholder="e.g. Desk Job, Field Work, Telecalling, Technical">
+                      <label>Nature of Job of Vacant Position <span class="required">*</span></label>
+                    </div>
+                  </div>
+
                   <div class="col-12 col-md-4">
                     <div class="form-floating">
                       <input required name="vacancies[]" type="number" class="form-control" placeholder="Expected Vacancies" min="1">
-                      <label>Number of Vacancies <span class="required">*</span></label>
+                      <label>No. of Vacancies <span class="required">*</span></label>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-4">
+                    <div class="form-floating">
+                      <select required name="job_type[]" class="form-select notranslate" translate="no">
+                        <option value="">Select Type</option>
+                        <option value="Permanent">Permanent</option>
+                        <option value="Internship">Internship</option>
+                      </select>
+                      <label>Type of Job <span class="required">*</span></label>
+                    </div>
+                  </div>
+
+                  <div class="col-12 col-md-4">
+                    <div class="form-floating">
+                      <select required name="job_shift[]" class="form-select notranslate" translate="no">
+                        <option value="">Select Shift</option>
+                        <option value="Normal Shift">Normal Shift</option>
+                        <option value="Night Shift">Night Shift</option>
+                        <option value="Part-Time">Part-Time</option>
+                      </select>
+                      <label>Work Shift <span class="required">*</span></label>
                     </div>
                   </div>
                   
-                  <div class="col-12 col-md-4">
+                  <div class="col-12 col-md-6">
                     <div class="form-floating">
-                      <select required name="edu_qualifications[]" class="form-select edu-select">
+                      <select required name="edu_qualifications[]" class="form-select edu-select notranslate" translate="no">
                         <option value="">Select Qualification</option>
                         <option value="10th Pass">10th Pass</option>
                         <option value="12th Pass">12th Pass</option>
@@ -258,40 +342,27 @@ require_once 'includes/header.php';
                     <input type="text" class="form-control mt-2 edu-other d-none" name="edu_qualifications_other[]" placeholder="Specify Qualification">
                   </div>
 
-                  <div class="col-12 col-md-4">
-                    <div class="form-floating">
-                      <input name="salary_offered[]" type="text" class="form-control" placeholder="Salary Offered">
-                      <label>Salary to be offered</label>
+                  <div class="col-12 col-md-6">
+                    <label class="form-label small text-muted mb-1">Salary Range Offered (₹ / Month)</label>
+                    <div class="input-group">
+                      <span class="input-group-text bg-light">₹</span>
+                      <input name="salary_min[]" type="number" min="0" class="form-control" placeholder="Min (e.g. 12000)">
+                      <span class="input-group-text bg-light">&ndash;</span>
+                      <input name="salary_max[]" type="number" min="0" class="form-control" placeholder="Max (e.g. 25000)">
                     </div>
                   </div>
 
                   <div class="col-12 col-md-6">
                     <div class="form-floating">
-                      <select required name="job_roles[]" class="form-select role-select">
-                        <option value="">Select Job Preference</option>
-                        <option value="Sales & Marketing">Sales & Marketing</option>
-                        <option value="Business Development">Business Development</option>
-                        <option value="Finance & Accounts">Finance & Accounts</option>
-                        <option value="BPOs">BPOs</option>
-                        <option value="IT & Computer Services">IT & Computer Services</option>
-                        <option value="Customer Support">Customer Support</option>
-                        <option value="Training & Coaching">Training & Coaching</option>
-                        <option value="Health & Hospitality">Health & Hospitality</option>
-                        <option value="Beauty & Fashion">Beauty & Fashion</option>
-                        <option value="Stitching & Tailoring">Stitching & Tailoring</option>
-                        <option value="Front Office">Front Office</option>
-                        <option value="Housekeeping">Housekeeping</option>
-                        <option value="Other">Other (Specify)</option>
-                      </select>
-                      <label>Job Preference / Role <span class="required">*</span></label>
+                      <input required name="hiring_location[]" type="text" class="form-control" placeholder="Job / Hiring Location Address">
+                      <label>Hiring Location Address <span class="required">*</span></label>
                     </div>
-                    <input type="text" class="form-control mt-2 role-other d-none" name="job_roles_other[]" placeholder="Specify Job Role">
                   </div>
 
                   <div class="col-12 col-md-6">
                     <div class="form-floating">
-                      <textarea name="job_descriptions[]" class="form-control" placeholder="Job descriptions & skills required" style="height:58px"></textarea>
-                      <label>Job descriptions & skills required</label>
+                      <textarea name="job_descriptions[]" class="form-control" placeholder="Job descriptions &amp; skills required" style="height:58px"></textarea>
+                      <label>Job descriptions &amp; skills required</label>
                     </div>
                   </div>
                 </div>
@@ -339,6 +410,23 @@ require_once 'includes/header.php';
             cpwd.classList.remove('is-invalid');
         }
     });
+
+    // Company Form "Other" toggle
+    const compFormSel = document.getElementById('company_form');
+    const compFormOther = document.getElementById('company_form_other');
+    if (compFormSel && compFormOther) {
+        compFormSel.addEventListener('change', function() {
+            if (this.value === 'Other') {
+                compFormOther.classList.remove('d-none');
+                compFormOther.required = true;
+                compFormOther.focus();
+            } else {
+                compFormOther.classList.add('d-none');
+                compFormOther.required = false;
+                compFormOther.value = '';
+            }
+        });
+    }
 
     // Dynamic requirements setup
     const container = document.getElementById('hiringRequirementsContainer');

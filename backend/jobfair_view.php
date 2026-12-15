@@ -4,18 +4,19 @@ session_start();
 require_once 'config/db.php';
 
 $JOB_CATEGORIES = [
-    'Sales & Marketing',
-    'Business Development',
-    'Finance & Accounts',
-    'BPOs',
     'IT & Computer Services',
+    'BPO (Telemarketing)',
+    'Sales & Marketing',
     'Customer Support',
+    'Front Office',
+    'Accounts',
     'Training & Coaching',
     'Health & Hospitality',
-    'Beauty & Fashion',
+    'Beauty',
+    'Fashion',
     'Stitching & Tailoring',
-    'Front Office',
-    'Other'
+    'Housekeeping',
+    'Others',
 ];
 
 if (empty($_SESSION['admin_id'])) {

@@ -11,17 +11,19 @@ $jf_wa_body = $jf_wa_tpl && !empty($jf_wa_tpl['body_content']) ? $jf_wa_tpl['bod
 $STATUSES = ['Shortlisted','Selected','Try Again'];
 
 $JOB_CATEGORIES = [
- 'Sales & Marketing',
- 'Business Development',
- 'Finance & Accounts',
- 'BPOs',
  'IT & Computer Services',
+ 'BPO (Telemarketing)',
+ 'Sales & Marketing',
  'Customer Support',
+ 'Front Office',
+ 'Accounts',
  'Training & Coaching',
  'Health & Hospitality',
- 'Beauty & Fashion',
+ 'Beauty',
+ 'Fashion',
  'Stitching & Tailoring',
- 'Front Office',
+ 'Housekeeping',
+ 'Others',
 ];
 ?>
 <style>
