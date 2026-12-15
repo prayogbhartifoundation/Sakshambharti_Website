@@ -339,7 +339,7 @@ $can_delete_companies = is_super_admin() || has_module_permission('companies', '
             </div>
             <div class="col-md-4">
               <label class="form-label">Form of Company</label>
-              <input type="text" class="form-control" id="editCompanyForm" name="company_form" list="editCompanyFormSuggestions" placeholder="Partnership / Private Ltd. / Public Limited">
+              <input type="text" class="form-control" id="editCompanyLegalForm" name="company_form" list="editCompanyFormSuggestions" placeholder="Partnership / Private Ltd. / Public Limited">
             </div>
             <div class="col-md-4">
               <label class="form-label">Net Worth of Company</label>
@@ -986,7 +986,7 @@ function openEditCompanyModal(id) {
     document.getElementById('editCompanyIdLabel').textContent = `#${company.id}`;
     document.getElementById('editCompanyName').value = company.company_name || '';
     document.getElementById('editStatus').value = ['Pending', 'Approved', 'Rejected'].includes(company.status) ? company.status : 'Pending';
-    document.getElementById('editCompanyForm').value = company.company_form || '';
+    document.getElementById('editCompanyLegalForm').value = company.company_form || '';
     document.getElementById('editNetWorth').value = company.net_worth || '';
     document.getElementById('editEmployeeCount').value = company.employee_count || '';
     document.getElementById('editCompanyPhone').value = company.company_contact_number || '';
