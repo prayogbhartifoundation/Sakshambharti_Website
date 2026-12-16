@@ -100,6 +100,7 @@ $can_delete_companies = is_super_admin() || has_module_permission('companies', '
                 <button class="btn btn-primary" id="btnSearch"><i class="fas fa-search me-1"></i> Search</button>
             </div>
             <button class="btn btn-outline-secondary" id="btnRefresh" title="Refresh List"><i class="fas fa-sync-alt me-1"></i> Refresh</button>
+            <button class="btn btn-outline-success ms-auto" id="btnExportCsv" onclick="exportCompaniesCsv()" title="Export Companies Data (CSV)"><i class="fas fa-file-csv me-1"></i> Export CSV</button>
         </div>
 
         <div class="table-responsive">
@@ -563,6 +564,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (e.key === 'Enter') fetchData();
     });
 });
+
+function exportCompaniesCsv() {
+    const q = document.getElementById('q').value.trim();
+    const params = new URLSearchParams({ action: 'export_csv', q: q });
+    window.location.href = `${API}?${params.toString()}`;
+}
 
 function fetchData() {
     const q = document.getElementById('q').value;

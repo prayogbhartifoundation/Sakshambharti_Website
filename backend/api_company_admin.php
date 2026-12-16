@@ -24,6 +24,148 @@ if (!isset($pdo) || !($pdo instanceof PDO)) {
 
 $action = $_REQUEST['action'] ?? 'list';
 
+function decode_company_field_array($val) {
+    if ($val === null || $val === '') {
+        return [];
+    }
+    $str = trim((string)$val);
+    if ($str !== '' && $str[0] === '[') {
+        $decoded = json_decode($str, true);
+        if (is_array($decoded)) {
+            return array_values(array_map(fn($x) => trim((string)$x), $decoded));
+        }
+    }
+    return [$str];
+}
+
+function format_company_field_for_csv($val) {
+    $arr = decode_company_field_array($val);
+    $nonEmpty = array_values(array_filter($arr, fn($x) => $x !== ''));
+    return implode(' | ', $nonEmpty);
+}
+
+if ($action === 'export_csv') {
+    if (!has_module_permission('companies', 'read')) {
+        http_response_code(403);
+        echo json_encode(['success' => false, 'error' => 'Permission denied. Read access for Companies is required.']);
+        exit;
+    }
+
+    $q = trim($_GET['q'] ?? '');
+    $sql = "
+        SELECT cr.*, COALESCE(ci.interview_count, 0) AS interview_count
+        FROM company_registrations cr
+        LEFT JOIN (
+            SELECT company_id, COUNT(*) AS interview_count
+            FROM company_interviews
+            GROUP BY company_id
+        ) ci ON ci.company_id = cr.id
+        WHERE 1=1
+    ";
+    $params = [];
+
+    if ($q !== '') {
+        $sql .= " AND (cr.company_name LIKE ? OR cr.email LIKE ? OR cr.phone LIKE ? OR cr.contact_person LIKE ?)";
+        $like = "%$q%";
+        $params = [$like, $like, $like, $like];
+    }
+
+    $sql .= " ORDER BY cr.created_at DESC, cr.id DESC";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute($params);
+    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+    header('Content-Type: text/csv; charset=utf-8');
+    header('Content-Disposition: attachment; filename=company_registrations_export_' . date('Ymd_His') . '.csv');
+
+    $out = fopen('php://output', 'w');
+    // UTF-8 BOM for clean Excel rendering (including Rupee symbol)
+    fwrite($out, "\xEF\xBB\xBF");
+
+    fputcsv($out, [
+        'ID',
+        'Company Name',
+        'Form of Company',
+        'Net Worth',
+        'No. of Employees',
+        'Status',
+        'Total Vacancies',
+        'Category / Job Roles',
+        'Nature of Job',
+        'Type of Job',
+        'Work Shift',
+        'Vacancies Breakdown',
+        'Educational Qualifications',
+        'Salary Offered',
+        'Hiring Location Address',
+        'Job Descriptions',
+        'Company Address / Location',
+        'State',
+        'City',
+        'PIN Code',
+        'Website',
+        'Company Contact Number',
+        'Company Email',
+        'Company Profile',
+        'Contact Person',
+        'Designation',
+        'Contact Email (Login)',
+        'Contact Phone',
+        'Interviews Logged',
+        'Registered At',
+    ]);
+
+    foreach ($rows as $r) {
+        $vacArr = decode_company_field_array($r['vacancies'] ?? '');
+        $totalVacancies = 0;
+        foreach ($vacArr as $v) {
+            $totalVacancies += intval($v);
+        }
+
+        fputcsv($out, [
+            $r['id'],
+            $r['company_name'] ?? '',
+            $r['company_form'] ?? '',
+            $r['net_worth'] ?? '',
+            $r['employee_count'] ?? '',
+            $r['status'] ?? 'Pending',
+            $totalVacancies,
+            format_company_field_for_csv($r['job_roles'] ?? ''),
+            format_company_field_for_csv($r['nature_of_job'] ?? ''),
+            format_company_field_for_csv($r['job_type'] ?? ''),
+            format_company_field_for_csv($r['job_shift'] ?? ''),
+            format_company_field_for_csv($r['vacancies'] ?? ''),
+            format_company_field_for_csv($r['edu_qualifications'] ?? ''),
+            format_company_field_for_csv($r['salary_offered'] ?? ''),
+            format_company_field_for_csv($r['hiring_location'] ?? ''),
+            format_company_field_for_csv($r['job_descriptions'] ?? ''),
+            $r['location'] ?? '',
+            $r['state'] ?? '',
+            $r['city'] ?? '',
+            $r['pincode'] ?? '',
+            $r['website'] ?? '',
+            $r['company_contact_number'] ?? '',
+            $r['company_email'] ?? '',
+            $r['company_profile'] ?? '',
+            $r['contact_person'] ?? '',
+            $r['designation'] ?? '',
+            $r['email'] ?? '',
+            $r['phone'] ?? '',
+            (int)($r['interview_count'] ?? 0),
+            $r['created_at'] ?? '',
+        ]);
+    }
+
+    fputcsv($out, []);
+    fputcsv($out, [
+        '# Attribution & Legal Notice: Developed & Maintained by Prayogbharti Foundation (https://prayogbharti.org/) - A Research, Development & Technology Organization. (c) ' . date('Y') . ' Prayogbharti Foundation. All Rights Reserved. Protected under Indian Copyright Act, 1957 & DPDP Act, 2023.'
+    ]);
+
+    fclose($out);
+    exit;
+}
+
 if ($action === 'list') {
     $q = trim($_POST['q'] ?? '');
     
