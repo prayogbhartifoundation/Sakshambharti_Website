@@ -57,11 +57,27 @@ require_once 'includes/header.php';
       color:#fff;
     }
     .btn-primary-oval:hover { color:#fff; opacity:0.95; }
+    /* Clean internal Bootstrap 5 floating labels with zero overlap */
+    .form-floating > .form-control,
+    .form-floating > .form-select {
+      min-height: calc(3.5rem + 2px);
+    }
+    .form-floating > label {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding-right: 0.9rem;
+    }
     .form-floating > .form-control:focus ~ label,
-    .form-floating > .form-control:not(:placeholder-shown) ~ label {
-      transform: translateY(-1.6rem) scale(.85);
-      opacity: .95;
+    .form-floating > .form-control:not(:placeholder-shown) ~ label,
+    .form-floating > .form-select ~ label {
+      transform: scale(.82) translateY(-.55rem) translateX(.15rem);
+      opacity: .92;
       color: var(--brand-dark);
+    }
+    .form-floating > textarea.form-control {
+      min-height: 82px;
     }
     @media (min-width:992px){
       .hero h1{font-size:1.6rem}

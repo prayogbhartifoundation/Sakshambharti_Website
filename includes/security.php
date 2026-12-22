@@ -436,7 +436,7 @@ LABEL;
             <input type="text" 
                    name="captcha_code" 
                    id="sb_captcha_input_{$form_name}" 
-                   class="form-control form-control-sm text-uppercase fw-bold" 
+                   class="form-control text-uppercase fw-bold" 
                    placeholder="Enter code" 
                    maxlength="6" 
                    required 

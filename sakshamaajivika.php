@@ -414,13 +414,27 @@ require_once 'includes/header.php';
       border:1px solid rgba(35,70,166,0.18);
       background:transparent;
     }
+    /* Clean internal Bootstrap 5 floating labels with zero overlap */
+    .form-floating > .form-control,
+    .form-floating > .form-select {
+      min-height: calc(3.5rem + 2px);
+    }
+    .form-floating > label {
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding-right: 0.9rem;
+    }
     .form-floating > .form-control:focus ~ label,
     .form-floating > .form-control:not(:placeholder-shown) ~ label,
-    .form-floating > select:focus ~ label,
-    .form-floating > select:not([value=""]) ~ label {
-      transform: translateY(-1.6rem) scale(.85);
-      opacity: .95;
+    .form-floating > .form-select ~ label {
+      transform: scale(.82) translateY(-.55rem) translateX(.15rem);
+      opacity: .92;
       color: #12306a;
+    }
+    .form-floating > textarea.form-control {
+      min-height: 88px;
     }
     .age-display{font-size:.92rem;color:#334155}
     @media (min-width:992px){
@@ -498,9 +512,9 @@ $job_pref_options = [
 
           <form id="regForm" method="POST" action="sakshamaajivika_process.php" novalidate>
             <!-- PERSONAL DETAILS -->
-            <div class="mb-3">
-              <div class="form-section-title"><i class="bi bi-person-circle"></i> Personal Details</div>
-              <div class="row g-2">
+            <div class="mb-4">
+              <div class="form-section-title mb-3"><i class="bi bi-person-circle"></i> Personal Details</div>
+              <div class="row g-3">
                 <div class="col-12 col-md-6">
                   <div class="form-floating">
                     <input required name="name" type="text" class="form-control" id="name" placeholder="Full name">
@@ -516,7 +530,7 @@ $job_pref_options = [
                   <div id="emailFeedback" class="small mt-1"></div>
                 </div>
 
-                <div class="col-12 col-md-6 mt-2 mt-md-0">
+                <div class="col-12 col-md-6">
                   <div class="input-group">
                     <span class="input-icon input-group-text bg-white border-end-0"><i class="bi bi-telephone-fill"></i></span>
                     <div class="form-floating flex-grow-1">
@@ -527,14 +541,14 @@ $job_pref_options = [
                   <div id="phoneHelp" class="form-text muted-sm">Pre-filled with <code>+91</code>. Enter 10-digit Indian mobile number.</div>
                 </div>
 
-                <div class="col-12 col-md-6 mt-2">
+                <div class="col-12 col-md-6">
                   <div class="form-floating">
                     <input required name="father_name" type="text" class="form-control" id="father_name" placeholder="Father's name">
                     <label for="father_name">Father's Name (पिता का नाम )<span class="required">*</span></label>
                   </div>
                 </div>
 
-                <div class="col-12 col-md-6 mt-2">
+                <div class="col-12 col-md-6">
                   <div class="form-floating">
                     <input required id="dob" name="dob" type="date" class="form-control" placeholder="DOB" oninput="calculateAge()">
                     <label for="dob">Date of Birth (जन्मतिथि )<span class="required">*</span></label>
@@ -542,9 +556,9 @@ $job_pref_options = [
                   <div id="age_display" class="age-display mt-1"></div>
                 </div>
 
-                <div class="col-12 col-md-6 mt-2">
+                <div class="col-12 col-md-6">
                   <label class="form-label mb-1">Gender (लिंग )<span class="required">*</span></label>
-                  <div class="d-flex gap-2 notranslate" translate="no">
+                  <div class="d-flex gap-3 pt-1 notranslate" translate="no">
                     <div class="form-check">
                       <input class="form-check-input" type="radio" name="gender" id="g_male" value="Male" required>
                       <label class="form-check-label" for="g_male">Male</label>
@@ -560,7 +574,7 @@ $job_pref_options = [
                   </div>
                 </div>
 
-                <div class="col-12 col-md-6 mt-2">
+                <div class="col-12 col-md-6">
                   <div class="form-floating">
                     <select required name="category" id="category" class="form-select notranslate" translate="no">
                       <option value="">Select Category (श्रेणी चुनें)</option>
@@ -577,14 +591,14 @@ $job_pref_options = [
                   </div>
                 </div>
 
-                <div class="col-12 mt-2">
+                <div class="col-12">
                   <div class="form-floating">
-                    <textarea required name="res_address" id="res_address" class="form-control" placeholder="House / Flat / Street Address in English" style="height:78px"></textarea>
+                    <textarea required name="res_address" id="res_address" class="form-control" placeholder="House / Flat / Street Address in English" style="height:88px"></textarea>
                     <label for="res_address">Residential Address (In English Only)<span class="required">*</span></label>
                   </div>
                 </div>
 
-                <div class="col-12 col-md-6 mt-2">
+                <div class="col-12 col-md-6">
                   <div class="form-floating">
                     <select required name="state" id="state" class="form-select notranslate" translate="no">
                       <option value="">Select State / UT (राज्य चुनें)</option>
@@ -593,7 +607,7 @@ $job_pref_options = [
                   </div>
                 </div>
 
-                <div class="col-12 col-md-6 mt-2">
+                <div class="col-12 col-md-6">
                   <div class="form-floating">
                     <input required name="pin_code" id="pin_code" type="text" class="form-control" placeholder="PIN code" maxlength="6" pattern="\d{6}">
                     <label for="pin_code">PIN Code (पिन कोड)<span class="required">*</span></label>
@@ -601,14 +615,14 @@ $job_pref_options = [
                   <div id="pinFeedback" class="small mt-1"></div>
                 </div>
 
-                <div class="col-12 col-md-6 mt-2">
+                <div class="col-12 col-md-6">
                   <div class="form-floating">
                     <input required name="aadhar_number" id="aadhar_number" type="text" class="form-control" placeholder="Aadhar" maxlength="12" pattern="\d{12}">
                     <label for="aadhar_number">Aadhar Number (आधार नंबर )<span class="required">*</span></label>
                   </div>
                 </div>
 
-                <div class="col-12 col-md-6 mt-2">
+                <div class="col-12 col-md-6">
                   <div class="form-floating">
                     <select required name="center" id="center" class="form-select notranslate" translate="no">
                       <option value="">Select Centre</option>
@@ -629,9 +643,9 @@ $job_pref_options = [
             </div>
 
             <!-- EDUCATION -->
-            <div class="mb-3 mt-3">
-              <div class="form-section-title"><i class="bi bi-mortarboard-fill"></i> Education & Experience</div>
-              <div class="row g-2">
+            <div class="mb-4 mt-4">
+              <div class="form-section-title mb-3"><i class="bi bi-mortarboard-fill"></i> Education & Experience</div>
+              <div class="row g-3">
                 <div class="col-12 col-md-6">
                   <div class="form-floating">
                     <select required name="education" id="education" class="form-select notranslate" translate="no">
@@ -675,9 +689,9 @@ $job_pref_options = [
                   </div>
                 </div>
 
-                <div class="col-12 col-md-6 mt-2">
+                <div class="col-12 col-md-6">
                   <label class="form-label mb-1">Are you experienced? (क्या आपके पास अनुभव है?  )<span class="required">*</span></label>
-                  <div class="d-flex gap-2 notranslate" translate="no">
+                  <div class="d-flex gap-3 pt-1 notranslate" translate="no">
                     <div class="form-check">
                       <input class="form-check-input" type="radio" name="experienced" id="exp_yes" value="Yes" required>
                       <label class="form-check-label" for="exp_yes">Yes</label>
@@ -689,9 +703,9 @@ $job_pref_options = [
                   </div>
                 </div>
 
-                <div class="col-12 mt-2">
+                <div class="col-12">
                   <div class="form-floating">
-                    <textarea name="experience_details" id="experience_details" class="form-control" placeholder="Experience (if any)" style="height:80px"></textarea>
+                    <textarea name="experience_details" id="experience_details" class="form-control" placeholder="Experience (if any)" style="height:88px"></textarea>
                     <label for="experience_details">If experienced, give brief details (यदि अनुभव है, तो संक्षिप्त विवरण दें )</label>
                   </div>
                 </div>
@@ -699,9 +713,9 @@ $job_pref_options = [
             </div>
 
             <!-- JOB PREFERENCES -->
-            <div class="mb-3 mt-3">
-              <div class="form-section-title"><i class="bi bi-briefcase-fill"></i> Job Preferences</div>
-              <div class="row g-2">
+            <div class="mb-4 mt-4">
+              <div class="form-section-title mb-3"><i class="bi bi-briefcase-fill"></i> Job Preferences</div>
+              <div class="row g-3">
                 <?php for ($pref_idx = 1; $pref_idx <= 3; $pref_idx++): ?>
                 <div class="col-12">
                   <div class="form-floating">
@@ -722,7 +736,7 @@ $job_pref_options = [
                 </div>
                 <?php endfor; ?>
 
-                <div class="col-12 mt-2">
+                <div class="col-12">
                   <div class="form-floating">
                     <select name="reference_by" id="reference_by" class="form-select notranslate" translate="no">
                       <option value="">Select Reference ( संदर्भ चुनें )</option>
@@ -760,14 +774,14 @@ $job_pref_options = [
                   </div>
                 </div>
 
-                <div class="col-12 mt-2" id="reference_other_wrapper" style="display: none;">
+                <div class="col-12" id="reference_other_wrapper" style="display: none;">
                   <div class="form-floating">
                     <input name="reference_by_other" id="reference_by_other" type="text" class="form-control" placeholder="Specify Reference Name">
                     <label for="reference_by_other">Please specify Reference Name ( संदर्भ देने वाले का नाम लिखें )<span class="required">*</span></label>
                   </div>
                 </div>
 
-                <div class="col-12 col-md-6 mt-2">
+                <div class="col-12 col-md-6">
                   <div class="form-floating">
                     <input name="decl_place" id="decl_place" type="text" class="form-control" placeholder="Place (In English)">
                     <label for="decl_place">Place (In English)</label>
@@ -778,7 +792,7 @@ $job_pref_options = [
                 date_default_timezone_set('Asia/Kolkata');
                 $today_date = date('Y-m-d');
                 ?>
-                <div class="col-12 col-md-6 mt-2">
+                <div class="col-12 col-md-6">
                   <div class="form-floating">
                     <input name="decl_date" id="decl_date" type="date" class="form-control" value="<?php echo $today_date; ?>" readonly>
                     <label for="decl_date">Date</label>
