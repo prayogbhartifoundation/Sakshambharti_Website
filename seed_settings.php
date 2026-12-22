@@ -25,7 +25,7 @@ $default_venues = [
         'map_link' => 'https://g.co/kgs/2RcUJYL'
     ],
     [
-        'name' => 'Sakashm Bharti Foundation, Nangloi',
+        'name' => 'Saksham Bharti Foundation, Nangloi',
         'address' => '2 A Veena Enclave, Nangloi, New Delhi- 110042',
         'contact_person' => 'Akash',
         'contact_phone' => '7428141468',

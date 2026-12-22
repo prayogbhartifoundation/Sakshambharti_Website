@@ -437,7 +437,7 @@ require_once 'includes/header.php';
   <div class="content-wrap">
     <div class="partner-logo-grid">
       <div class="partner-logo-item">
-        <img src="assets/images/partners/sakashm-bharti-foundation.png" alt="Saksham Bharti Foundation" class="wide-logo">
+        <img src="assets/images/partners/saksham-bharti-foundation.png" alt="Saksham Bharti Foundation" class="wide-logo">
       </div>
       <div class="partner-logo-item">
         <img src="assets/images/partners/jamia-national-foundation.jpg" alt="Jamia National Foundation">
