@@ -34,10 +34,10 @@ $default_venues = [
 ];
 
 $settings = [
-    'event_name' => ['Swami Vivekananda Aajeevika Mahotsav', 'Official Event Name'],
-    'event_date' => ['2026-08-22', 'Event Date (YYYY-MM-DD or formatted)'],
-    'event_date_formatted' => ['Saturday, 22nd Aug, 2026', 'Human-readable date displayed in notifications'],
-    'event_time' => ['10:00 AM to 01:00 PM', 'Event timing'],
+    'event_name' => ['Swami Vivekanand Ajeevika Mahotsav - Job Fair 2027', 'Official Event Name'],
+    'event_date' => ['2027-01-21', 'Event Date (YYYY-MM-DD or formatted)'],
+    'event_date_formatted' => ['21 January 2027 (Thursday)', 'Human-readable date displayed in notifications'],
+    'event_time' => ['10:00 AM – 3:00 PM', 'Event timing'],
     'default_from_name' => ['Saksham Bharti', 'Default Sender Name'],
     'default_from_email' => ['updates@sakshambharti.org', 'Default Sender Email Address'],
     'default_reply_to' => ['info@sakshambharti.org', 'Default Reply-To Email'],

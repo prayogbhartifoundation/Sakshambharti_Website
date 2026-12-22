@@ -159,7 +159,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="fw-bold fs-5 text-white mb-1">Saksham Bharti</div>
                     <div class="brand-subtitle mb-3">AKSHAM SE SAKSHAM</div>
                     <h3 class="mb-1 text-white fw-bold">Registration Desk</h3>
-                    <p class="mb-0 text-white-50 small">Swami Vivekananda Aajeevika Mahotsav Job Fair</p>
+                    <p class="mb-0 text-white-50 small fw-semibold" style="white-space:nowrap;">Swami Vivekanand Ajeevika Mahotsav</p>
+                    <p class="mb-0 text-warning small fw-bold">Job Fair 2027 &bull; 21 January 2027 (Thursday)</p>
                 </div>
                 <div class="card-body p-4 p-md-5">
                     <?php if($error): ?>

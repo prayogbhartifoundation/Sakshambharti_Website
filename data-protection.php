@@ -241,7 +241,7 @@ $current_year = date('Y');
                             <span class="text-primary me-2"><i class="fas fa-hand-holding-hand"></i></span> Control Area H: Third-Party Recipient &amp; Processor Governance
                         </h4>
                         <p class="text-secondary leading-relaxed">
-                            Candidate profiles and credentials are shared strictly with verified recruiting corporate partners participating in the Swami Vivekananda Aajeevika Mahotsav Job Fair, and with secure delivery infrastructure (transactional email and SMS gateways). Contractual safeguards enforce confidentiality, purpose limitation, and strict non-disclosure obligations upon all receiving entities.
+                            Candidate profiles and credentials are shared strictly with verified recruiting corporate partners participating in the Swami Vivekanand Ajeevika Mahotsav (Job Fair 2027), and with secure delivery infrastructure (transactional email and SMS gateways). Contractual safeguards enforce confidentiality, purpose limitation, and strict non-disclosure obligations upon all receiving entities.
                         </p>
                     </div>
 

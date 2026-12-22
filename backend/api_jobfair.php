@@ -360,17 +360,17 @@ if ($action === 'export_csv') {
 
     // Header only up to amount (first 27 columns)
     $reg_headers = [
-        'id','attended','name','email','phone','pin_code','aadhar_number','education_stream','father_name','dob','gender','category','res_address','district','state','center',
-        'education','education_stream','experienced','experience_details','job_pref_1','job_pref_2','job_pref_3',
+        'id','attended','name','email','phone','pin_code','aadhar_number','education_stream','father_name','dob','gender','category','res_address','permanent_address','district','state','center',
+        'academic_qualification','education_stream','additional_qualification','experienced','experience_details','job_pref_1','job_pref_2','job_pref_3',
         'other_notes','reference_by','decl_date','decl_place','amount'
     ];
     fputcsv($out, $reg_headers);
 
     foreach ($rows as $r) {
-        // build base columns (first 27)
+        // build base columns
         $row = [
-            $r['id'],$r['attended'],$r['name'],$r['email'],$r['phone'],$r['pin_code'],$r['aadhar_number'],$r['education_stream'],$r['father_name'],$r['dob'],$r['gender'],$r['category'] ?? 'General',$r['res_address'],$r['district'],$r['state'] ?? '',$r['center'],
-            $r['education'],$r['education_stream'] ?? '',$r['experienced'],$r['experience_details'],$r['job_pref_1'],$r['job_pref_2'],$r['job_pref_3'],
+            $r['id'],$r['attended'],$r['name'],$r['email'],$r['phone'],$r['pin_code'],$r['aadhar_number'],$r['education_stream'],$r['father_name'],$r['dob'],$r['gender'],$r['category'] ?? 'General',$r['res_address'],$r['permanent_address'] ?? '',$r['district'],$r['state'] ?? '',$r['center'],
+            $r['education'],$r['education_stream'] ?? '',$r['additional_qualification'] ?? '',$r['experienced'],$r['experience_details'],$r['job_pref_1'],$r['job_pref_2'],$r['job_pref_3'],
             $r['other_notes'],$r['reference_by'] ?? '',$r['decl_date'],$r['decl_place'],$r['amount']
         ];
 
@@ -463,8 +463,8 @@ if ($action === 'printview') {
 
     // Fixed header (27 base columns + current status row + sample history headers)
     $headers = [
-        'ID','Attended','Name','Email','Phone','Pin Code','Aadhaar','Edu Stream','Father Name','DOB','Gender','Category','Res Address','District','State','Center',
-        'Education','Edu Stream','Experienced','Exp Details','Job Pref 1','Job Pref 2','Job Pref 3',
+        'ID','Attended','Name','Email','Phone','Pin Code','Aadhaar','Edu Stream','Father Name','DOB','Gender','Category','Res Address','Permanent Address','District','State','Center',
+        'Academic Qualification','Edu Stream','Additional Qualification','Experienced','Exp Details','Job Pref 1','Job Pref 2','Job Pref 3',
         'Other Notes','Reference By','Decl Date','Decl Place','Amount','Current Status','Current Company','Current Job Cat','Current Comments'
     ];
     foreach ($headers as $h) echo '<th>'.htmlspecialchars($h).'</th>';
@@ -472,7 +472,6 @@ if ($action === 'printview') {
 
     foreach ($rows as $r) {
         echo '<tr>';
-        // first 27 columns
         echo '<td>'.htmlspecialchars($r['id']).'</td>';
         echo '<td>'.htmlspecialchars($r['attended']).'</td>';
         echo '<td>'.htmlspecialchars($r['name']).'</td>';
@@ -486,11 +485,13 @@ if ($action === 'printview') {
         echo '<td>'.htmlspecialchars($r['gender']).'</td>';
         echo '<td>'.htmlspecialchars($r['category'] ?? 'General').'</td>';
         echo '<td>'.nl2br(htmlspecialchars($r['res_address'])).'</td>';
+        echo '<td>'.nl2br(htmlspecialchars($r['permanent_address'] ?? '')).'</td>';
         echo '<td>'.htmlspecialchars($r['district']).'</td>';
         echo '<td>'.htmlspecialchars($r['state'] ?? '').'</td>';
         echo '<td>'.htmlspecialchars($r['center']).'</td>';
         echo '<td>'.htmlspecialchars($r['education']).'</td>';
         echo '<td>'.htmlspecialchars($r['education_stream'] ?? '').'</td>';
+        echo '<td>'.htmlspecialchars($r['additional_qualification'] ?? '').'</td>';
         echo '<td>'.htmlspecialchars($r['experienced']).'</td>';
         echo '<td>'.nl2br(htmlspecialchars($r['experience_details'])).'</td>';
         echo '<td>'.htmlspecialchars($r['job_pref_1']).'</td>';

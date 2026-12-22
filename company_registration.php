@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/security.php';
 $page_title       = 'Saksham Bharti — Company Registration';
-$page_description = 'Register your company for the Swami Vivekananda Aajeevika Mahotsav Job Fair and connect with verified candidates across India.';
+$page_description = 'Register your company for Swami Vivekanand Ajeevika Mahotsav - Job Fair 2027 (21 January 2027, Thursday) and connect with verified candidates across India.';
 require_once 'includes/header.php';
 ?>
 <!-- Bootstrap Icons -->
@@ -92,9 +92,10 @@ require_once 'includes/header.php';
   <div class="content-wrap">
     <div class="d-flex align-items-start gap-3 flex-column flex-md-row">
       <div class="flex-grow-1">
-        <div class="event-badge mb-2"><i class="bi bi-building"></i> Partner With Us for the Job Fair!</div>
-        <h1>Company Registration Portal</h1>
-        <p class="lead">Register your company to participate in the upcoming Swami Vivekananda Aajeevika Mahotsav Job Fair. Hire from a pool of skilled and verified candidates from across India.</p>
+        <div class="event-badge mb-2"><i class="bi bi-calendar-event"></i> 21 January 2027 (Thursday) &bull; Partner With Us</div>
+        <h1 class="mb-1" style="white-space:nowrap; font-size:clamp(1.1rem, 3.2vw, 1.85rem);">Swami Vivekanand Ajeevika Mahotsav</h1>
+        <div class="fw-bold mb-2" style="color:#d97706; font-size:1.1rem;">Job Fair 2027</div>
+        <p class="lead">Company Registration Portal — Register your organization to participate on <strong>21 January 2027 (Thursday)</strong> and hire from a pool of skilled and verified candidates.</p>
       </div>
     </div>
   </div>
@@ -271,15 +272,25 @@ require_once 'includes/header.php';
 
           <!-- JOB DETAILS -->
           <div class="mb-4">
-            <div class="form-section-title d-flex justify-content-between align-items-center">
+            <div class="form-section-title mb-2">
               <span><i class="bi bi-file-earmark-person-fill"></i> Hiring Requirements</span>
-              <button type="button" class="btn btn-sm btn-outline-primary rounded-pill" id="addRequirementBtn">
-                <i class="bi bi-plus-circle"></i> Add Requirement
+            </div>
+            <div class="alert alert-light border d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 py-2 px-3 mb-3">
+              <div class="small text-secondary mb-0">
+                <i class="bi bi-info-circle-fill text-primary me-1"></i>
+                If you are hiring candidates for multiple job roles or positions, please click on the <strong>Add</strong> button to enter additional hiring requirements.
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap" id="addRequirementBtn">
+                <i class="bi bi-plus-circle me-1"></i> Add
               </button>
             </div>
             
             <div id="hiringRequirementsContainer">
-              <div class="requirement-block p-3 mb-3 border rounded shadow-sm bg-white position-relative">
+              <div class="requirement-block p-3 mb-3 border rounded shadow-sm bg-white">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
+                  <span class="fw-bold text-primary small text-uppercase req-block-title">Hiring Requirement #1</span>
+                  <button type="button" class="btn btn-sm btn-outline-danger remove-req-btn d-none"><i class="bi bi-trash me-1"></i> Remove</button>
+                </div>
                 <div class="row g-3">
                   <div class="col-12 col-md-6">
                     <div class="form-floating">
@@ -383,8 +394,6 @@ require_once 'includes/header.php';
                     </div>
                   </div>
                 </div>
-                <!-- Remove button placeholder (hidden for first block) -->
-                <button type="button" class="btn btn-sm btn-danger position-absolute top-0 end-0 m-2 remove-req-btn d-none"><i class="bi bi-trash"></i></button>
               </div>
             </div>
           </div>
@@ -482,36 +491,48 @@ require_once 'includes/header.php';
         });
         
         const removeBtn = block.querySelector('.remove-req-btn');
-        if(removeBtn) {
+        if (removeBtn) {
             removeBtn.addEventListener('click', function() {
                 block.remove();
+                renumberRequirementBlocks();
             });
         }
+    }
+
+    function renumberRequirementBlocks() {
+        container.querySelectorAll('.requirement-block').forEach((blk, idx) => {
+            const titleEl = blk.querySelector('.req-block-title');
+            if (titleEl) titleEl.textContent = `Hiring Requirement #${idx + 1}`;
+            const rmBtn = blk.querySelector('.remove-req-btn');
+            if (rmBtn) {
+                if (idx === 0) rmBtn.classList.add('d-none');
+                else rmBtn.classList.remove('d-none');
+            }
+        });
     }
     
     // Attach listeners to initial block
     attachOtherListeners(container.querySelector('.requirement-block'));
+    renumberRequirementBlocks();
     
     // Add new block
     addBtn.addEventListener('click', function() {
         const firstBlock = container.querySelector('.requirement-block');
         const clone = firstBlock.cloneNode(true);
         
-        // Reset values
+        // Reset values cleanly while keeping all required columns visible & active
         clone.querySelectorAll('input, select, textarea').forEach(el => {
             el.value = '';
-            if(el.classList.contains('edu-other') || el.classList.contains('role-other')) {
+            if (el.tagName === 'SELECT') el.selectedIndex = 0;
+            if (el.classList.contains('edu-other') || el.classList.contains('role-other')) {
                 el.classList.add('d-none');
                 el.required = false;
             }
         });
         
-        // Show remove button
-        const removeBtn = clone.querySelector('.remove-req-btn');
-        removeBtn.classList.remove('d-none');
-        
         attachOtherListeners(clone);
         container.appendChild(clone);
+        renumberRequirementBlocks();
     });
 
 </script>

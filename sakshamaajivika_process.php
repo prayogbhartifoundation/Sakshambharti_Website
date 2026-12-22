@@ -80,9 +80,12 @@ if (!isset($pdo) || !($pdo instanceof PDO)) {
 
 require_once __DIR__ . '/backend/includes/jobfair_settings_helper.php';
 $jf_settings = get_jobfair_settings();
-$jobfair_date_only = !empty($jf_settings['event_date_formatted']) ? $jf_settings['event_date_formatted'] : (!empty($jf_settings['event_date']) ? $jf_settings['event_date'] : '21 January 2027');
+$jobfair_date_only = !empty($jf_settings['event_date_formatted']) ? $jf_settings['event_date_formatted'] : (!empty($jf_settings['event_date']) ? $jf_settings['event_date'] : '21 January 2027 (Thursday)');
+if ($jobfair_date_only === '21 January 2027' || $jobfair_date_only === '21 Jan 2027') {
+    $jobfair_date_only .= ' (Thursday)';
+}
 $jobfair_time_only = !empty($jf_settings['event_time']) ? $jf_settings['event_time'] : '10:00 AM – 3:00 PM';
-$jobfair_event_name = !empty($jf_settings['event_name']) ? $jf_settings['event_name'] : 'Swami Vivekananda Aajeevika Mahotsav Job Fair';
+$jobfair_event_name = !empty($jf_settings['event_name']) ? $jf_settings['event_name'] : 'Swami Vivekanand Ajeevika Mahotsav - Job Fair 2027';
 $jobfair_date = $jobfair_date_only . ($jobfair_time_only ? ', ' . $jobfair_time_only : '');
 
 function clean_text($v) {
@@ -166,11 +169,14 @@ $dob = $_POST['dob'] ?? '';
 $gender = clean_text(normalize_hindi_student_value($_POST['gender'] ?? ''));
 $category = clean_text($_POST['category'] ?? 'General');
 $res_address = clean_text($_POST['res_address'] ?? '');
+$permanent_address = clean_text($_POST['permanent_address'] ?? '');
 $state = clean_text($_POST['state'] ?? '');
 $district = clean_text($_POST['district'] ?? '');
 $center = clean_text(normalize_hindi_student_value($_POST['center'] ?? ''));
 $education = resolve_other_option($_POST['education'] ?? '', $_POST['education_other'] ?? '', true);
-$education_stream = resolve_other_option($_POST['education_stream'] ?? '', $_POST['education_stream_other'] ?? '', true);
+$education_stream_raw = clean_text($_POST['education_stream'] ?? '');
+$education_stream = resolve_other_option($education_stream_raw, $_POST['education_stream_other'] ?? '', true);
+$additional_qualification = clean_text($_POST['additional_qualification'] ?? '');
 $experienced = clean_text($_POST['experienced'] ?? '');
 $experience_details = clean_text($_POST['experience_details'] ?? '');
 $job_pref_1 = resolve_other_option($_POST['job_pref_1'] ?? '', $_POST['job_pref_1_other'] ?? '');
@@ -184,7 +190,14 @@ $amount = isset($_POST['amount']) ? intval($_POST['amount']) : 0;
 $age = 0;
 
 // Enforce English-only location/address fields on student submission
-if (preg_match('/\p{Devanagari}/u', $res_address) || preg_match('/\p{Devanagari}/u', $decl_place) || preg_match('/\p{Devanagari}/u', $center) || preg_match('/\p{Devanagari}/u', $state)) {
+if (
+    preg_match('/\p{Devanagari}/u', $res_address)
+    || preg_match('/\p{Devanagari}/u', $permanent_address)
+    || preg_match('/\p{Devanagari}/u', $decl_place)
+    || preg_match('/\p{Devanagari}/u', $center)
+    || preg_match('/\p{Devanagari}/u', $state)
+    || preg_match('/\p{Devanagari}/u', $additional_qualification)
+) {
     http_response_code(400);
     exit('Error: Location, centre, and address fields must be submitted in English only.');
 }
@@ -261,7 +274,11 @@ $required = [
     'pin_code' => $pin_code,
     'aadhar_number' => $aadhar_number,
     'father_name' => $father_name,
-    'dob' => $dob
+    'dob' => $dob,
+    'res_address' => $res_address,
+    'permanent_address' => $permanent_address,
+    'education' => $education,
+    'education_stream' => $education_stream_raw
 ];
 
 $missing = [];
@@ -278,8 +295,8 @@ if (!empty($missing)) {
 
 // insert record
 $insert_sql = "INSERT INTO jobfair_registrations
-    (name, email, phone, pin_code, aadhar_number, father_name, dob, gender, category, res_address, district, state, center, education, education_stream, experienced, experience_details, job_pref_1, job_pref_2, job_pref_3, other_notes, reference_by, decl_date, decl_place, amount)
-    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+    (name, email, phone, pin_code, aadhar_number, father_name, dob, gender, category, res_address, permanent_address, district, state, center, education, education_stream, additional_qualification, experienced, experience_details, job_pref_1, job_pref_2, job_pref_3, other_notes, reference_by, decl_date, decl_place, amount)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
 $stmt = $pdo->prepare($insert_sql);
 if (!$stmt) {
     error_log("Prepare failed.");
@@ -289,7 +306,7 @@ if (!$stmt) {
 try {
     $stmt->execute([
         $name, $email, $phone, $pin_code, $aadhar_number, $father_name, $dob, $gender, $category,
-        $res_address, $district, $state, $center, $education, $education_stream, $experienced, $experience_details,
+        $res_address, $permanent_address, $district, $state, $center, $education, $education_stream, $additional_qualification, $experienced, $experience_details,
         $job_pref_1, $job_pref_2, $job_pref_3, $other_notes, $reference_by, $decl_date, $decl_place, $amount
     ]);
     $inserted_id = $pdo->lastInsertId();
@@ -313,11 +330,13 @@ $text_lines = [
     "Gender: {$gender}",
     "Category: {$category}",
     "Residential Address: {$res_address}",
+    "Permanent Address (Aadhaar): {$permanent_address}",
     "State: {$state}",
     "District: {$district}",
     "Center: {$center}",
-    "Education: {$education}",
+    "Academic Qualification: {$education}",
     "Education Stream: {$education_stream}",
+    "Additional Qualification: {$additional_qualification}",
     "Experienced: {$experienced}",
     "Experience Details: {$experience_details}",
     "Job Preference 1: {$job_pref_1}",
@@ -403,6 +422,11 @@ $email_placeholders = [
     'state' => $state,
     'district' => $district,
     'center' => $center,
+    'res_address' => $res_address,
+    'permanent_address' => $permanent_address,
+    'education' => $education,
+    'education_stream' => $education_stream,
+    'additional_qualification' => $additional_qualification,
     'job_preferences' => implode(' / ', array_filter([$job_pref_1, $job_pref_2, $job_pref_3])),
     'submission_date' => date('Y-m-d H:i:s'),
     'event_name' => $jobfair_event_name,
@@ -457,7 +481,9 @@ send_jobfair_template_email('candidate_admin_alert_email', $jf_settings['default
 <body>
   <div class="card">
     <h1>Registration Submitted</h1>
-    <p>Thank you, <strong><?php echo htmlentities($name); ?></strong> — your registration has been successfully submitted for <strong><?php echo htmlentities($jobfair_event_name); ?></strong>.</p>
+    <p>Thank you, <strong><?php echo htmlentities($name); ?></strong> — your registration has been successfully submitted for:</p>
+    <div style="font-weight:700;color:#121933;font-size:1.15rem;white-space:nowrap;overflow-x:auto;">Swami Vivekanand Ajeevika Mahotsav</div>
+    <div style="font-weight:700;color:#f4a020;font-size:1rem;margin-bottom:8px;">Job Fair 2027</div>
     <p style="font-size:13px;color:#475569;margin-top:4px;"><em>A collaborative initiative by <strong>Saksham Bharti Foundation</strong> in association with <strong>Jamia National Foundation</strong>.</em></p>
 
     <div class="info">
@@ -466,6 +492,13 @@ send_jobfair_template_email('candidate_admin_alert_email', $jf_settings['default
       <p><strong>Phone:</strong> <?php echo htmlentities($phone); ?></p>
       <p><strong>Pin Code:</strong> <?php echo htmlentities($pin_code); ?></p>
       <p><strong>Aadhar Number:</strong> <?php echo htmlentities($aadhar_number); ?></p>
+      <p><strong>Residential Address:</strong> <?php echo htmlentities($res_address); ?></p>
+      <p><strong>Permanent Address (Aadhaar):</strong> <?php echo htmlentities($permanent_address); ?></p>
+      <p><strong>Academic Qualification:</strong> <?php echo htmlentities($education); ?></p>
+      <p><strong>Education Stream:</strong> <?php echo htmlentities($education_stream); ?></p>
+      <?php if ($additional_qualification !== ''): ?>
+      <p><strong>Additional Qualification:</strong> <?php echo htmlentities($additional_qualification); ?></p>
+      <?php endif; ?>
       <p><strong>Centre:</strong> <?php echo htmlentities($center); ?></p>
       <p><strong>Date:</strong> <?php echo htmlentities($jobfair_date_only); ?></p>
       <p><strong>Time:</strong> <?php echo htmlentities($jobfair_time_only); ?></p>

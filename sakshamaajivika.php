@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/includes/security.php';
-$page_title       = 'Saksham Bharti — Swami Vivekananda Aajeevika Mahotsav Job Fair';
-$page_description = 'Swami Vivekananda Aajeevika Mahotsav Job Fair is a national-level digital employment and skill-linkage platform designed to connect youth, freshers, skilled workers, and underserved communities with verified employers, vocational training providers, and livelihood opportunities across India.';
+$page_title       = 'Saksham Bharti — Swami Vivekanand Ajeevika Mahotsav | Job Fair 2027';
+$page_description = 'Swami Vivekanand Ajeevika Mahotsav (Job Fair 2027) is a national-level digital employment and skill-linkage platform designed to connect youth, freshers, skilled workers, and underserved communities with verified employers, vocational training providers, and livelihood opportunities across India.';
 require_once 'includes/header.php';
 ?>
 <!-- Bootstrap Icons -->
@@ -490,10 +490,14 @@ $job_pref_options = [
 <section class="content-wrap section-divider-header" id="regFormSection">
   <div class="text-center text-lg-start mb-2">
     <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill px-3 py-2 mb-2 fw-semibold">
-      <i class="bi bi-person-badge me-1"></i> Event Registration Form
+      <i class="bi bi-person-badge me-1"></i> Candidate Registration Form
     </span>
-    <h1 class="fw-bold mb-1" style="color:#121933; font-size:1.75rem;">Register for Swami Vivekananda Aajeevika Mahotsav Job Fair</h1>
-    <p class="text-muted small mb-0">Complete your candidate registration below to reserve your seat and generate your digital QR pass.</p>
+    <h1 class="fw-bold mb-1" style="color:#121933; font-size:clamp(1.02rem, 2.5vw, 1.75rem); line-height:1.25;">
+      Registration for
+      <span class="d-block mt-1" style="white-space:nowrap;">Swami Vivekanand Ajeevika Mahotsav</span>
+    </h1>
+    <div class="fw-bold mb-2" style="color:#f4a020; font-size:1.15rem;">Job Fair 2027</div>
+    <p class="text-muted small mb-0">Complete your candidate registration below for <strong>21 January 2027 (Thursday)</strong> to reserve your seat and generate your digital QR pass.</p>
   </div>
 </section>
 
@@ -568,8 +572,8 @@ $job_pref_options = [
                       <label class="form-check-label" for="g_female">Female</label>
                     </div>
                     <div class="form-check">
-                      <input class="form-check-input" type="radio" name="gender" id="g_other" value="Other">
-                      <label class="form-check-label" for="g_other">Other</label>
+                      <input class="form-check-input" type="radio" name="gender" id="g_transgender" value="Transgender">
+                      <label class="form-check-label" for="g_transgender">Transgender</label>
                     </div>
                   </div>
                 </div>
@@ -595,6 +599,13 @@ $job_pref_options = [
                   <div class="form-floating">
                     <textarea required name="res_address" id="res_address" class="form-control" placeholder="House / Flat / Street Address in English" style="height:88px"></textarea>
                     <label for="res_address">Residential Address (In English Only)<span class="required">*</span></label>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="form-floating">
+                    <textarea required name="permanent_address" id="permanent_address" class="form-control" placeholder="Permanent Address as per Aadhaar Card in English" style="height:88px"></textarea>
+                    <label for="permanent_address">Permanent Address (As per Aadhaar Card) (In English Only)<span class="required">*</span></label>
                   </div>
                 </div>
 
@@ -656,9 +667,8 @@ $job_pref_options = [
                       <option value="Graduation">Graduation</option>
                       <option value="Post Graduation">Post Graduation</option>
                       <option value="Diploma">Diploma</option>
-                      <option value="Others">Others</option>
                     </select>
-                    <label for="education">Educational Qualification ( शैक्षिक योग्यता )<span class="required">*</span></label>
+                    <label for="education">Academic Qualification ( शैक्षिक योग्यता )<span class="required">*</span></label>
                   </div>
                   <div class="mt-2" id="education_other_wrapper" style="display: none;">
                     <div class="form-floating">
@@ -687,6 +697,14 @@ $job_pref_options = [
                       <label for="education_stream_other" id="education_stream_other_label">Education Stream Details (e.g. Subjects / Specialization)</label>
                     </div>
                   </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="form-floating">
+                    <input name="additional_qualification" id="additional_qualification" type="text" class="form-control" placeholder="Example: Beauty Course, Computer Course, Diploma in Computer Applications, etc.">
+                    <label for="additional_qualification">Additional Qualification (Diploma / Certificate / Course, if any)</label>
+                  </div>
+                  <div class="form-text muted-sm">Example: Beauty Course, Computer Course, Diploma in Computer Applications, etc.</div>
                 </div>
 
                 <div class="col-12 col-md-6">
@@ -820,8 +838,8 @@ $job_pref_options = [
       <!-- INFO / SIDEBAR column -->
       <div class="col-12 col-lg-5">
         <div class="card card-modern p-3 p-md-4">
-          <h6 class="mb-2">What Swami Vivekananda Aajeevika Mahotsav Job Fair Does</h6>
-          <p class="form-note mb-3">Swami Vivekananda Aajeevika Mahotsav Job Fair is not just a job board; it is a complete employability ecosystem.</p>
+          <h6 class="mb-2">What Swami Vivekanand Ajeevika Mahotsav Does</h6>
+          <p class="form-note mb-3">Swami Vivekanand Ajeevika Mahotsav (Job Fair 2027) is not just a job board; it is a complete employability ecosystem.</p>
 
 <p>The platform enables:</p>
           <ul>
@@ -844,7 +862,7 @@ $job_pref_options = [
           <hr>
 
           <h3>For Job Seekers</h3>
-          <p>Swami Vivekananda Aajeevika Mahotsav Job Fair supports:</p>
+          <p>Swami Vivekanand Ajeevika Mahotsav (Job Fair 2027) supports:</p>
           <ul>
             <li>Students</li>
             <li>Fresh graduates</li>
@@ -873,17 +891,18 @@ $job_pref_options = [
       <div class="col-lg-7">
         <div class="hero-pill-badge mb-3">
           <i class="bi bi-calendar2-check-fill"></i>
-          <span>Swami Vivekananda Aajeevika Mahotsav Job Fair &bull; 21 January 2027</span>
+          <span>21 January 2027 (Thursday) &bull; Official Job Fair</span>
         </div>
-        <h2 class="mb-2 text-white fw-bold" style="font-size:2.15rem;line-height:1.15;">Swami Vivekananda Aajeevika Mahotsav Job Fair</h2>
+        <h2 class="mb-1 text-white fw-bold" style="white-space:nowrap; font-size:clamp(1.12rem, 3.1vw, 2.15rem); line-height:1.15;">Swami Vivekanand Ajeevika Mahotsav</h2>
+        <div class="fs-4 fw-bold text-white mb-2" style="letter-spacing:0.3px;">Job Fair 2027</div>
         <div class="fs-5 fw-semibold text-warning mb-3">
           Empowering Capable Hearts with Sustainable Livelihoods
         </div>
         <p class="lead-copy mb-3">
-          Swami Vivekananda Aajeevika Mahotsav Job Fair is a national-level digital employment and skill-linkage platform designed to connect youth, freshers, skilled workers, and underserved communities with verified employers, vocational training providers, and livelihood opportunities across India.
+          Swami Vivekanand Ajeevika Mahotsav (Job Fair 2027) is a national-level digital employment and skill-linkage platform designed to connect youth, freshers, skilled workers, and underserved communities with verified employers, vocational training providers, and livelihood opportunities across India.
         </p>
         <p class="sub-copy mb-4">
-          The portal is built to bridge the gap between skills, employability, and sustainable livelihoods by enabling structured hiring, transparent job matching, and continuous skill upskilling all through a single secure digital platform. Swami Vivekananda Aajeevika Mahotsav Job Fair operates under the mission of <strong class="text-warning">&ldquo;Aksham Se Saksham&rdquo;</strong>.
+          The portal is built to bridge the gap between skills, employability, and sustainable livelihoods by enabling structured hiring, transparent job matching, and continuous skill upskilling all through a single secure digital platform. Swami Vivekanand Ajeevika Mahotsav operates under the mission of <strong class="text-warning">&ldquo;Aksham Se Saksham&rdquo;</strong>.
         </p>
         <div class="d-flex flex-wrap gap-3 align-items-center">
           <a href="#regFormSection" class="btn btn-accent-pill">
@@ -929,7 +948,7 @@ $job_pref_options = [
 
           <div class="hero-meta-row">
             <i class="bi bi-calendar-event text-warning mt-1"></i>
-            <div><strong>Date:</strong> 21 January 2027</div>
+            <div><strong>Date:</strong> 21 January 2027 (Thursday)</div>
           </div>
           <div class="hero-meta-row">
             <i class="bi bi-clock text-warning mt-1"></i>
@@ -957,9 +976,9 @@ $job_pref_options = [
 <!-- EVENT HIGHLIGHTS & PARTICIPATION FLOW -->
 <section class="content-wrap event-highlights-section" id="eventHighlights">
   <div class="text-center mb-4">
-    <span class="text-uppercase fw-bold small" style="color:#f4a020; letter-spacing:1px;">Why Attend Swami Vivekananda Aajeevika Mahotsav Job Fair</span>
+    <span class="text-uppercase fw-bold small" style="color:#f4a020; letter-spacing:1px;">Why Attend Swami Vivekanand Ajeevika Mahotsav &bull; Job Fair 2027</span>
     <h3 class="fw-bold mb-1" style="color:#121933;">Connecting Talent, Skills &amp; Opportunity</h3>
-    <p class="text-muted small mx-auto mb-0" style="max-width:660px;">Join candidates, educators, skilling partners, and verified hiring companies at the Swami Vivekananda Aajeevika Mahotsav Job Fair to explore careers and digital skill pathways.</p>
+    <p class="text-muted small mx-auto mb-0" style="max-width:660px;">Join candidates, educators, skilling partners, and verified hiring companies at Swami Vivekanand Ajeevika Mahotsav (Job Fair 2027) on 21 January 2027 (Thursday) to explore careers and digital skill pathways.</p>
   </div>
 
   <div class="row g-3 mb-4">
@@ -1023,7 +1042,7 @@ $job_pref_options = [
       <div class="col-lg-3">
         <div class="d-flex align-items-center gap-2">
           <span class="step-badge-num">3</span>
-          <div class="small"><strong class="d-block text-dark">Attend &amp; Interview</strong>21 Jan 2027 &bull; JMI Centenary Gate (Gate No. 13), Okhla</div>
+          <div class="small"><strong class="d-block text-dark">Attend &amp; Interview</strong>21 January 2027 (Thursday) &bull; JMI Centenary Gate (Gate No. 13), Okhla</div>
         </div>
       </div>
     </div>
@@ -1036,7 +1055,7 @@ $job_pref_options = [
     <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
       <div>
         <span class="text-uppercase fw-bold small" style="color:#f4a020; letter-spacing:1px;">Digital Ecosystem</span>
-        <h3 class="fw-bold mb-1" style="color:#121933;">Access All Swami Vivekananda Aajeevika Mahotsav Job Fair Interfaces</h3>
+        <h3 class="fw-bold mb-1" style="color:#121933;">Access All Swami Vivekanand Ajeevika Mahotsav &mdash; Job Fair 2027 Interfaces</h3>
         <p class="text-muted small mb-0">Dedicated portals for candidates, employers, event volunteers, analytics viewers, and coordinators.</p>
       </div>
     </div>
@@ -1118,7 +1137,7 @@ $job_pref_options = [
 </section>
 
   <script>
-    // Event Launch Countdown (21 January 2027, 10:00 AM IST)
+    // Event Launch Countdown (21 January 2027 (Thursday), 10:00 AM IST)
     (function initLaunchCountdown() {
       const targetMs = new Date('2027-01-21T10:00:00+05:30').getTime();
       const dEl = document.getElementById('cdDays');
@@ -1190,7 +1209,7 @@ $job_pref_options = [
     const otherConfigs = [
       {
         selectId: 'education', wrapperId: 'education_other_wrapper', inputId: 'education_other',
-        labelElId: 'education_other_label', label: 'Educational Qualification', showOnAny: true,
+        labelElId: 'education_other_label', label: 'Academic Qualification', showOnAny: true,
         otherLabelHtml: 'Please specify Qualification <span class="required">*</span>',
         anyLabelHtml: 'Qualification Details (e.g. Degree / Board / Trade / Year)'
       },
@@ -1269,9 +1288,28 @@ $job_pref_options = [
       // 2b. Ensure location/address/place fields are entered in English only
       const nonEnglishRe = /[\u0900-\u097F]/;
       const resAddrEl = document.getElementById('res_address');
-      if (resAddrEl && nonEnglishRe.test(resAddrEl.value)) {
+      if (!resAddrEl || !resAddrEl.value.trim()) {
+        alert('Please enter your Residential Address (In English Only).');
+        if (resAddrEl) resAddrEl.focus();
+        e.preventDefault();
+        return;
+      }
+      if (nonEnglishRe.test(resAddrEl.value)) {
         alert('Please enter Residential Address in English only.');
         resAddrEl.focus();
+        e.preventDefault();
+        return;
+      }
+      const permAddrEl = document.getElementById('permanent_address');
+      if (!permAddrEl || !permAddrEl.value.trim()) {
+        alert('Please enter your Permanent Address (As per Aadhaar Card) in English.');
+        if (permAddrEl) permAddrEl.focus();
+        e.preventDefault();
+        return;
+      }
+      if (nonEnglishRe.test(permAddrEl.value)) {
+        alert('Please enter Permanent Address in English only.');
+        permAddrEl.focus();
         e.preventDefault();
         return;
       }
@@ -1279,6 +1317,29 @@ $job_pref_options = [
       if (declPlaceEl && nonEnglishRe.test(declPlaceEl.value)) {
         alert('Please enter Place in English only.');
         declPlaceEl.focus();
+        e.preventDefault();
+        return;
+      }
+      const addQualEl = document.getElementById('additional_qualification');
+      if (addQualEl && nonEnglishRe.test(addQualEl.value)) {
+        alert('Please enter Additional Qualification in English only.');
+        addQualEl.focus();
+        e.preventDefault();
+        return;
+      }
+
+      // 2c. Mandatory Academic Qualification & Education Stream
+      const eduEl = document.getElementById('education');
+      if (!eduEl || !eduEl.value.trim()) {
+        alert('Please select your Academic Qualification.');
+        if (eduEl) eduEl.focus();
+        e.preventDefault();
+        return;
+      }
+      const streamEl = document.getElementById('education_stream');
+      if (!streamEl || !streamEl.value.trim()) {
+        alert('Please select your Education Stream.');
+        if (streamEl) streamEl.focus();
         e.preventDefault();
         return;
       }

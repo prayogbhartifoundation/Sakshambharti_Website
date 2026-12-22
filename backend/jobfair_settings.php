@@ -266,7 +266,7 @@ if (!has_module_permission('jobfair')) {
           <div class="card-body p-4">
             <div class="mb-3">
               <label class="form-label fw-semibold">Event Name (आधिकारिक नाम)</label>
-              <input type="text" class="form-control" id="event_name" placeholder="Swami Vivekananda Aajeevika Mahotsav Job Fair">
+              <input type="text" class="form-control" id="event_name" placeholder="Swami Vivekanand Ajeevika Mahotsav - Job Fair 2027">
               <small class="text-muted">Used across all confirmation slips, emails, and WhatsApp headers.</small>
             </div>
 
@@ -283,8 +283,8 @@ if (!has_module_permission('jobfair')) {
 
             <div class="mb-3">
               <label class="form-label fw-semibold">Formatted Date for Notifications</label>
-              <input type="text" class="form-control" id="event_date_formatted" placeholder="21 January 2027">
-              <small class="text-muted">Human-readable date string displayed in emails (e.g. 21 January 2027).</small>
+              <input type="text" class="form-control" id="event_date_formatted" placeholder="21 January 2027 (Thursday)">
+              <small class="text-muted">Human-readable date string displayed in emails (e.g. 21 January 2027 (Thursday)).</small>
             </div>
           </div>
         </div>
@@ -1173,8 +1173,8 @@ function updateLivePreview() {
     '{aadhar_number}': 'XXXX XXXX 1234',
     '{center}': 'Sukhdev Vihar Metro Station',
     '{job_preferences}': 'IT & Computer Services / Sales & Marketing / Customer Support',
-    '{event_name}': document.getElementById('event_name').value || 'Swami Vivekananda Aajeevika Mahotsav Job Fair',
-    '{event_date}': document.getElementById('event_date_formatted').value || '21 January 2027',
+    '{event_name}': document.getElementById('event_name').value || 'Swami Vivekanand Ajeevika Mahotsav - Job Fair 2027',
+    '{event_date}': document.getElementById('event_date_formatted').value || '21 January 2027 (Thursday)',
     '{event_time}': document.getElementById('event_time').value || '10:00 AM – 3:00 PM',
     '{event_venue}': 'Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13, Okhla, New Delhi 110025',
     '{nearest_metro}': 'Jamia Millia Islamia & Sukhdev Vihar',

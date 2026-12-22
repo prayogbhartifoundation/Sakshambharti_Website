@@ -177,9 +177,16 @@ $hiring_location_json = json_encode(array_map('trim', (array)$hiring_location_ra
 
 $password = trim($_POST['password'] ?? '');
 
-if (empty($company_name) || empty($company_form) || empty($contact_person) || empty($email) || empty($phone) || empty($raw_address) || empty($processed_roles[0]) || empty(trim((string)($nature_of_job_raw[0] ?? ''))) || empty(trim((string)($job_type_raw[0] ?? ''))) || empty(trim((string)($job_shift_raw[0] ?? ''))) || empty(trim((string)($hiring_location_raw[0] ?? ''))) || empty($password)) {
-    echo json_encode(['success' => false, 'error' => 'Please fill in all mandatory fields, including form of company, hiring requirements, and password.']);
+if (empty($company_name) || empty($company_form) || empty($contact_person) || empty($email) || empty($phone) || empty($raw_address) || empty($processed_roles[0]) || empty(trim((string)($nature_of_job_raw[0] ?? ''))) || empty(trim((string)($job_type_raw[0] ?? ''))) || empty(trim((string)($job_shift_raw[0] ?? ''))) || empty(trim((string)($processed_edu[0] ?? ''))) || empty(trim((string)($hiring_location_raw[0] ?? ''))) || empty($password)) {
+    echo json_encode(['success' => false, 'error' => 'Please fill in all mandatory fields, including form of company, education qualification, hiring location, and password.']);
     exit;
+}
+
+foreach ((array)$job_roles_raw as $idx => $roleVal) {
+    if (empty(trim((string)($processed_edu[$idx] ?? ''))) || empty(trim((string)($hiring_location_raw[$idx] ?? '')))) {
+        echo json_encode(['success' => false, 'error' => 'Education qualification and hiring location address are mandatory for every hiring requirement.']);
+        exit;
+    }
 }
 
 // Check for duplicate company email
@@ -238,8 +245,8 @@ try {
         'state' => $state,
         'city' => $city,
         'pincode' => $pincode,
-        'event_name' => !empty($jf_settings['event_name']) ? $jf_settings['event_name'] : 'Swami Vivekananda Aajeevika Mahotsav Job Fair',
-        'event_date' => !empty($jf_settings['event_date_formatted']) ? $jf_settings['event_date_formatted'] : '21 January 2027',
+        'event_name' => !empty($jf_settings['event_name']) ? $jf_settings['event_name'] : 'Swami Vivekanand Ajeevika Mahotsav - Job Fair 2027',
+        'event_date' => !empty($jf_settings['event_date_formatted']) ? $jf_settings['event_date_formatted'] : '21 January 2027 (Thursday)',
         'event_time' => !empty($jf_settings['event_time']) ? $jf_settings['event_time'] : '10:00 AM – 3:00 PM',
         'event_venue' => 'Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13, Okhla, New Delhi 110025',
         'nearest_metro' => 'Jamia Millia Islamia & Sukhdev Vihar',

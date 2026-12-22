@@ -236,7 +236,7 @@ $JOB_CATEGORIES = [
         }
 
         const WA_TEMPLATE = <?php echo json_encode($jf_wa_body, JSON_HEX_TAG|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_HEX_AMP); ?>;
-        const EVENT_NAME = <?php echo json_encode($jf_settings['event_name'] ?? 'Swami Vivekananda Aajeevika Mahotsav'); ?>;
+        const EVENT_NAME = <?php echo json_encode($jf_settings['event_name'] ?? 'Swami Vivekanand Ajeevika Mahotsav - Job Fair 2027'); ?>;
         const EVENT_DATE = <?php echo json_encode($jf_settings['event_date_formatted'] ?: ($jf_settings['event_date'] ?? '')); ?>;
         const EVENT_TIME = <?php echo json_encode($jf_settings['event_time'] ?? ''); ?>;
         const WA_ENABLED = <?php echo (int)($jf_settings['enable_whatsapp_links'] ?? 1); ?>;

@@ -1,7 +1,7 @@
 <?php
 // terms.php — Terms & Conditions of Platform Use
 $page_title       = 'Terms & Conditions | Saksham Bharti';
-$page_description = 'Terms & Conditions governing the use of Saksham Bharti and Swami Vivekananda Aajeevika Mahotsav Job Fair digital platforms, maintained by Prayogbharti Foundation.';
+$page_description = 'Terms & Conditions governing the use of Saksham Bharti and Swami Vivekanand Ajeevika Mahotsav (Job Fair 2027) digital platforms, maintained by Prayogbharti Foundation.';
 require_once __DIR__ . '/backend/config/db.php';
 require_once __DIR__ . '/backend/includes/functions.php';
 require_once __DIR__ . '/includes/organization_config.php';
@@ -30,7 +30,7 @@ $current_year = date('Y');
                             <span class="text-primary me-2"><i class="fas fa-file-signature"></i></span> 1. Acceptance of Terms
                         </h4>
                         <p class="text-secondary leading-relaxed">
-                            By accessing, browsing, or registering upon this website, job portal (Swami Vivekananda Aajeevika Mahotsav Job Fair), or associated digital applications, you acknowledge that you have read, understood, and agree to be bound by these Terms &amp; Conditions, together with our <a href="privacy-policy.php" class="text-primary fw-semibold text-decoration-none">Privacy Policy</a>, <a href="data-protection.php" class="text-primary fw-semibold text-decoration-none">Data Protection Policy</a>, and <a href="copyright.php" class="text-primary fw-semibold text-decoration-none">Copyright Policy</a>. If you do not agree to these terms, you must refrain from using the platform.
+                            By accessing, browsing, or registering upon this website, job portal (Swami Vivekanand Ajeevika Mahotsav — Job Fair 2027), or associated digital applications, you acknowledge that you have read, understood, and agree to be bound by these Terms &amp; Conditions, together with our <a href="privacy-policy.php" class="text-primary fw-semibold text-decoration-none">Privacy Policy</a>, <a href="data-protection.php" class="text-primary fw-semibold text-decoration-none">Data Protection Policy</a>, and <a href="copyright.php" class="text-primary fw-semibold text-decoration-none">Copyright Policy</a>. If you do not agree to these terms, you must refrain from using the platform.
                         </p>
                     </div>
 

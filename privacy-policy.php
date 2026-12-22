@@ -1,7 +1,7 @@
 <?php
 // privacy-policy.php — Official Platform Privacy Policy
 $page_title       = 'Privacy Policy | Saksham Bharti';
-$page_description = 'Official Privacy Policy for Saksham Bharti and Swami Vivekananda Aajeevika Mahotsav Job Fair, maintained by Prayogbharti Foundation. Learn about data collection, storage, and individual privacy protections.';
+$page_description = 'Official Privacy Policy for Saksham Bharti and Swami Vivekanand Ajeevika Mahotsav (Job Fair 2027), maintained by Prayogbharti Foundation. Learn about data collection, storage, and individual privacy protections.';
 require_once __DIR__ . '/backend/config/db.php';
 require_once __DIR__ . '/backend/includes/functions.php';
 require_once __DIR__ . '/includes/organization_config.php';

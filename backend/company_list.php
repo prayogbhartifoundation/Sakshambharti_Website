@@ -654,19 +654,20 @@ function loadTemplate() {
     const company = companiesData.find(c => Number(c.id) === Number(companyId));
     
     if (tpl === 'invite') {
-        document.getElementById('emailSubject').value = 'Special Invitation: Swami Vivekananda Aajeevika Mahotsav Job Fair (21 January 2027)';
+        document.getElementById('emailSubject').value = 'Special Invitation: Swami Vivekanand Ajeevika Mahotsav - Job Fair 2027 (21 January 2027, Thursday)';
         document.getElementById('emailBody').value = `Dear ${company.contact_person},
 
 Greetings from Saksham Bharti Foundation!
 
 We are pleased to invite you and ${company.company_name} to participate in:
 
-Swami Vivekananda Aajeevika Mahotsav Job Fair
+Swami Vivekanand Ajeevika Mahotsav
+Job Fair 2027
 A collaborative initiative by Saksham Bharti Foundation
 in association with Jamia National Foundation
 
 Event Details:
-• Date: 21 January 2027
+• Date: 21 January 2027 (Thursday)
 • Time: 10:00 AM – 3:00 PM
 • Venue: Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13, Okhla, New Delhi 110025
 • Nearest Metro Station: Jamia Millia Islamia & Sukhdev Vihar
@@ -686,12 +687,12 @@ Warm regards,
 Team Saksham Bharti Foundation
 www.sakshambharti.org`;
     } else if (tpl === 'reminder') {
-        document.getElementById('emailSubject').value = 'Reminder: Swami Vivekananda Aajeevika Mahotsav Job Fair (21 January 2027)';
+        document.getElementById('emailSubject').value = 'Reminder: Swami Vivekanand Ajeevika Mahotsav - Job Fair 2027 (21 January 2027, Thursday)';
         document.getElementById('emailBody').value = `Dear ${company.contact_person},
 
-This is a gentle reminder regarding ${company.company_name}'s participation in Swami Vivekananda Aajeevika Mahotsav Job Fair (a collaborative initiative by Saksham Bharti Foundation in association with Jamia National Foundation).
+This is a gentle reminder regarding ${company.company_name}'s participation in Swami Vivekanand Ajeevika Mahotsav (Job Fair 2027) — a collaborative initiative by Saksham Bharti Foundation in association with Jamia National Foundation.
 
-• Date: 21 January 2027
+• Date: 21 January 2027 (Thursday)
 • Time: 10:00 AM – 3:00 PM
 • Venue: Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13, Okhla, New Delhi 110025
 • Nearest Metro Station: Jamia Millia Islamia & Sukhdev Vihar
@@ -705,10 +706,10 @@ Event Coordinators:
 Best Regards,
 Team Saksham Bharti Foundation`;
     } else if (tpl === 'thanks') {
-        document.getElementById('emailSubject').value = 'Thank You for Participating — Swami Vivekananda Aajeevika Mahotsav Job Fair!';
+        document.getElementById('emailSubject').value = 'Thank You for Participating — Swami Vivekanand Ajeevika Mahotsav (Job Fair 2027)!';
         document.getElementById('emailBody').value = `Dear ${company.contact_person},
 
-Thank you for representing ${company.company_name} at Swami Vivekananda Aajeevika Mahotsav Job Fair (a collaborative initiative by Saksham Bharti Foundation in association with Jamia National Foundation). We hope you found great candidates for your vacancies.
+Thank you for representing ${company.company_name} at Swami Vivekanand Ajeevika Mahotsav (Job Fair 2027) — a collaborative initiative by Saksham Bharti Foundation in association with Jamia National Foundation. We hope you found great candidates for your vacancies.
 
 For follow-up support, feel free to reach out to Shweta (+91 8368924988) or Farhat Ansari (+91 9716505478).
 

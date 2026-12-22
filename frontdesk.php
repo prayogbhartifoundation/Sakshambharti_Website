@@ -46,7 +46,8 @@ if (!$isAdmin && !$isFrontDesk) {
             <img src="assets/images/image.png" alt="Saksham Bharti Logo" style="height: 44px;" class="me-3">
             <div class="brand-text text-white">
                 <span class="fw-bold">Registration Desk</span><br>
-                <span class="fw-normal" style="font-size: 0.58rem; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.65);">Swami Vivekananda Aajeevika Mahotsav Job Fair</span>
+                <span class="fw-normal d-block" style="font-size: 0.58rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.75); white-space:nowrap;">Swami Vivekanand Ajeevika Mahotsav</span>
+                <span class="fw-semibold d-block" style="font-size: 0.56rem; letter-spacing: 0.8px; color: #f4a020;">Job Fair 2027 &bull; 21 January 2027 (Thursday)</span>
             </div>
         </a>
         <div class="d-flex text-white align-items-center gap-2">

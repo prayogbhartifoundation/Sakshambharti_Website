@@ -51,11 +51,14 @@ $text_lines = [
     "Gender: " . ($rec['gender'] ?? ''),
     "Category: " . ($rec['category'] ?? 'General'),
     "Residential Address: " . ($rec['res_address'] ?? ''),
+    "Permanent Address (Aadhaar): " . ($rec['permanent_address'] ?? ''),
     "State: " . ($rec['state'] ?? ''),
     "District: " . ($rec['district'] ?? ''),
     "PIN Code: " . ($rec['pin_code'] ?? ''),
     "Center: " . ($rec['center'] ?? ''),
-    "Education: " . ($rec['education'] ?? ''),
+    "Academic Qualification: " . ($rec['education'] ?? ''),
+    "Education Stream: " . ($rec['education_stream'] ?? ''),
+    "Additional Qualification: " . ($rec['additional_qualification'] ?? ''),
     "Experienced: " . ($rec['experienced'] ?? ''),
     "Experience Details: " . ($rec['experience_details'] ?? ''),
     "Job Preference 1: " . ($rec['job_pref_1'] ?? ''),
@@ -175,7 +178,13 @@ function h($s){ return htmlspecialchars($s); }
 
             <dt>Residential Address</dt><dd><?php echo nl2br(h($rec['res_address'])); ?></dd>
 
-            <dt>Education</dt><dd><?php echo h($rec['education']); ?></dd>
+            <dt>Permanent Address (As per Aadhaar Card)</dt><dd><?php echo nl2br(h($rec['permanent_address'] ?? '')); ?></dd>
+
+            <dt>Academic Qualification</dt><dd><?php echo h($rec['education']); ?></dd>
+
+            <dt>Education Stream</dt><dd><?php echo h($rec['education_stream'] ?? ''); ?></dd>
+
+            <dt>Additional Qualification</dt><dd><?php echo h($rec['additional_qualification'] ?? ''); ?></dd>
 
             <dt>Experienced</dt><dd><?php echo h($rec['experienced']); ?></dd>
 

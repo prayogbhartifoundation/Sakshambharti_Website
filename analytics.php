@@ -29,9 +29,9 @@ if ($is_authorized && empty($_SESSION['sb_analytics_token'])) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Swami Vivekananda Aajeevika Mahotsav Job Fair 2026 — Live Analytics</title>
+    <title>Swami Vivekanand Ajeevika Mahotsav | Job Fair 2027 — Live Analytics</title>
     <link rel="icon" type="image/png" href="assets/images/image.png">
-    <meta name="description" content="Swami Vivekananda Aajeevika Mahotsav Job Fair 2026 — Live Analytics Dashboard for Saksham Bharti">
+    <meta name="description" content="Swami Vivekanand Ajeevika Mahotsav — Job Fair 2027 (21 January 2027, Thursday) Live Analytics Dashboard for Saksham Bharti">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -373,7 +373,8 @@ if ($is_authorized && empty($_SESSION['sb_analytics_token'])) {
     <div style="max-width:440px; width:100%; background:#161b22; border:1px solid #30363d; border-radius:16px; padding:32px 28px; box-shadow:0 12px 35px rgba(0,0,0,0.5); text-align:center;">
         <img src="assets/images/image.png" alt="Saksham Bharti" style="max-height:55px; margin-bottom:14px;">
         <div style="font-size:0.75rem; text-transform:uppercase; letter-spacing:1.5px; color:#8b949e; margin-bottom:4px;">Saksham Bharti Foundation</div>
-        <h2 style="font-size:1.3rem; color:#f36b21; margin-bottom:8px; font-weight:700;">Swami Vivekananda Aajeevika Mahotsav Job Fair 2026 — Live Analytics</h2>
+        <h2 style="font-size:clamp(1rem, 2.5vw, 1.3rem); color:#f36b21; margin-bottom:2px; font-weight:700; white-space:nowrap;">Swami Vivekanand Ajeevika Mahotsav</h2>
+        <div style="font-size:0.95rem; color:#ffffff; font-weight:600; margin-bottom:10px;">Job Fair 2027 &mdash; Live Analytics &bull; 21 January 2027 (Thursday)</div>
         <p style="color:#8b949e; font-size:0.85rem; line-height:1.45; margin-bottom:22px;">
             To protect candidate privacy and prevent automated bot scraping, please solve the security verification below to view live data.
         </p>
@@ -411,7 +412,8 @@ if ($is_authorized && empty($_SESSION['sb_analytics_token'])) {
     <div class="brand">
         <img src="images/logo.png" alt="Saksham Bharti" onerror="this.style.display='none'">
         <div class="brand-text">
-            <h1>Swami Vivekananda Aajeevika Mahotsav Job Fair 2026 — Live Analytics</h1>
+            <h1 style="white-space:nowrap;">Swami Vivekanand Ajeevika Mahotsav</h1>
+            <div style="font-size:0.78rem; color:#f36b21; font-weight:700;">Job Fair 2027 &mdash; Live Analytics &bull; 21 January 2027 (Thursday)</div>
             <p id="metaTime">Fetching data…</p>
         </div>
     </div>

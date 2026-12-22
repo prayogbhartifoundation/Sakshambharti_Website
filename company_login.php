@@ -33,7 +33,8 @@ if (isset($_SESSION['company_id'])) {
                 <div class="login-header">
                     <img src="images/logo.png" alt="Saksham Bharti" style="max-height:60px; filter: brightness(0) invert(1);" class="mb-3">
                     <h3 class="mb-0">Company Portal</h3>
-                    <p class="mb-0 text-white-50">Swami Vivekananda Aajeevika Mahotsav Job Fair</p>
+                    <p class="mb-0 text-white-50 fw-semibold" style="white-space:nowrap; font-size:clamp(0.85rem, 2.5vw, 1rem);">Swami Vivekanand Ajeevika Mahotsav</p>
+                    <p class="mb-0 text-warning small fw-bold">Job Fair 2027 &bull; 21 January 2027 (Thursday)</p>
                 </div>
                 <div class="card-body p-4">
                     <div id="loginAlert" class="alert alert-danger d-none"></div>

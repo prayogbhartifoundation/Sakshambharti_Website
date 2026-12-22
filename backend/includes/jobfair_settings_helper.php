@@ -24,7 +24,7 @@ function get_jobfair_settings() {
 
     $default_venues = json_encode([
         [
-            'name'           => 'Swami Vivekananda Aajeevika Mahotsav Job Fair (Okhla)',
+            'name'           => 'Swami Vivekanand Ajeevika Mahotsav - Job Fair 2027 (Okhla)',
             'address'        => 'Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13, Nearest Metro Station: Jamia Millia Islamia & Sukhdev Vihar, Okhla, New Delhi 110025',
             'contact_person' => 'Shweta / Farhat Ansari',
             'contact_phone'  => '+91 8368924988 / +91 9716505478',
@@ -33,9 +33,9 @@ function get_jobfair_settings() {
     ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
     $defaults = [
-        'event_name' => 'Swami Vivekananda Aajeevika Mahotsav Job Fair',
+        'event_name' => 'Swami Vivekanand Ajeevika Mahotsav - Job Fair 2027',
         'event_date' => '2027-01-21',
-        'event_date_formatted' => '21 January 2027',
+        'event_date_formatted' => '21 January 2027 (Thursday)',
         'event_time' => '10:00 AM – 3:00 PM',
         'default_from_name' => 'Saksham Bharti',
         'default_from_email' => defined('MAIL_FROM_EMAIL') ? MAIL_FROM_EMAIL : 'updates@sakshambharti.org',
@@ -154,10 +154,15 @@ function send_jobfair_template_email($template_key, $to_email, $to_name, $placeh
         return ['success' => false, 'skipped' => true, 'reason' => 'Company emails are globally disabled in settings.'];
     }
 
+    $formatted_event_date = $settings['event_date_formatted'] ?: $settings['event_date'];
+    if ($formatted_event_date === '21 January 2027' || $formatted_event_date === '21 Jan 2027') {
+        $formatted_event_date .= ' (Thursday)';
+    }
+
     // Merge default event placeholders
     $all_placeholders = array_merge([
         'event_name' => $settings['event_name'],
-        'event_date' => $settings['event_date_formatted'] ?: $settings['event_date'],
+        'event_date' => $formatted_event_date,
         'event_time' => $settings['event_time'],
         'event_venue' => 'Jamia Millia Islamia University Centenary Gate, Fountain Park, Gate No. 13, Okhla, New Delhi 110025',
         'nearest_metro' => 'Jamia Millia Islamia & Sukhdev Vihar',
