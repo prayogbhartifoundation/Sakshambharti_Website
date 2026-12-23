@@ -640,7 +640,6 @@ $job_pref_options = [
                       <option value="Raghubir Nagar">Raghubir Nagar</option>
                       <option value="Ranjeet Vihar">Ranjeet Vihar</option>
                       <option value="Vikas Nagar">Vikas Nagar</option>
-                      <option value="Aya Nagar">Aya Nagar</option>
                       <option value="Nangloi">Nangloi</option>
                       <option value="Dwarka">Dwarka</option>
                       <option value="Noida">Noida</option>

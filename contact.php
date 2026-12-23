@@ -303,15 +303,6 @@ $success = get_flash_message('success');
             <div class="col-md-6 col-lg-3">
                 <div class="card h-100 border-0 shadow-sm rounded-4 hover-lift">
                     <div class="card-body p-4">
-                        <h6 class="fw-bold text-primary mb-2">Aya Nagar Center</h6>
-                        <p class="small text-muted mb-3"><i class="fas fa-map-marker-alt me-2 text-secondary"></i>B-27, phase 2, Aya Nagar, New Delhi-110047</p>
-                        <a href="https://www.google.com/maps/search/?api=1&query=Saksham+Bharti+Aya+Nagar" target="_blank" class="btn btn-link p-0 text-decoration-none small fw-bold">View on Maps <i class="fas fa-external-link-alt ms-1"></i></a>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-6 col-lg-3">
-                <div class="card h-100 border-0 shadow-sm rounded-4 hover-lift">
-                    <div class="card-body p-4">
                         <h6 class="fw-bold text-primary mb-2">Nangloi Center</h6>
                         <p class="small text-muted mb-3"><i class="fas fa-map-marker-alt me-2 text-secondary"></i>Nangloi, New Delhi (Recently Opened Training Center)</p>
                         <a href="https://www.google.com/maps/search/?api=1&query=Saksham+Bharti+Nangloi" target="_blank" class="btn btn-link p-0 text-decoration-none small fw-bold">View on Maps <i class="fas fa-external-link-alt ms-1"></i></a>

@@ -83,8 +83,8 @@ require_once 'includes/header.php';
         <div class="mb-5 pb-5 border-bottom">
             <h3 class="fw-bold text-success text-center mb-4"><i class="fas fa-map-marker-alt me-2"></i>Centers Leading the Green Way</h3>
             <p class="text-muted text-center mb-5">At Saksham Bharti, you'll find our centers embracing green initiatives and cleanliness at every level of operations.</p>
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-3">
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-4">
                     <div class="card h-100 border-0 shadow-sm rounded-4 text-center p-4 hover-lift">
                         <div class="bg-success bg-opacity-10 rounded-circle p-3 d-inline-block mx-auto mb-3">
                             <i class="fas fa-building fa-2x text-success"></i>
@@ -93,7 +93,7 @@ require_once 'includes/header.php';
                         <p class="text-muted small">Basti Vikas Kender, R-Block, Raghubir Nagar, New Delhi – 110027</p>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-3">
+                <div class="col-md-4">
                     <div class="card h-100 border-0 shadow-sm rounded-4 text-center p-4 hover-lift">
                         <div class="bg-success bg-opacity-10 rounded-circle p-3 d-inline-block mx-auto mb-3">
                             <i class="fas fa-building fa-2x text-success"></i>
@@ -102,22 +102,13 @@ require_once 'includes/header.php';
                         <p class="text-muted small">B-21/22, Vikas Kunj (Extn), Vikas Nagar, New Delhi – 110059</p>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-3">
+                <div class="col-md-4">
                     <div class="card h-100 border-0 shadow-sm rounded-4 text-center p-4 hover-lift">
                         <div class="bg-success bg-opacity-10 rounded-circle p-3 d-inline-block mx-auto mb-3">
                             <i class="fas fa-building fa-2x text-success"></i>
                         </div>
                         <h5 class="fw-bold text-primary">Saksham Pratibha Kendra</h5>
                         <p class="text-muted small">Plot No. 1, Dwarka Sector 2, Near Bhaskaracharya College, New Delhi – 110075</p>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="card h-100 border-0 shadow-sm rounded-4 text-center p-4 hover-lift">
-                        <div class="bg-success bg-opacity-10 rounded-circle p-3 d-inline-block mx-auto mb-3">
-                            <i class="fas fa-building fa-2x text-success"></i>
-                        </div>
-                        <h5 class="fw-bold text-primary">Saksham Bharti</h5>
-                        <p class="text-muted small">B-27, Phase 2, Aya Nagar, New Delhi – 110047</p>
                     </div>
                 </div>
             </div>
