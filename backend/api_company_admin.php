@@ -159,7 +159,7 @@ if ($action === 'export_csv') {
 
     fputcsv($out, []);
     fputcsv($out, [
-        '# Attribution & Legal Notice: Developed & Maintained by Prayogbharti Foundation (https://prayogbharti.org/) - A Research, Development & Technology Organization. (c) ' . date('Y') . ' Prayogbharti Foundation. All Rights Reserved. Protected under Indian Copyright Act, 1957 & DPDP Act, 2023.'
+        '# Attribution & Legal Notice: (c) ' . date('Y') . ' Saksham Bharti. All Rights Reserved. Powered by Prayogbharti (https://prayogbharti.org/) | Research & Development Partner. Protected under Indian Copyright Act, 1957 & DPDP Act, 2023.'
     ]);
 
     fclose($out);

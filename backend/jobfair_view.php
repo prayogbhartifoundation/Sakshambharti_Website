@@ -484,5 +484,8 @@ document.getElementById('btnRefresh').addEventListener('click', function(){
   location.reload();
 });
 </script>
+<div class="wrap" style="margin-top:18px;padding-top:12px;border-top:1px solid #eaecf0;text-align:center;font-size:0.78rem;color:#667085;">
+  &copy; <?php echo date('Y'); ?> <a href="../index.php" style="color:#101828;text-decoration:none;font-weight:600;">Saksham Bharti</a>. All Rights Reserved. &bull; Powered by <a href="https://prayogbharti.org/" target="_blank" rel="noopener noreferrer" style="color:#2f3e7a;text-decoration:none;font-weight:600;">Prayogbharti</a> | Research &amp; Development Partner.
+</div>
 </body>
 </html>

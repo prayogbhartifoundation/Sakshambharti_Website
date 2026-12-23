@@ -87,6 +87,13 @@ function _write_mock_email($to, $subject, $body) {
     file_put_contents($file, $content, FILE_APPEND | LOCK_EX);
 }
 
+// ── Shared Email Footer ──────────────────────────────────
+function _sb_email_footer_html($extra = '') {
+    $suffix = $extra !== '' ? ' ' . $extra : '';
+    return '&copy; ' . date('Y') . ' <a href="https://www.sakshambharti.org/index.php" style="color:#475569;text-decoration:none;font-weight:600;">Saksham Bharti</a>. All Rights Reserved.' . $suffix
+        . '<br>Powered by <a href="https://prayogbharti.org/" target="_blank" rel="noopener noreferrer" style="color:#1F327F;text-decoration:none;font-weight:600;">Prayogbharti</a> | Research &amp; Development Partner.';
+}
+
 // ── Send Notification Email to Admin ───────────────────────
 // Triggered on: contact form, volunteer signup, donation intent
 function send_notification_email($subject, $body) {
@@ -121,8 +128,9 @@ function send_notification_email($subject, $body) {
                     <hr style="border:none;border-top:1px solid #eee;">
                     <div style="margin-top:20px;line-height:1.8;">' . $body . '</div>
                 </div>
-                <div style="background:#f9f9f9;padding:15px 30px;font-size:12px;color:#999;">
-                    This is an automated notification from your website.
+                <div style="background:#f9f9f9;padding:15px 30px;font-size:12px;color:#64748b;text-align:center;line-height:1.6;">
+                    This is an automated notification from Saksham Bharti.<br>
+                    ' . _sb_email_footer_html() . '
                 </div>
             </div>';
         $mail->AltBody = strip_tags(str_replace('<br>', "\n", $body));
@@ -161,8 +169,8 @@ function send_user_email($to_email, $to_name, $subject, $body_html) {
                     <p style="color:#555;">Warm regards,<br><strong>Team Saksham Bharti</strong><br>
                     <a href="https://www.sakshambharti.org" style="color:#1F327F;">www.sakshambharti.org</a></p>
                 </div>
-                <div style="background:#f9f9f9;padding:15px 30px;font-size:12px;color:#999;">
-                    &copy; ' . date('Y') . ' Saksham Bharti. All rights reserved.
+                <div style="background:#f9f9f9;padding:15px 30px;font-size:12px;color:#64748b;text-align:center;line-height:1.6;">
+                    ' . _sb_email_footer_html() . '
                 </div>
             </div>';
 
@@ -334,8 +342,8 @@ function send_admin_portal_email($to_email, $to_name, $subject, $body_html) {
                         <a href="https://www.sakshambharti.org/backend/login.php" style="color:#2f3e7a;font-weight:600;text-decoration:none;">Go to Admin Portal &rarr;</a>
                     </div>
                 </div>
-                <div style="background:#f7fafc;padding:14px 30px;font-size:12px;color:#a0aec0;border-top:1px solid #edf2f7;text-align:center;">
-                    &copy; ' . date('Y') . ' Saksham Bharti. Confidential Administrative Notice.
+                <div style="background:#f7fafc;padding:14px 30px;font-size:12px;color:#64748b;border-top:1px solid #edf2f7;text-align:center;line-height:1.6;">
+                    ' . _sb_email_footer_html('Confidential Administrative Notice.') . '
                 </div>
             </div>';
 
@@ -424,8 +432,8 @@ function _send_styled_portal_email($to_email, $to_name, $subject, $header_subtit
                         <a href="' . htmlspecialchars($cta_url) . '" style="color:#2f3e7a;font-weight:600;text-decoration:none;">' . htmlspecialchars($cta_label) . ' &rarr;</a>
                     </div>
                 </div>
-                <div style="background:#f7fafc;padding:14px 30px;font-size:12px;color:#a0aec0;border-top:1px solid #edf2f7;text-align:center;">
-                    &copy; ' . date('Y') . ' Saksham Bharti. Confidential Portal Notice.
+                <div style="background:#f7fafc;padding:14px 30px;font-size:12px;color:#64748b;border-top:1px solid #edf2f7;text-align:center;line-height:1.6;">
+                    ' . _sb_email_footer_html('Confidential Portal Notice.') . '
                 </div>
             </div>';
 

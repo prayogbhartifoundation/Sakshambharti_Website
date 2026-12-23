@@ -47,7 +47,7 @@ $email = $site_settings['contact_email'] ?? 'info@sakshambharti.org';
                 <h5 class="text-white mb-3">Get Involved</h5>
                 <ul class="list-unstyled">
                     <li><a href="volunteer.php">Volunteer</a></li>
-                    <li><a href="https://rzp.io/rzp/FzXzhj4">Donate</a></li>
+                    <li><a href="https://rzp.io/rzp/RmzOrX0v">Donate</a></li>
                     <li><a href="scholarship.php">Scholarship</a></li>
                 </ul>
             </div>
@@ -61,20 +61,29 @@ $email = $site_settings['contact_email'] ?? 'info@sakshambharti.org';
             </div>
         </div>
         <hr class="mt-4 border-secondary border-opacity-25">
-        <div class="row align-items-center gy-2 mb-2">
-            <div class="col-md-6 text-center text-md-start">
-                <p class="mb-0 text-white-50 small">&copy; <?php echo date('Y'); ?> <a href="index.php" class="text-light text-decoration-none hover-white fw-semibold">Saksham Bharti</a>. All rights reserved.</p>
+        <div class="row align-items-center gy-2 py-2">
+            <div class="col-lg-7 col-12 text-center text-lg-start">
+                <p class="mb-0 text-white-50 small">
+                    &copy; <?php echo date('Y'); ?> <a href="index.php" class="text-light text-decoration-none hover-white fw-semibold">Saksham Bharti</a>. All Rights Reserved.
+                    <br class="d-sm-none">
+                    <span class="d-none d-sm-inline mx-1 opacity-50">&bull;</span>
+                    Powered by <a href="https://prayogbharti.org/" target="_blank" rel="noopener noreferrer" class="text-warning text-decoration-none fw-semibold">Prayogbharti</a> | Research &amp; Development Partner.
+                </p>
             </div>
-            <div class="col-md-6 text-center text-md-end">
-                <p class="mb-0 text-white-50 small">Empowering Communities Through Skill Development &amp; Education</p>
+            <div class="col-lg-5 col-12 text-center text-lg-end">
+                <div class="d-flex flex-wrap justify-content-center justify-content-lg-end gap-2 text-white-50" style="font-size:0.78rem;">
+                    <a href="copyright.php" class="text-white-50 text-decoration-none hover-white">Copyright Policy</a>
+                    <span class="opacity-50">&bull;</span>
+                    <a href="privacy-policy.php" class="text-white-50 text-decoration-none hover-white">Privacy Policy</a>
+                    <span class="opacity-50">&bull;</span>
+                    <a href="data-protection.php" class="text-white-50 text-decoration-none hover-white">Data Protection</a>
+                    <span class="opacity-50">&bull;</span>
+                    <a href="information-security.php" class="text-white-50 text-decoration-none hover-white">Security</a>
+                    <span class="opacity-50">&bull;</span>
+                    <a href="terms.php" class="text-white-50 text-decoration-none hover-white">Terms</a>
+                </div>
             </div>
         </div>
-
-        <!-- Prayogbharti Foundation Centralized Global Footer -->
-        <?php
-        $footer_theme = 'dark';
-        require_once __DIR__ . '/platform_footer.php';
-        ?>
     </div>
 </footer>
 

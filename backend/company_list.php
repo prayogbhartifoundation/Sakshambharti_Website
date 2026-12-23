@@ -685,7 +685,10 @@ For coordination or assistance, please contact:
 
 Warm regards,
 Team Saksham Bharti Foundation
-www.sakshambharti.org`;
+www.sakshambharti.org
+
+© ${new Date().getFullYear()} Saksham Bharti. All Rights Reserved.
+Powered by Prayogbharti | Research & Development Partner.`;
     } else if (tpl === 'reminder') {
         document.getElementById('emailSubject').value = 'Reminder: Swami Vivekanand Ajeevika Mahotsav - Job Fair 2027 (21 January 2027, Thursday)';
         document.getElementById('emailBody').value = `Dear ${company.contact_person},
@@ -704,7 +707,10 @@ Event Coordinators:
 • Farhat Ansari: +91 9716505478
 
 Best Regards,
-Team Saksham Bharti Foundation`;
+Team Saksham Bharti Foundation
+
+© ${new Date().getFullYear()} Saksham Bharti. All Rights Reserved.
+Powered by Prayogbharti | Research & Development Partner.`;
     } else if (tpl === 'thanks') {
         document.getElementById('emailSubject').value = 'Thank You for Participating — Swami Vivekanand Ajeevika Mahotsav (Job Fair 2027)!';
         document.getElementById('emailBody').value = `Dear ${company.contact_person},
@@ -714,7 +720,10 @@ Thank you for representing ${company.company_name} at Swami Vivekanand Ajeevika 
 For follow-up support, feel free to reach out to Shweta (+91 8368924988) or Farhat Ansari (+91 9716505478).
 
 Best Regards,
-Team Saksham Bharti Foundation`;
+Team Saksham Bharti Foundation
+
+© ${new Date().getFullYear()} Saksham Bharti. All Rights Reserved.
+Powered by Prayogbharti | Research & Development Partner.`;
     }
 }
 

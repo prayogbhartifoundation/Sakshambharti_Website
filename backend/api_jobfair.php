@@ -398,7 +398,7 @@ if ($action === 'export_csv') {
 
     // Platform Attribution & Copyright Notice
     fputcsv($out, []);
-    fputcsv($out, ['# Attribution & Legal Notice: Developed & Maintained by Prayogbharti Foundation (https://prayogbharti.org/) - A Research, Development & Technology Organization. (c) ' . date('Y') . ' Prayogbharti Foundation. All Rights Reserved. Protected under Indian Copyright Act, 1957 & DPDP Act, 2023.']);
+    fputcsv($out, ['# Attribution & Legal Notice: (c) ' . date('Y') . ' Saksham Bharti. All Rights Reserved. Powered by Prayogbharti (https://prayogbharti.org/) | Research & Development Partner. Protected under Indian Copyright Act, 1957 & DPDP Act, 2023.']);
 
     fclose($out);
     exit;
@@ -530,8 +530,8 @@ if ($action === 'printview') {
     echo '</tbody></table>';
     $curr_year = date('Y');
     echo '<div style="margin-top:25px;padding-top:12px;border-top:1px solid #ccc;font-size:11px;color:#555;display:flex;justify-content:space-between;align-items:center;">';
-    echo '<span><strong>Developed &amp; Maintained by Prayogbharti Foundation</strong> &ndash; A Research, Development &amp; Technology Organization (<a href="https://prayogbharti.org/" target="_blank" style="color:#555;text-decoration:none;">https://prayogbharti.org/</a>)</span>';
-    echo '<span>&copy; '.$curr_year.' Prayogbharti Foundation. All Rights Reserved.</span>';
+    echo '<span>&copy; '.$curr_year.' <strong>Saksham Bharti</strong>. All Rights Reserved.</span>';
+    echo '<span>Powered by <a href="https://prayogbharti.org/" target="_blank" style="color:#1F327F;text-decoration:none;font-weight:600;">Prayogbharti</a> | Research &amp; Development Partner.</span>';
     echo '</div>';
     echo '<script>window.onload=function(){window.print();};</script>';
     echo '</body></html>';

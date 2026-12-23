@@ -522,6 +522,11 @@ send_jobfair_template_email('candidate_admin_alert_email', $jf_settings['default
 
     <a class="btn" href="sakshamaajivika.php">Submit another response</a>
     <a class="btn" style="background:#6c757d;margin-left:8px;" href="index.php">Back to website</a>
+
+    <div style="margin-top:24px;padding-top:14px;border-top:1px solid #e2e8f0;text-align:center;font-size:12px;color:#64748b;line-height:1.6;">
+      &copy; <?php echo date('Y'); ?> <a href="index.php" style="color:#1e293b;text-decoration:none;font-weight:600;">Saksham Bharti</a>. All Rights Reserved.<br>
+      Powered by <a href="https://prayogbharti.org/" target="_blank" rel="noopener noreferrer" style="color:#2d4c9d;text-decoration:none;font-weight:600;">Prayogbharti</a> | Research &amp; Development Partner.
+    </div>
   </div>
 </body>
 </html>

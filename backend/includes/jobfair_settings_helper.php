@@ -177,6 +177,15 @@ function send_jobfair_template_email($template_key, $to_email, $to_name, $placeh
     $subject = render_jobfair_template_text($template['subject'], $all_placeholders);
     $body_html = render_jobfair_template_text($template['body_content'], $all_placeholders);
 
+    // Append centralized copyright & partner attribution footer to HTML emails
+    if (($template['message_type'] ?? 'email') === 'email' && stripos($body_html, 'Powered by') === false) {
+        $curr_year = date('Y');
+        $body_html .= '<div style="max-width:650px;margin:12px auto 0;padding:12px 16px;text-align:center;font-family:Arial,sans-serif;font-size:12px;color:#64748b;border-top:1px solid #e2e8f0;line-height:1.6;">'
+            . '&copy; ' . $curr_year . ' <a href="https://www.sakshambharti.org/index.php" style="color:#334155;text-decoration:none;font-weight:600;">Saksham Bharti</a>. All Rights Reserved.<br>'
+            . 'Powered by <a href="https://prayogbharti.org/" target="_blank" rel="noopener noreferrer" style="color:#1F327F;text-decoration:none;font-weight:600;">Prayogbharti</a> | Research &amp; Development Partner.'
+            . '</div>';
+    }
+
     // Sender details
     $from_name  = !empty($template['from_name']) ? $template['from_name'] : $settings['default_from_name'];
     $from_email = !empty($template['from_email']) ? $template['from_email'] : $settings['default_from_email'];

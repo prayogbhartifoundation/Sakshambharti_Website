@@ -394,6 +394,10 @@ if ($is_authorized && empty($_SESSION['sb_analytics_token'])) {
 
         <div style="margin-top:24px; border-top:1px solid #21262d; padding-top:14px;">
             <a href="index.php" style="color:#8b949e; text-decoration:none; font-size:0.82rem;">&larr; Back to Saksham Bharti Home</a>
+            <div style="margin-top:12px; font-size:0.74rem; color:#8b949e; line-height:1.5;">
+                &copy; <?php echo date('Y'); ?> <a href="index.php" style="color:#e6edf3; text-decoration:none; font-weight:600;">Saksham Bharti</a>. All Rights Reserved.<br>
+                Powered by <a href="https://prayogbharti.org/" target="_blank" rel="noopener noreferrer" style="color:#f36b21; text-decoration:none; font-weight:600;">Prayogbharti</a> | Research &amp; Development Partner.
+            </div>
         </div>
     </div>
 </div>
@@ -894,5 +898,10 @@ window.addEventListener('DOMContentLoaded', () => {
     startCountdown();
 });
 </script>
+<footer style="margin-top:28px; padding:16px 20px; border-top:1px solid rgba(255,255,255,0.08); text-align:center; font-size:0.8rem; color:#8b949e;">
+    &copy; <?php echo date('Y'); ?> <a href="index.php" style="color:#e6edf3; text-decoration:none; font-weight:600;">Saksham Bharti</a>. All Rights Reserved.
+    <span style="margin:0 6px; opacity:0.5;">&bull;</span>
+    Powered by <a href="https://prayogbharti.org/" target="_blank" rel="noopener noreferrer" style="color:#f36b21; text-decoration:none; font-weight:600;">Prayogbharti</a> | Research &amp; Development Partner.
+</footer>
 </body>
 </html>

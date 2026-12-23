@@ -126,18 +126,18 @@ function render_prayogbharti_attribution($format = 'full', $theme = 'dark') {
         $textColor = ($theme === 'dark') ? 'text-white-50' : 'text-muted';
         $brandColor = ($theme === 'dark') ? 'text-white' : 'text-dark';
         $linkColor = ($theme === 'dark') ? 'text-warning' : 'text-primary';
+        $in_backend = (strpos($_SERVER['PHP_SELF'] ?? '', '/backend/') !== false);
+        $homeHref = $in_backend ? '../index.php' : 'index.php';
         
         return <<<HTML
 <div class="prayogbharti-compact-attribution text-center py-2 px-3">
     <div class="d-inline-flex align-items-center justify-content-center flex-wrap gap-2 {$textColor}" style="font-size: 0.82rem;">
         <a href="https://prayogbharti.org/" target="_blank" rel="noopener noreferrer" class="d-inline-flex align-items-center text-decoration-none">
-            <img src="{$logo_src}" onerror="this.onerror=null;this.src='{$fallback_src}';" alt="Prayogbharti Foundation" style="height: 20px; width: auto; max-height: 20px; object-fit: contain; vertical-align: middle;" class="me-1">
+            <img src="{$logo_src}" onerror="this.onerror=null;this.src='{$fallback_src}';" alt="Prayogbharti Foundation" style="height: 18px; width: auto; max-height: 18px; object-fit: contain; vertical-align: middle;" class="me-1">
         </a>
-        <span>Developed &amp; Maintained by <a href="https://prayogbharti.org/" target="_blank" rel="noopener noreferrer" class="fw-semibold text-decoration-none {$brandColor}">Prayogbharti Foundation</a></span>
-        <span class="d-none d-sm-inline opacity-50">&bull;</span>
-        <span class="d-none d-sm-inline">A Research, Development &amp; Technology Organization</span>
+        <span>&copy; {$current_year} <a href="{$homeHref}" class="fw-semibold text-decoration-none {$brandColor}">Saksham Bharti</a>. All Rights Reserved.</span>
         <span class="opacity-50">&bull;</span>
-        <span>&copy; {$current_year} All Rights Reserved</span>
+        <span>Powered by <a href="https://prayogbharti.org/" target="_blank" rel="noopener noreferrer" class="fw-semibold text-decoration-none {$linkColor}">Prayogbharti</a> | Research &amp; Development Partner.</span>
     </div>
 </div>
 HTML;
@@ -202,9 +202,11 @@ HTML;
         </div>
 
         <!-- Section B: Comprehensive Copyright Notice -->
-        <div class="text-center pt-2 border-top {$borderClass}" style="font-size: 0.73rem;">
+        <div class="text-center pt-2 border-top {$borderClass}" style="font-size: 0.75rem;">
             <p class="mb-1 {$mutedClass}">
-                &copy; {$current_year} <a href="https://prayogbharti.org/" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-semibold" style="color: inherit;">Prayogbharti Foundation</a>. All Rights Reserved.
+                &copy; {$current_year} <a href="{$prefix}index.php" class="text-decoration-none fw-semibold" style="color: inherit;">Saksham Bharti</a>. All Rights Reserved.
+                <span class="mx-1 opacity-50">&bull;</span>
+                Powered by <a href="https://prayogbharti.org/" target="_blank" rel="noopener noreferrer" class="text-decoration-none fw-semibold" style="color: inherit;">Prayogbharti</a> | Research &amp; Development Partner.
             </p>
             <p class="mb-0 {$mutedClass} opacity-75" style="font-size: 0.69rem; max-width: 960px; margin: 0 auto; line-height: 1.35;">
                 All original software, platform architecture, interface designs, source code, workflows, visual elements and associated technological components are protected under applicable intellectual property and copyright laws.

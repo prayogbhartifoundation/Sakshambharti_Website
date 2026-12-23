@@ -557,5 +557,17 @@ document.addEventListener('DOMContentLoaded', function() {
 });
 
 </script>
+
+<footer class="mt-5 py-3 border-top bg-white">
+    <div class="container text-center">
+        <?php
+        if (file_exists(__DIR__ . '/includes/organization_config.php')) {
+            require_once __DIR__ . '/includes/organization_config.php';
+            echo render_prayogbharti_attribution('compact', 'light');
+        }
+        ?>
+    </div>
+</footer>
+
 </body>
 </html>
