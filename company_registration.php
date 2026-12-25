@@ -192,7 +192,7 @@ require_once 'includes/header.php';
               <div class="col-12 col-md-6">
                 <div class="form-floating">
                   <select required name="state" id="company_state" class="form-select">
-                    <option value="">Select State / UT (राज्य चुनें)</option>
+                    <option value="">Select State / Union Territory</option>
                   </select>
                   <label for="company_state">State / Union Territory <span class="required">*</span></label>
                 </div>
@@ -201,24 +201,9 @@ require_once 'includes/header.php';
               <div class="col-12 col-md-6">
                 <div class="form-floating">
                   <input required name="pincode" type="text" class="form-control" id="company_pincode" placeholder="PIN Code" maxlength="6" pattern="\d{6}">
-                  <label for="company_pincode">PIN Code (पिन कोड) <span class="required">*</span></label>
+                  <label for="company_pincode">PIN Code <span class="required">*</span></label>
                 </div>
                 <div id="companyPinFeedback" class="small mt-1"></div>
-              </div>
-
-              <div class="col-12 col-md-6">
-                <div class="form-floating">
-                  <input required name="password" type="password" class="form-control" id="password" placeholder="Create Password" style="height:70px">
-                  <label for="password">Create Password (for Dashboard) <span class="required">*</span></label>
-                </div>
-              </div>
-
-              <div class="col-12 col-md-6">
-                <div class="form-floating">
-                  <input required type="password" class="form-control" id="confirm_password" placeholder="Confirm Password" style="height:70px">
-                  <label for="confirm_password">Confirm Password <span class="required">*</span></label>
-                  <div class="invalid-feedback">Passwords do not match.</div>
-                </div>
               </div>
 
               <div class="col-12">
@@ -275,26 +260,29 @@ require_once 'includes/header.php';
             <div class="form-section-title mb-2">
               <span><i class="bi bi-file-earmark-person-fill"></i> Hiring Requirements</span>
             </div>
-            <div class="alert alert-light border d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 py-2 px-3 mb-3">
-              <div class="small text-secondary mb-0">
-                <i class="bi bi-info-circle-fill text-primary me-1"></i>
-                If you are hiring candidates for multiple job roles or positions, please click on the <strong>Add</strong> button to enter additional hiring requirements.
-              </div>
-              <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap" id="addRequirementBtn">
-                <i class="bi bi-plus-circle me-1"></i> Add
-              </button>
-            </div>
+            <p class="text-muted small mb-3">
+              Enter your first hiring role below (mandatory). Additional sections for <strong>Hiring Requirement #2</strong> and <strong>#3</strong> are provided for multiple job roles—leave them blank or remove them if not needed, or click <strong>Add</strong> below for more.
+            </p>
             
             <div id="hiringRequirementsContainer">
-              <div class="requirement-block p-3 mb-3 border rounded shadow-sm bg-white">
-                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom">
-                  <span class="fw-bold text-primary small text-uppercase req-block-title">Hiring Requirement #1</span>
-                  <button type="button" class="btn btn-sm btn-outline-danger remove-req-btn d-none"><i class="bi bi-trash me-1"></i> Remove</button>
+              <?php for ($reqIdx = 1; $reqIdx <= 3; $reqIdx++):
+                $isFirstReq = ($reqIdx === 1);
+                $reqAttr = $isFirstReq ? 'required' : '';
+              ?>
+              <div class="requirement-block p-3 mb-3 border rounded shadow-sm bg-white" data-initial-required="<?php echo $isFirstReq ? '1' : '0'; ?>">
+                <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom gap-2 flex-wrap">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="fw-bold text-primary small text-uppercase req-block-title">Hiring Requirement #<?php echo $reqIdx; ?></span>
+                    <span class="badge <?php echo $isFirstReq ? 'bg-primary-subtle text-primary' : 'bg-secondary-subtle text-secondary'; ?> req-status-badge" style="font-size:0.72rem;">
+                      <?php echo $isFirstReq ? 'Mandatory' : 'Optional'; ?>
+                    </span>
+                  </div>
+                  <button type="button" class="btn btn-sm btn-outline-danger remove-req-btn <?php echo $isFirstReq ? 'd-none' : ''; ?>"><i class="bi bi-trash me-1"></i> Remove</button>
                 </div>
                 <div class="row g-3">
                   <div class="col-12 col-md-6">
                     <div class="form-floating">
-                      <select required name="job_roles[]" class="form-select role-select notranslate" translate="no">
+                      <select <?php echo $reqAttr; ?> data-req="1" name="job_roles[]" class="form-select role-select notranslate" translate="no">
                         <option value="">Select Job Category</option>
                         <option value="IT & Computer Services">IT &amp; Computer Services</option>
                         <option value="BPO (Telemarketing)">BPO (Telemarketing)</option>
@@ -310,52 +298,52 @@ require_once 'includes/header.php';
                         <option value="Housekeeping">Housekeeping</option>
                         <option value="Other">Other (Specify)</option>
                       </select>
-                      <label>Category of Job / Role <span class="required">*</span></label>
+                      <label>Category of Job / Role <span class="required req-star <?php echo $isFirstReq ? '' : 'd-none'; ?>">*</span></label>
                     </div>
                     <input type="text" class="form-control mt-2 role-other d-none" name="job_roles_other[]" placeholder="Specify Job Category / Role">
                   </div>
 
                   <div class="col-12 col-md-6">
                     <div class="form-floating">
-                      <input required name="nature_of_job[]" type="text" class="form-control" placeholder="e.g. Desk Job, Field Work, Telecalling, Technical">
-                      <label>Nature of Job of Vacant Position <span class="required">*</span></label>
+                      <input <?php echo $reqAttr; ?> data-req="1" name="nature_of_job[]" type="text" class="form-control" placeholder="e.g. Desk Job, Field Work, Telecalling, Technical">
+                      <label>Nature of Job of Vacant Position <span class="required req-star <?php echo $isFirstReq ? '' : 'd-none'; ?>">*</span></label>
                     </div>
                   </div>
 
                   <div class="col-12 col-md-4">
                     <div class="form-floating">
-                      <input required name="vacancies[]" type="number" class="form-control" placeholder="Expected Vacancies" min="1">
-                      <label>No. of Vacancies <span class="required">*</span></label>
+                      <input <?php echo $reqAttr; ?> data-req="1" name="vacancies[]" type="number" class="form-control" placeholder="Expected Vacancies" min="1">
+                      <label>No. of Vacancies <span class="required req-star <?php echo $isFirstReq ? '' : 'd-none'; ?>">*</span></label>
                     </div>
                   </div>
 
                   <div class="col-12 col-md-4">
                     <div class="form-floating">
-                      <select required name="job_type[]" class="form-select notranslate" translate="no">
+                      <select <?php echo $reqAttr; ?> data-req="1" name="job_type[]" class="form-select notranslate" translate="no">
                         <option value="">Select Type</option>
                         <option value="Permanent">Permanent</option>
                         <option value="Part Time">Part Time</option>
                         <option value="Internship">Internship</option>
                       </select>
-                      <label>Type of Job <span class="required">*</span></label>
+                      <label>Type of Job <span class="required req-star <?php echo $isFirstReq ? '' : 'd-none'; ?>">*</span></label>
                     </div>
                   </div>
 
                   <div class="col-12 col-md-4">
                     <div class="form-floating">
-                      <select required name="job_shift[]" class="form-select notranslate" translate="no">
+                      <select <?php echo $reqAttr; ?> data-req="1" name="job_shift[]" class="form-select notranslate" translate="no">
                         <option value="">Select Shift</option>
                         <option value="Normal Shift">Normal Shift</option>
                         <option value="Night Shift">Night Shift</option>
                         <option value="Part-Time">Part-Time</option>
                       </select>
-                      <label>Work Shift <span class="required">*</span></label>
+                      <label>Work Shift <span class="required req-star <?php echo $isFirstReq ? '' : 'd-none'; ?>">*</span></label>
                     </div>
                   </div>
                   
                   <div class="col-12 col-md-6">
                     <div class="form-floating">
-                      <select required name="edu_qualifications[]" class="form-select edu-select notranslate" translate="no">
+                      <select <?php echo $reqAttr; ?> data-req="1" name="edu_qualifications[]" class="form-select edu-select notranslate" translate="no">
                         <option value="">Select Qualification</option>
                         <option value="10th Pass">10th Pass</option>
                         <option value="12th Pass">12th Pass</option>
@@ -365,7 +353,7 @@ require_once 'includes/header.php';
                         <option value="ITI">ITI</option>
                         <option value="Other">Other (Specify)</option>
                       </select>
-                      <label>Educational Qualifications <span class="required">*</span></label>
+                      <label>Educational Qualifications <span class="required req-star <?php echo $isFirstReq ? '' : 'd-none'; ?>">*</span></label>
                     </div>
                     <input type="text" class="form-control mt-2 edu-other d-none" name="edu_qualifications_other[]" placeholder="Qualification Details (e.g. Specialization / Branch)">
                   </div>
@@ -382,8 +370,8 @@ require_once 'includes/header.php';
 
                   <div class="col-12 col-md-6">
                     <div class="form-floating">
-                      <input required name="hiring_location[]" type="text" class="form-control" placeholder="Job / Hiring Location Address">
-                      <label>Hiring Location Address <span class="required">*</span></label>
+                      <input <?php echo $reqAttr; ?> data-req="1" name="hiring_location[]" type="text" class="form-control" placeholder="Job / Hiring Location Address">
+                      <label>Hiring Location Address <span class="required req-star <?php echo $isFirstReq ? '' : 'd-none'; ?>">*</span></label>
                     </div>
                   </div>
 
@@ -394,6 +382,56 @@ require_once 'includes/header.php';
                     </div>
                   </div>
                 </div>
+              </div>
+              <?php endfor; ?>
+            </div>
+
+            <div class="alert alert-light border d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 py-2 px-3 mt-2 mb-0">
+              <div class="small text-secondary mb-0">
+                <i class="bi bi-info-circle-fill text-primary me-1"></i>
+                If you are hiring candidates for more job roles or positions, please click on the <strong>Add</strong> button to enter additional hiring requirements.
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap" id="addRequirementBtn">
+                <i class="bi bi-plus-circle me-1"></i> Add
+              </button>
+            </div>
+          </div>
+
+          <!-- ACCOUNT PASSWORD SETUP (BEFORE CAPTCHA) -->
+          <div class="mb-4">
+            <div class="form-section-title"><i class="bi bi-shield-lock-fill"></i> Company Portal Password Setup</div>
+            <div class="alert alert-primary bg-primary-subtle border-0 text-dark small py-2 px-3 mb-3">
+              <i class="bi bi-key-fill text-primary me-1"></i>
+              <strong>Strong Password Guide:</strong> Use at least <strong>8 characters</strong> combining letters (<strong>A-Z</strong>, <strong>a-z</strong>), numbers (<strong>0-9</strong>), and at least one special character (<code>@ # $ ! % &amp; *</code>).
+              <div class="mt-1 text-muted">
+                <strong>Strong Password Examples:</strong> <code>Saksham@2027</code> or <code>Hiring#Delhi99</code>
+              </div>
+            </div>
+            <div class="row g-3">
+              <div class="col-12 col-md-6">
+                <div class="input-group">
+                  <div class="form-floating flex-grow-1">
+                    <input required name="password" type="password" class="form-control" id="password" placeholder="Example: Saksham@2027" minlength="8" autocomplete="new-password">
+                    <label for="password">Create Password (e.g. Saksham@2027) <span class="required">*</span></label>
+                  </div>
+                  <button class="btn btn-outline-secondary" type="button" id="togglePwdBtn" title="Show/Hide Password" aria-label="Show or hide password">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
+                <div id="pwdStrengthFeedback" class="small mt-1 text-muted">Include alphanumeric + special character (Example: <code>Saksham@2027</code>).</div>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <div class="input-group">
+                  <div class="form-floating flex-grow-1">
+                    <input required type="password" class="form-control" id="confirm_password" placeholder="Confirm Password" minlength="8" autocomplete="new-password">
+                    <label for="confirm_password">Confirm Password <span class="required">*</span></label>
+                  </div>
+                  <button class="btn btn-outline-secondary" type="button" id="toggleCpwdBtn" title="Show/Hide Confirm Password" aria-label="Show or hide confirm password">
+                    <i class="bi bi-eye"></i>
+                  </button>
+                </div>
+                <div id="cpwdFeedback" class="small mt-1 text-danger d-none">Passwords do not match.</div>
               </div>
             </div>
           </div>
@@ -413,29 +451,69 @@ require_once 'includes/header.php';
 </main>
 
 <script>
-    // Password match validation
+    // Password strength, visibility toggles & match validation
     const pwd = document.getElementById('password');
     const cpwd = document.getElementById('confirm_password');
-    
-    cpwd.addEventListener('input', function() {
-        if(cpwd.value !== pwd.value) {
-            cpwd.setCustomValidity("Passwords do not match");
+    const pwdFeedback = document.getElementById('pwdStrengthFeedback');
+    const cpwdFeedback = document.getElementById('cpwdFeedback');
+
+    function isStrongPassword(val) {
+        return /^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9\s]).{8,}$/.test(val);
+    }
+
+    function wirePwdToggle(btnId, inputEl) {
+        const btn = document.getElementById(btnId);
+        if (!btn || !inputEl) return;
+        btn.addEventListener('click', function() {
+            const isPwd = inputEl.type === 'password';
+            inputEl.type = isPwd ? 'text' : 'password';
+            btn.innerHTML = isPwd ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+        });
+    }
+    wirePwdToggle('togglePwdBtn', pwd);
+    wirePwdToggle('toggleCpwdBtn', cpwd);
+
+    function checkPasswordMatch() {
+        if (cpwd.value !== '' && cpwd.value !== pwd.value) {
+            cpwd.setCustomValidity('Passwords do not match');
             cpwd.classList.add('is-invalid');
+            if (cpwdFeedback) cpwdFeedback.classList.remove('d-none');
         } else {
-            cpwd.setCustomValidity("");
+            cpwd.setCustomValidity('');
             cpwd.classList.remove('is-invalid');
+            if (cpwdFeedback) cpwdFeedback.classList.add('d-none');
         }
-    });
-    
+    }
+
     pwd.addEventListener('input', function() {
-        if(cpwd.value !== '' && cpwd.value !== pwd.value) {
-            cpwd.setCustomValidity("Passwords do not match");
-            cpwd.classList.add('is-invalid');
+        const val = pwd.value;
+        if (!val) {
+            pwd.setCustomValidity('');
+            pwd.classList.remove('is-valid', 'is-invalid');
+            if (pwdFeedback) {
+                pwdFeedback.className = 'small mt-1 text-muted';
+                pwdFeedback.innerHTML = 'Include alphanumeric + special character (Example: <code>Saksham@2027</code>).';
+            }
+        } else if (isStrongPassword(val)) {
+            pwd.setCustomValidity('');
+            pwd.classList.remove('is-invalid');
+            pwd.classList.add('is-valid');
+            if (pwdFeedback) {
+                pwdFeedback.className = 'small mt-1 text-success fw-semibold';
+                pwdFeedback.innerHTML = '<i class="bi bi-check-circle-fill me-1"></i>Strong password!';
+            }
         } else {
-            cpwd.setCustomValidity("");
-            cpwd.classList.remove('is-invalid');
+            pwd.setCustomValidity('Password must be at least 8 characters and include letters, numbers, and a special character (e.g. Saksham@2027).');
+            pwd.classList.remove('is-valid');
+            pwd.classList.add('is-invalid');
+            if (pwdFeedback) {
+                pwdFeedback.className = 'small mt-1 text-danger';
+                pwdFeedback.innerHTML = 'Use 8+ chars with letter, number &amp; special character (Example: <code>Saksham@2027</code>).';
+            }
         }
+        checkPasswordMatch();
     });
+    cpwd.addEventListener('input', checkPasswordMatch);
 
     // Company Form "Other" toggle
     const compFormSel = document.getElementById('company_form');
@@ -457,6 +535,33 @@ require_once 'includes/header.php';
     // Dynamic requirements setup
     const container = document.getElementById('hiringRequirementsContainer');
     const addBtn = document.getElementById('addRequirementBtn');
+
+    function syncBlockRequired(block, idx) {
+        const inputs = Array.from(block.querySelectorAll('input, select, textarea'));
+        const hasAnyValue = inputs.some(el => el.value.trim() !== '');
+        const enforce = (idx === 0) || hasAnyValue;
+
+        block.querySelectorAll('[data-req="1"]').forEach(el => {
+            if (enforce) el.setAttribute('required', 'required');
+            else el.removeAttribute('required');
+        });
+        block.querySelectorAll('.req-star').forEach(star => {
+            star.classList.toggle('d-none', !enforce);
+        });
+        const badge = block.querySelector('.req-status-badge');
+        if (badge) {
+            if (idx === 0) {
+                badge.className = 'badge bg-primary-subtle text-primary req-status-badge';
+                badge.textContent = 'Mandatory';
+            } else if (hasAnyValue) {
+                badge.className = 'badge bg-warning-subtle text-dark req-status-badge';
+                badge.textContent = 'Filled — Complete All * Fields';
+            } else {
+                badge.className = 'badge bg-secondary-subtle text-secondary req-status-badge';
+                badge.textContent = 'Optional';
+            }
+        }
+    }
     
     function attachOtherListeners(block) {
         const eduSelect = block.querySelector('.edu-select');
@@ -489,6 +594,11 @@ require_once 'includes/header.php';
                 roleOther.value = '';
             }
         });
+
+        block.querySelectorAll('input, select, textarea').forEach(el => {
+            const eventName = el.tagName === 'SELECT' ? 'change' : 'input';
+            el.addEventListener(eventName, () => renumberRequirementBlocks());
+        });
         
         const removeBtn = block.querySelector('.remove-req-btn');
         if (removeBtn) {
@@ -508,19 +618,20 @@ require_once 'includes/header.php';
                 if (idx === 0) rmBtn.classList.add('d-none');
                 else rmBtn.classList.remove('d-none');
             }
+            syncBlockRequired(blk, idx);
         });
     }
     
-    // Attach listeners to initial block
-    attachOtherListeners(container.querySelector('.requirement-block'));
+    // Attach listeners to all pre-rendered blocks (#1, #2, #3)
+    container.querySelectorAll('.requirement-block').forEach(blk => attachOtherListeners(blk));
     renumberRequirementBlocks();
     
-    // Add new block
+    // Add new block (#4, #5, ...)
     addBtn.addEventListener('click', function() {
         const firstBlock = container.querySelector('.requirement-block');
         const clone = firstBlock.cloneNode(true);
         
-        // Reset values cleanly while keeping all required columns visible & active
+        // Reset values cleanly while keeping all columns visible & active
         clone.querySelectorAll('input, select, textarea').forEach(el => {
             el.value = '';
             if (el.tagName === 'SELECT') el.selectedIndex = 0;
@@ -533,6 +644,7 @@ require_once 'includes/header.php';
         attachOtherListeners(clone);
         container.appendChild(clone);
         renumberRequirementBlocks();
+        clone.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
 
 </script>
@@ -547,17 +659,24 @@ setupIndianPhoneInput(document.getElementById('phone'));
 setupEmailValidation(document.getElementById('company_email'), document.getElementById('companyEmailFeedback'), false);
 setupEmailValidation(document.getElementById('email'), document.getElementById('emailFeedback'), true);
 
-// Setup India State and PIN Code validation
+// Setup India State and PIN Code validation (English placeholder)
 setupIndiaStateCityPin({
   stateEl: 'company_state',
   pinEl: 'company_pincode',
-  feedbackEl: 'companyPinFeedback'
+  feedbackEl: 'companyPinFeedback',
+  statePlaceholder: 'Select State / Union Territory'
 });
 
 document.getElementById('companyRegForm').addEventListener('submit', function(e) {
   e.preventDefault();
   
-  if(cpwd.value !== pwd.value) {
+  if (!isStrongPassword(pwd.value)) {
+      alert('Please set a strong password (minimum 8 characters with letters, numbers, and a special character, e.g. Saksham@2027).');
+      pwd.focus();
+      return;
+  }
+
+  if (cpwd.value !== pwd.value) {
       alert('Passwords do not match.');
       cpwd.focus();
       return;

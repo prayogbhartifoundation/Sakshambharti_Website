@@ -1307,7 +1307,15 @@
     // Populate States if empty
     const currentVal = stateEl.value;
     if (stateEl.options.length <= 1) {
-      stateEl.innerHTML = '<option value="">Select State / UT (राज्य चुनें)</option>';
+      const existingPlaceholder = (stateEl.options[0] && stateEl.options[0].value === '')
+        ? stateEl.options[0].textContent.trim()
+        : '';
+      const statePlaceholder = opts.statePlaceholder || existingPlaceholder || 'Select State / UT (राज्य चुनें)';
+      stateEl.innerHTML = '';
+      const defaultOpt = document.createElement('option');
+      defaultOpt.value = '';
+      defaultOpt.textContent = statePlaceholder;
+      stateEl.appendChild(defaultOpt);
       const sortedStates = Object.keys(INDIA_GEO_DATA).sort();
       for (const st of sortedStates) {
         const opt = document.createElement('option');

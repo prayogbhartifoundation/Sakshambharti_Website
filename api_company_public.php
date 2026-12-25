@@ -124,69 +124,105 @@ $job_type_raw = $_POST['job_type'] ?? [];
 $job_shift_raw = $_POST['job_shift'] ?? [];
 $hiring_location_raw = $_POST['hiring_location'] ?? [];
 
-// Process "Other" fields for dropdowns
+$raw_count = max(
+    count((array)$job_roles_raw),
+    count((array)$nature_of_job_raw),
+    count((array)$vacancies_raw),
+    count((array)$job_type_raw),
+    count((array)$job_shift_raw),
+    count((array)$edu_qual_raw),
+    count((array)$hiring_location_raw),
+    count((array)$salary_min_raw),
+    count((array)$salary_max_raw),
+    count((array)$job_desc_raw)
+);
+
 $processed_edu = [];
-foreach ($edu_qual_raw as $i => $val) {
-    $v = trim($val);
-    $detail = trim($edu_other[$i] ?? '');
-    if ($v === 'Other') {
-        $processed_edu[] = $detail;
-    } elseif ($v !== '' && $detail !== '') {
-        $processed_edu[] = "{$v} ({$detail})";
-    } else {
-        $processed_edu[] = $v;
-    }
-}
-
 $processed_roles = [];
-foreach ($job_roles_raw as $i => $val) {
-    if ($val === 'Other') {
-        $processed_roles[] = trim($job_roles_other[$i] ?? '');
-    } else {
-        $processed_roles[] = trim($val);
-    }
-}
-
-// Build Salary Range array cleanly (compatible with legacy salary_offered[])
 $processed_salaries = [];
-$req_count = max(count((array)$job_roles_raw), count((array)$vacancies_raw), count((array)$salary_raw), count((array)$salary_min_raw), count((array)$salary_max_raw));
-for ($i = 0; $i < $req_count; $i++) {
-    $s_min = trim((string)($salary_min_raw[$i] ?? ''));
-    $s_max = trim((string)($salary_max_raw[$i] ?? ''));
-    $s_raw = trim((string)($salary_raw[$i] ?? ''));
-    if ($s_min !== '' && $s_max !== '') {
-        $processed_salaries[] = "₹{$s_min} - ₹{$s_max}";
-    } elseif ($s_min !== '') {
-        $processed_salaries[] = "From ₹{$s_min}";
-    } elseif ($s_max !== '') {
-        $processed_salaries[] = "Up to ₹{$s_max}";
-    } else {
-        $processed_salaries[] = $s_raw;
+$clean_vacancies = [];
+$clean_job_desc = [];
+$clean_nature = [];
+$clean_job_type = [];
+$clean_job_shift = [];
+$clean_hiring_loc = [];
+
+for ($i = 0; $i < $raw_count; $i++) {
+    $role_val = trim((string)($job_roles_raw[$i] ?? ''));
+    $role_oth = trim((string)($job_roles_other[$i] ?? ''));
+    $nat_val  = trim((string)($nature_of_job_raw[$i] ?? ''));
+    $vac_val  = trim((string)($vacancies_raw[$i] ?? ''));
+    $type_val = trim((string)($job_type_raw[$i] ?? ''));
+    $shft_val = trim((string)($job_shift_raw[$i] ?? ''));
+    $edu_val  = trim((string)($edu_qual_raw[$i] ?? ''));
+    $edu_oth  = trim((string)($edu_other[$i] ?? ''));
+    $loc_val  = trim((string)($hiring_location_raw[$i] ?? ''));
+    $s_min    = trim((string)($salary_min_raw[$i] ?? ''));
+    $s_max    = trim((string)($salary_max_raw[$i] ?? ''));
+    $s_raw    = trim((string)($salary_raw[$i] ?? ''));
+    $desc_val = trim((string)($job_desc_raw[$i] ?? ''));
+
+    $has_any = ($role_val !== '' || $role_oth !== '' || $nat_val !== '' || $vac_val !== '' || $type_val !== '' || $shft_val !== '' || $edu_val !== '' || $edu_oth !== '' || $loc_val !== '' || $s_min !== '' || $s_max !== '' || $s_raw !== '' || $desc_val !== '');
+    if ($i > 0 && !$has_any) {
+        continue; // Skip un-filled optional requirement rows (#2, #3, etc.)
     }
+
+    $resolved_role = ($role_val === 'Other') ? $role_oth : $role_val;
+    if ($edu_val === 'Other') {
+        $resolved_edu = $edu_oth;
+    } elseif ($edu_val !== '' && $edu_oth !== '') {
+        $resolved_edu = "{$edu_val} ({$edu_oth})";
+    } else {
+        $resolved_edu = $edu_val;
+    }
+
+    if ($resolved_role === '' || $nat_val === '' || (int)$vac_val < 1 || $type_val === '' || $shft_val === '' || $resolved_edu === '' || $loc_val === '') {
+        $req_num = $i + 1;
+        echo json_encode(['success' => false, 'error' => "Please fill in all mandatory fields for Hiring Requirement #{$req_num}, including education qualification and hiring location."]);
+        exit;
+    }
+
+    if ($s_min !== '' && $s_max !== '') {
+        $sal_str = "₹{$s_min} - ₹{$s_max}";
+    } elseif ($s_min !== '') {
+        $sal_str = "From ₹{$s_min}";
+    } elseif ($s_max !== '') {
+        $sal_str = "Up to ₹{$s_max}";
+    } else {
+        $sal_str = $s_raw;
+    }
+
+    $processed_roles[] = $resolved_role;
+    $clean_nature[] = $nat_val;
+    $clean_vacancies[] = (int)$vac_val;
+    $clean_job_type[] = $type_val;
+    $clean_job_shift[] = $shft_val;
+    $processed_edu[] = $resolved_edu;
+    $processed_salaries[] = $sal_str;
+    $clean_hiring_loc[] = $loc_val;
+    $clean_job_desc[] = $desc_val;
 }
 
-$vacancies_json = json_encode(array_map('intval', (array)$vacancies_raw));
+$vacancies_json = json_encode($clean_vacancies);
 $edu_json = json_encode($processed_edu);
 $salary_json = json_encode($processed_salaries);
-$job_desc_json = json_encode(array_map('trim', (array)$job_desc_raw));
+$job_desc_json = json_encode($clean_job_desc);
 $job_roles_json = json_encode($processed_roles);
-$nature_of_job_json = json_encode(array_map('trim', (array)$nature_of_job_raw));
-$job_type_json = json_encode(array_map('trim', (array)$job_type_raw));
-$job_shift_json = json_encode(array_map('trim', (array)$job_shift_raw));
-$hiring_location_json = json_encode(array_map('trim', (array)$hiring_location_raw));
+$nature_of_job_json = json_encode($clean_nature);
+$job_type_json = json_encode($clean_job_type);
+$job_shift_json = json_encode($clean_job_shift);
+$hiring_location_json = json_encode($clean_hiring_loc);
 
 $password = trim($_POST['password'] ?? '');
 
-if (empty($company_name) || empty($company_form) || empty($contact_person) || empty($email) || empty($phone) || empty($raw_address) || empty($processed_roles[0]) || empty(trim((string)($nature_of_job_raw[0] ?? ''))) || empty(trim((string)($job_type_raw[0] ?? ''))) || empty(trim((string)($job_shift_raw[0] ?? ''))) || empty(trim((string)($processed_edu[0] ?? ''))) || empty(trim((string)($hiring_location_raw[0] ?? ''))) || empty($password)) {
-    echo json_encode(['success' => false, 'error' => 'Please fill in all mandatory fields, including form of company, education qualification, hiring location, and password.']);
+if (empty($company_name) || empty($company_form) || empty($contact_person) || empty($email) || empty($phone) || empty($raw_address) || empty($processed_roles[0]) || empty($password)) {
+    echo json_encode(['success' => false, 'error' => 'Please fill in all mandatory company, contact, Hiring Requirement #1, and password fields.']);
     exit;
 }
 
-foreach ((array)$job_roles_raw as $idx => $roleVal) {
-    if (empty(trim((string)($processed_edu[$idx] ?? ''))) || empty(trim((string)($hiring_location_raw[$idx] ?? '')))) {
-        echo json_encode(['success' => false, 'error' => 'Education qualification and hiring location address are mandatory for every hiring requirement.']);
-        exit;
-    }
+if (!preg_match('/^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9\s]).{8,}$/', $password)) {
+    echo json_encode(['success' => false, 'error' => 'Please set a strong password: minimum 8 characters with letters, numbers, and at least one special character (e.g. Saksham@2027).']);
+    exit;
 }
 
 // Check for duplicate company email
